@@ -1,0 +1,9 @@
+stage,count
+All Show HN posts,1028
+Posts with a GitHub repo URL,323
+Posts with a GitHub repo only in text,31
+Unique repos (url only),321
+Unique repos (url + text),352
+Manual exclusions,3
+Final unique repos,349
+Repos posted more than once,2

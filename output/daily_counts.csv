@@ -1,0 +1,8 @@
+date_utc,posts_saved,nbhits_at_fetch,algolia_url
+2026-11-23,182,182,https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=created_at_i%3E%3D1795392000%2Ccreated_at_i%3C1795478400&hitsPerPage=0
+2026-11-24,202,202,https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=created_at_i%3E%3D1795478400%2Ccreated_at_i%3C1795564800&hitsPerPage=0
+2026-11-25,179,179,https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=created_at_i%3E%3D1795564800%2Ccreated_at_i%3C1795651200&hitsPerPage=0
+2026-11-26,119,119,https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=created_at_i%3E%3D1795651200%2Ccreated_at_i%3C1795737600&hitsPerPage=0
+2026-11-27,123,123,https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=created_at_i%3E%3D1795737600%2Ccreated_at_i%3C1795824000&hitsPerPage=0
+2026-11-28,112,112,https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=created_at_i%3E%3D1795824000%2Ccreated_at_i%3C1795910400&hitsPerPage=0
+2026-11-29,111,111,https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=created_at_i%3E%3D1795910400%2Ccreated_at_i%3C1795996800&hitsPerPage=0

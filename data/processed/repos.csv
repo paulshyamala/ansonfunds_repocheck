@@ -1,0 +1,350 @@
+repo_key,owner,repo,link_source,in_url_rule,launch_hn_id,launch_title,launch_time_utc,launch_points,launch_comments,n_posts,all_hn_ids,any_dead_or_deleted
+salespeak-ai/inbox-envoy,salespeak-ai,inbox-envoy,url,True,50605502,"Show HN: Inbox Envoy, an open-source email triage skill for your own AI agent",2026-11-23T00:00:35Z,3,0,1,50605502,False
+ericwang915/agent-hive,ericwang915,agent-hive,url,True,50605688,"Show HN: Run Mult AI Agents (Claude, Gemini, etc.) as a team of bees, maids",2026-11-23T00:22:01Z,1,0,1,50605688,False
+agentde/agentde,agentde,agentde,url,True,50605840,"Show HN: AgentDE – A small, native macOS home for your terminal agents",2026-11-23T00:38:37Z,1,0,1,50605840,False
+taskcue/taskcue,taskcue,taskcue,url,True,50605978,Show HN: Taskcue – see which of your Claude Code and Codex sessions need you,2026-11-23T00:52:02Z,1,0,1,50605978,False
+hongnoul/mangap,hongnoul,mangap,url,True,50606146,"Show HN: Mangap, read manga in your terminal with real images",2026-11-23T01:08:47Z,3,0,1,50606146,False
+adhishtanaka/thir,adhishtanaka,thir,url,True,50606291,Show HN: Thir – Linux 6.12 kernel with an all-Rust userspace and framebuffer GUI,2026-11-23T01:25:18Z,3,0,1,50606291,False
+njgreb/n64fireplace,njgreb,n64fireplace,url,True,50606513,Show HN: Hearth 64 – A cozy fireplace screensaver ROM for real N64 hardware,2026-11-23T01:52:12Z,12,9,1,50606513,False
+asamarts/deeprubik,asamarts,deeprubik,text,False,50607087,Show HN: Interactive Rubik's Cube in the browser – one-shot DeepSeek flash,2026-11-23T03:15:09Z,4,0,1,50607087,False
+codex-config/codexed,codex-config,codexed,url,True,50607324,Show HN: Codexed – A local settings editor for Codex CLI,2026-11-23T03:58:14Z,1,1,1,50607324,False
+cubeplexai/cubepod,cubeplexai,cubepod,url,True,50607473,Show HN: CubePod – E2B-compatible sandboxes with persistent rootfs on K8s,2026-11-23T04:27:34Z,1,0,1,50607473,False
+rajrajak99/kavach-ai,rajrajak99,kavach-ai,url,True,50607787,Show HN: Kavach AI – Sub-16ms AST security gate with 0% false positives,2026-11-23T05:23:53Z,1,0,1,50607787,False
+zenkdom/reverse-socks-go,zenkdom,reverse-socks-go,url,True,50607951,"Show HN: High-Performance Reverse SOCKS5, UDP and MTProto Proxy Cluster in Go",2026-11-23T05:49:45Z,2,0,1,50607951,False
+alicexixi85/geo-seo-mcp-pro,alicexixi85,geo-seo-mcp-pro,url,True,50608126,Show HN: Open-source MCP server to check AI search crawler readiness,2026-11-23T06:19:04Z,1,0,1,50608126,False
+bernatsampera/show-context,bernatsampera,show-context,url,True,50608941,"Show HN: Show-context, see what Claude Code read in a session",2026-11-23T08:27:35Z,2,0,1,50608941,False
+taladb/taladb,taladb,taladb,url,True,50609192,Show HN: TalaDB – An embedded document and vector database that runs anywhere,2026-11-23T09:07:25Z,3,2,1,50609192,False
+founder-ship-it/slipmark,founder-ship-it,slipmark,url,True,50609511,Show HN: Slipmark – make AI agents prove what they checked,2026-11-23T09:48:31Z,1,0,1,50609511,False
+suren19113/agent-huddle,suren19113,agent-huddle,url,True,50609960,Show HN: Huddle – a corner window for every running Claude Code session,2026-11-23T10:43:04Z,1,0,1,50609960,False
+damms005/devdb-vscode,damms005,devdb-vscode,url,True,50609965,"Show HN: DevDb, a database client for VS Code that needs no connection setup",2026-11-23T10:44:05Z,1,0,1,50609965,False
+ameesme/shoebox,ameesme,shoebox,url,True,50610136,Show HN: Crazy simple AI agent orchestration with Markdown and Containers,2026-11-23T11:07:29Z,2,0,1,50610136,False
+anteloc/iskillz,anteloc,iskillz,url,True,50610292,Show HN: Iskillz – Turn API docs into API-usage skills for your project,2026-11-23T11:28:49Z,1,0,1,50610292,False
+andycross/claude-hot-path,andycross,claude-hot-path,url,True,50610333,"Show HN: Claude Hot Path, one-file Claude clients in 7 languages, no SDK",2026-11-23T11:33:58Z,1,0,1,50610333,False
+float64co/pysh,float64co,pysh,url,True,50610339,Show HN: Pysh – Python shell and REPL in one,2026-11-23T11:35:11Z,1,1,1,50610339,False
+apex-engine-dev/apex-verify,apex-engine-dev,apex-verify,url,True,50610493,Show HN: Apex verify – an independent model writes the checks your AI skipped,2026-11-23T11:55:06Z,1,1,1,50610493,False
+the-waste-land/gemini-mac-computer-use-bridge,the-waste-land,gemini-mac-computer-use-bridge,url,True,50610500,Show HN: Loopback HTTP-to-Stdio MCP Bridge for Computer Use in Gemini for Mac,2026-11-23T11:55:54Z,2,0,1,50610500,False
+ismd/blackarch-docker,ismd,blackarch-docker,url,True,50610527,Show HN: BlackArch in Docker with a browser-based desktop for CTFs,2026-11-23T11:58:58Z,2,0,1,50610527,False
+ikaushik817-art/local-ai-tool-engine,ikaushik817-art,local-ai-tool-engine,url,True,50610623,Show HN: Make small local LLMs reliable agents by moving planning into code,2026-11-23T12:12:16Z,1,0,1,50610623,False
+ruairidhflint/news-blocklist,ruairidhflint,news-blocklist,url,True,50611026,Show HN: News Blocklist – a DNS blocklist of 14k news and current-affairs sites,2026-11-23T13:02:52Z,21,11,1,50611026,False
+okcontract/zean,okcontract,zean,url,True,50611274,Show HN: Zean Transpiles Zig to Lean,2026-11-23T13:29:55Z,7,1,1,50611274,False
+ferhatwi/carpe,ferhatwi,carpe,text,False,50611330,Show HN: Carpe – Frame-accurate clip vault extension for YouTube,2026-11-23T13:34:59Z,1,0,1,50611330,False
+swperb/anvilcad,swperb,anvilcad,url,True,50611511,"Show HN: AnvilCAD, a FOSS Solidworks Alternative",2026-11-23T13:53:08Z,2,1,1,50611511,False
+dharmeshgurnani/codeotter,dharmeshgurnani,codeotter,url,True,50611577,Show HN: CodeOtter – Self-hosted AI code review with scores and merge gates,2026-11-23T14:00:20Z,3,0,1,50611577,False
+fellowgeek/museum-of-u,fellowgeek,museum-of-u,url,True,50611748,Show HN: I built a 3D museum where you can walk through your own photos,2026-11-23T14:11:23Z,4,0,1,50611748,False
+intelligible/elbi,intelligible,elbi,url,True,50611885,Show HN: ELBI – Give your agent an empirical memory,2026-11-23T14:17:20Z,4,1,1,50611885,False
+saphalpdyl/maeto,saphalpdyl,maeto,text,False,50611914,"Show HN: I built Maeto, an SRv6 SD-WAN from scratch on Linux that you can break",2026-11-23T14:18:31Z,7,0,1,50611914,False
+viditx/slop-deps,viditx,slop-deps,url,True,50612030,Show HN: Slop-deps – Catch hallucinated package imports before install,2026-11-23T14:23:09Z,3,1,1,50612030,False
+karlis-vagalis/kompi,karlis-vagalis,kompi,url,True,50612274,Show HN: Kompi – Pi companion app for Android,2026-11-23T14:32:02Z,4,0,1,50612274,False
+jasveerai88/site-kit,jasveerai88,site-kit,url,True,50612425,Show HN: Site-kit – five static-site launch tools in one local CLI,2026-11-23T14:38:06Z,2,0,1,50612425,False
+himitsushell/himitsushell,himitsushell,himitsushell,url,True,50612665,"Show HN: HimitsuShell – shell scripts to obfuscated binaries, interpreter inside",2026-11-23T14:48:54Z,3,0,1,50612665,False
+nuketorch/qwen3.6-35b,nuketorch,qwen3.6-35b,url,True,50613487,Show HN: NukeTorch – Run Qwen3.6 35B at 517 tok/s on a MacBook Pro,2026-11-23T15:29:58Z,1,0,1,50613487,False
+sassman/diffie-rs,sassman,diffie-rs,url,True,50613864,"Show HN: Diffie - Jetbrains-ish review & merge UI without the IDE, in Rust/GPUI",2026-11-23T15:51:10Z,1,0,1,50613864,False
+bohmian-ai/wyrd,bohmian-ai,wyrd,url,True,50613962,Show HN: Wyrd (OSS) – Real-time verification for AI systems,2026-11-23T15:57:06Z,3,0,1,50613962,False
+gwf/x2c,gwf,x2c,url,True,50614307,"Show HN: x2c, a superset of C I've been building for 20 years",2026-11-23T16:16:13Z,3,1,1,50614307,False
+vedant-shah/clawd-hq,vedant-shah,clawd-hq,url,True,50614497,Show HN: A chief of staff for Claude Code that coordinates specialist agents,2026-11-23T16:25:09Z,1,0,1,50614497,False
+nyblnet/maido-community,nyblnet,maido-community,text,False,50614568,"Show HN: 11 Three.js towns to practise 9 languages, live voice and open chat",2026-11-23T16:28:35Z,1,0,1,50614568,False
+fotisk07/sou,fotisk07,sou,url,True,50614617,Show HN: Personal double-entry accounting in a text file,2026-11-23T16:30:36Z,1,0,1,50614617,False
+vandorena/findme,vandorena,findme,text,False,50614754,Show HN: Find your location from the background noise of aircraft flying over,2026-11-23T16:38:14Z,1,0,1,50614754,False
+verfy-dev/verfy,verfy-dev,verfy,url,True,50614956,Show HN: Verfy – checks an AI coding agent's tool calls before they run,2026-11-23T16:49:26Z,1,0,1,50614956,False
+dr-logvinovich/human-t2t-torus-atlas,dr-logvinovich,human-t2t-torus-atlas,url,True,50615022,Show HN: Zero-RNG algebraic audit of all 24 Human T2T-CHM13v2.0 chromosomes,2026-11-23T16:52:35Z,2,0,1,50615022,False
+xhjkl/please,xhjkl,please,url,True,50615035,"Show HN: `please-cli`, a local LLM with SSH socket bridging and a Metal 4 engine",2026-11-23T16:53:23Z,3,1,1,50615035,False
+bhushan/getsecondbrain.io,bhushan,getsecondbrain.io,url,True,50615312,"Show HN: Second Brain – One Memory Shared by Claude, ChatGPT and Cursor via MCP",2026-11-23T17:07:55Z,6,0,1,50615312,False
+jheisonmb/litoteca,jheisonmb,litoteca,url,True,50615771,Show HN: Litoteca – A rock classifier using computer vision,2026-11-23T17:35:02Z,2,0,1,50615771,False
+claimseed/claimseed,claimseed,claimseed,url,True,50615891,"Show HN: Claimseed, realistic but made-up medical bills for testing software",2026-11-23T17:41:23Z,2,1,1,50615891,False
+immutlex-dev/minymaton,immutlex-dev,minymaton,url,True,50616115,Show HN: Minymaton – SQLite event based no polling token waste MCP message bus,2026-11-23T17:55:21Z,4,1,1,50616115,False
+sophia-thickums/radiance-gfx9,sophia-thickums,radiance-gfx9,url,True,50616117,Show HN: Device kernels for gfx900 (Vega) in the radiance inference engine,2026-11-23T17:55:27Z,2,0,1,50616117,False
+yusufceng1z/ding,yusufceng1z,ding,text,False,50616164,Show HN: Ding – Toast notifications that morph instead of stacking,2026-11-23T17:58:29Z,3,0,1,50616164,False
+phonepe/arnold,phonepe,arnold,url,True,50616293,"Show HN: Arnold, a Self-hosted code review platform for GitLab and GitHub",2026-11-23T18:06:50Z,1,1,1,50616293,False
+dsomar/mistfall,dsomar,mistfall,url,True,50617167,Show HN: Mistfall – a free Mac screen saver inspired by Syntrillium's Snoqualmie,2026-11-23T18:59:09Z,2,1,1,50617167,False
+axelvandenheuvel/alter,axelvandenheuvel,alter,url,True,50617387,"Show HN: Alter – Restyle any website by typing what you want (extension, BYOK)",2026-11-23T19:11:59Z,2,0,1,50617387,False
+clmncol/persist,clmncol,persist,url,True,50617685,Show HN: Persist – A simple Go configuration library,2026-11-23T19:27:06Z,1,0,1,50617685,False
+tekush1/narayanastra,tekush1,narayanastra,url,True,50618581,"Show HN: Narayanastra – agentless Linux rootkit scanner (eBPF, io_uring) in Rust",2026-11-23T20:17:32Z,8,0,1,50618581,False
+cpendery/console.tty,cpendery,console.tty,url,True,50618858,Show HN: Console.tty – terminal emulator in browser console,2026-11-23T20:35:16Z,9,0,1,50618858,False
+onurgumus/zero-csharp,onurgumus,zero-csharp,text,False,50619518,Show HN: C# 15 on a Commodore 64 [video],2026-11-23T21:23:00Z,2,0,1,50619518,False
+claude-settings-xyz/claudia,claude-settings-xyz,claudia,url,True,50619598,Show HN: Claudia – focused manager for Claude CLI settings.json,2026-11-23T21:28:51Z,3,0,1,50619598,False
+hendrikdemir/budget,hendrikdemir,budget,url,True,50619761,Show HN: Budget – an open-source private budgeting app for Mac and Windows,2026-11-23T21:39:57Z,3,1,1,50619761,False
+fragmede/spelunkr-tv,fragmede,spelunkr-tv,url,True,50619937,Show HN: Splunkr-TV AppleTV App,2026-11-23T21:54:09Z,3,2,1,50619937,False
+kunko-ai-labs/judge-audit,kunko-ai-labs,judge-audit,url,True,50620311,Show HN: Judge-audit – open-source calibration audits for AI judges,2026-11-23T22:28:32Z,2,0,1,50620311,False
+rabbithole-school/react-native-math-keypad,rabbithole-school,react-native-math-keypad,url,True,50621077,"Show HN: A React Native math keypad for kids – fractions, exponents, no WebView",2026-11-23T23:32:13Z,2,0,1,50621077,False
+websites-on-computers/phosphor95,websites-on-computers,phosphor95,url,True,50622247,Show HN: Phosphor95 Gnome Theme,2026-11-24T01:24:25Z,3,0,1,50622247,False
+zytocc/upnext,zytocc,upnext,url,True,50622527,Show HN: UpNext – Game backlog decider. Play what you own,2026-11-24T01:56:01Z,4,0,1,50622527,False
+sandeepai369/agent-first-browse,sandeepai369,agent-first-browse,url,True,50622623,Show HN: Agent-first-browse – Web automation with delta snapshots and LangGraph,2026-11-24T02:06:09Z,9,0,1,50622623,False
+sunsind/graticule,sunsind,graticule,url,True,50623010,"Show HN: Graticule, turn oscilloscope screenshots into CSV data and plots",2026-11-24T02:55:59Z,5,0,1,50623010,False
+genesisagentinfra/genesis,genesisagentinfra,genesis,url,True,50623965,Show HN: Genesis Map – Visualize your agent's changes. See where they can break,2026-11-24T05:04:41Z,14,1,1,50623965,False
+jaysonvirissimo/dossierql,jaysonvirissimo,dossierql,text,False,50624148,"Show HN: DossierQL, a Game for Learning GraphQL",2026-11-24T05:27:23Z,1,0,1,50624148,False
+natsu0529/mac-alpha-zero,natsu0529,mac-alpha-zero,url,True,50624664,Show HN: One hour of AlphaZero-style Othello training on only one MacBook Air,2026-11-24T07:00:21Z,4,1,1,50624664,False
+rronkus/envcheck,rronkus,envcheck,url,True,50624787,Show HN: Envcheck – a small Python .env file checker,2026-11-24T07:19:50Z,1,0,1,50624787,False
+xarwex/hot-manager,xarwex,hot-manager,url,True,50625035,Show HN: Temporary hot reloading for your Home Manager/Nix backed config files,2026-11-24T07:49:51Z,1,0,1,50625035,False
+grfdsasdvef/awesome-ai-agent-infrastructure,grfdsasdvef,awesome-ai-agent-infrastructure,url,True,50625268,Show HN: AI Agent Infrastructure and Memory Compaction Specifications,2026-11-24T08:16:42Z,1,0,1,50625268,False
+naxhq/nexq,naxhq,nexq,url,True,50625335,Show HN: NexQ – Live call transcription with answers from your notes,2026-11-24T08:26:48Z,1,0,1,50625335,False
+saltwater-research/seabraid,saltwater-research,seabraid,url,True,50625445,"Show HN: Seabraid, Nvidia and AMD GPUs serving one MoE layer together",2026-11-24T08:40:21Z,1,0,1,50625445,False
+volodymyrsmirnov/x100vi-skill,volodymyrsmirnov,x100vi-skill,url,True,50626141,Show HN: A CLI and agent skill that writes film recipes to a Fujifilm X100VI,2026-11-24T10:13:32Z,1,0,1,50626141,False
+rixed/robinet,rixed,robinet,url,True,50626366,Show HN: Scapy for the Agentic SRE,2026-11-24T10:42:46Z,1,1,1,50626366,False
+lynicis/mf-fast-terminal-setup,lynicis,mf-fast-terminal-setup,url,True,50626581,Show HN: I've built fast and minimalistic terminal setup on zsh and starship,2026-11-24T11:14:36Z,1,1,1,50626581,False
+cklose2000/rowkeep,cklose2000,rowkeep,url,True,50626952,Show HN: Rowkeep – an append-only database that lives inside a Claude artifact,2026-11-24T11:59:42Z,3,1,1,50626952,False
+clockoli/clockoli,clockoli,clockoli,url,True,50627008,Show HN: We replaced our time tracking SaaS with a Git repository,2026-11-24T12:06:33Z,9,0,1,50627008,False
+scarif-labs/horus,scarif-labs,horus,url,True,50627186,Show HN: Horus – Turn an old Android phone into a box for coding agents,2026-11-24T12:25:39Z,5,2,1,50627186,False
+sangarshanan/chladni,sangarshanan,chladni,url,True,50627404,Show HN: Make Audioreactive Visuals with Python,2026-11-24T12:47:23Z,2,0,1,50627404,False
+tgaloppo/fused,tgaloppo,fused,url,True,50627441,Show HN: Fused – (Auto)Stereoscopic 3D data visualization,2026-11-24T12:52:38Z,1,0,1,50627441,False
+maxtechstack/ai-support-checker,maxtechstack,ai-support-checker,url,True,50627529,Show HN: A browser-only checker for what a support AI closed vs. handed back,2026-11-24T12:59:53Z,1,0,1,50627529,False
+gepheum/typeprompt,gepheum,typeprompt,url,True,50627669,Show HN: TypePrompt transpiles prompt templates to native API in 8 languages,2026-11-24T13:10:05Z,1,0,1,50627669,False
+stevesujo/sheaf,stevesujo,sheaf,url,True,50627688,"Show HN: Sheaf, a local Rust CLI for proving Lean 4 theorems",2026-11-24T13:11:17Z,1,0,1,50627688,False
+dorgrn/decloak,dorgrn,decloak,url,True,50627796,Show HN: Decloak – Scan –/.claude and MCP configs for malware without an LLM,2026-11-24T13:20:33Z,1,0,1,50627796,False
+univec-ai/postvec,univec-ai,postvec,url,True,50627889,Show HN: Postvec – switching embedding models in Postgres without re-embedding,2026-11-24T13:27:54Z,6,3,1,50627889,False
+oktana-coop/allume-web-export,oktana-coop,allume-web-export,url,True,50627921,Show HN: Export Allume (formerly Muse) boards for the web,2026-11-24T13:30:07Z,1,1,1,50627921,False
+ronakrahane/costcatch,ronakrahane,costcatch,url,True,50627927,Show HN: Costcatch – A CLI tool for Agent cost tracking and Debugging,2026-11-24T13:30:26Z,1,0,1,50627927,False
+mixsoulgithub/graph-tui,mixsoulgithub,graph-tui,url,True,50627991,Show HN: Graph-TUI – Draw and edit graphs in your terminal,2026-11-24T13:35:55Z,2,0,1,50627991,False
+0xthearchitect/beatbox,0xthearchitect,beatbox,url,True,50628275,Show HN: BeatBox – a free cyber lab that runs on your own computer,2026-11-24T13:59:35Z,2,0,1,50628275,False
+dimitritimoz/paraviz,dimitritimoz,paraviz,url,True,50628288,Show HN: ParaViz – Scientific visualization studio in Rust and WebGPU,2026-11-24T14:00:47Z,2,0,1,50628288,False
+zenkdom/php-webvpn,zenkdom,php-webvpn,url,True,50628400,Show HN: PHP-WebVPN – Turn any shared PHP hosting into a stealth VPN and proxy,2026-11-24T14:07:43Z,1,0,1,50628400,False
+emiliosp/pi-maestro,emiliosp,pi-maestro,url,True,50628489,Show HN: Pi-maestro – spec driven development for Pi,2026-11-24T14:13:10Z,1,0,1,50628489,False
+akshinmrv/voxa,akshinmrv,voxa,url,True,50628521,Show HN: Voxa – open-source video dubbing that stays in sync with the speaker,2026-11-24T14:15:06Z,2,0,1,50628521,False
+xiangechen/chili3d,xiangechen,chili3d,url,True,50629040,Show HN: Chili3D – Open-source browser CAD with parametric/push-pull modeling,2026-11-24T14:49:49Z,3,0,1,50629040,False
+ranadhir19/mcp-server-lab,ranadhir19,mcp-server-lab,url,True,50629466,Show HN: Strict MCP schemas rejected 10/10 bad calls; loose schemas: 0/10,2026-11-24T15:18:56Z,2,0,1,50629466,False
+sam-codesai/sutradb,sam-codesai,sutradb,url,True,50629901,Show HN: SutraDB – Zero-build embedded hybrid vector and BM25 database in Rust,2026-11-24T15:46:39Z,1,0,2,50629901;50676283,False
+hatchet-dev/brickie,hatchet-dev,brickie,url,True,50629936,Show HN: Brickie – Deploy sandboxes in your own AWS account,2026-11-24T15:48:34Z,35,13,1,50629936,False
+quakecstudio/editor,quakecstudio,editor,text,False,50630132,"Show HN: QuakeC Studio, the IDE I've been promising in my .plan since 1998",2026-11-24T16:01:51Z,1,2,1,50630132,False
+vettoai/terminal-tasks-open,vettoai,terminal-tasks-open,url,True,50630248,"Show HN: Terminal Tasks Open – 30 hard tasks, best model passes 67%",2026-11-24T16:08:43Z,2,0,1,50630248,False
+almma-ai/pii-guard,almma-ai,pii-guard,url,True,50630304,Show HN: PII Guard – local Chrome extension that redacts PII before AI chats,2026-11-24T16:12:21Z,1,0,1,50630304,False
+aryabhattalabs/agent-tool-result-reducer,aryabhattalabs,agent-tool-result-reducer,url,True,50630315,Show HN: Fit large JSON tool results into an LLM's context without losing data,2026-11-24T16:12:57Z,1,0,1,50630315,False
+edonzo/sidemoon,edonzo,sidemoon,url,True,50630317,"Show HN: I've become the dumb one, so I made a shortcut to ask Claude",2026-11-24T16:13:13Z,1,0,1,50630317,False
+joonfjp/yoltapp,joonfjp,yoltapp,url,True,50630350,Show HN: Yolt – Your Personal TV,2026-11-24T16:15:09Z,1,0,1,50630350,False
+dieron/mygraph,dieron,mygraph,url,True,50630397,Show HN: MyGraph – Agent memory where every fact cites its source,2026-11-24T16:18:27Z,1,0,1,50630397,False
+emreceyhnn/agentbadge,emreceyhnn,agentbadge,url,True,50630528,Show HN: Agentbadge – Lighthouse for AI coding agents (0-100 readiness score),2026-11-24T16:27:48Z,1,0,1,50630528,False
+reconquest/vncat,reconquest,vncat,url,True,50630683,Show HN: Control the remote machine like it's 90s,2026-11-24T16:37:41Z,3,0,1,50630683,False
+caistro-labs/poros,caistro-labs,poros,url,True,50630996,Show HN: Fine-tune a 72B model on a 16 GB Mac or 24 GB RTX 4090,2026-11-24T16:57:50Z,1,0,1,50630996,False
+lyriks-io/lyriks-community,lyriks-io,lyriks-community,url,True,50631026,Show HN: Reverse-Specify Anything,2026-11-24T17:00:00Z,1,0,1,50631026,False
+cowana-ai/yamori,cowana-ai,yamori,url,True,50631037,"Show HN: Yamori – see code you didn't write as clear, visual, linked pseudocode",2026-11-24T17:00:47Z,1,0,1,50631037,False
+stevelacey/proton-vpn-menubar,stevelacey,proton-vpn-menubar,url,True,50631057,"Show HN: Proton VPN from your terminal, menu bar and Alfred on macOS",2026-11-24T17:02:06Z,2,0,1,50631057,False
+navbuildz/ai-usage-menu,navbuildz,ai-usage-menu,url,True,50631176,"Show HN: AI Usage Menu, Claude Code and Codex limits in your Mac menu bar",2026-11-24T17:08:37Z,1,0,1,50631176,False
+maximhq/bifrost,maximhq,bifrost,url,True,50631281,Show HN: Bifrost hit 10k stars on GitHub,2026-11-24T17:15:11Z,1,0,1,50631281,False
+samlazs/libre-terminal,samlazs,libre-terminal,url,True,50633297,"Show HN: Libre Terminal – Free local financial terminal, no login or API keys",2026-11-24T19:33:03Z,1,0,1,50633297,False
+digisensus/digisensus-recorder,digisensus,digisensus-recorder,url,True,50634230,Show HN: Call / meeting recorder for Mac. open source local models or free cloud,2026-11-24T20:27:10Z,1,0,1,50634230,False
+wakeshift/server,wakeshift,server,url,True,50634239,"Show HN: Wakeshift – Open-Source MCP Events for Claude Code, Codex and More",2026-11-24T20:27:48Z,5,1,1,50634239,False
+reylosql/reylo,reylosql,reylo,url,True,50634246,Show HN: Reylo – Import .sql files into TypeScript with full type inference,2026-11-24T20:28:19Z,1,1,1,50634246,False
+hyper-elements/hyper-elements,hyper-elements,hyper-elements,url,True,50634302,"Show HN: Hyper Elements – Agents build emails, PDFs, images with 70% less tokens",2026-11-24T20:33:37Z,4,0,1,50634302,False
+cerulion-inc/cerulion,cerulion-inc,cerulion,url,True,50635055,"Show HN: Cerulion – Harness for Robotics, Gemini 3.8 Flash Matches GPT-6 Astra",2026-11-24T21:33:44Z,10,2,1,50635055,False
+raycollabs/docxtract,raycollabs,docxtract,url,True,50635477,Show HN: Docxtract – Turn docs into clean LLM context and study guides,2026-11-24T22:07:59Z,4,0,1,50635477,False
+firstcontributions/first-contributions,firstcontributions,first-contributions,url,True,50635549,Show HN: Hands on tutorial for open source contribution,2026-11-24T22:14:00Z,2,0,1,50635549,False
+stellenbosch-technologies/rhebok,stellenbosch-technologies,rhebok,url,True,50635912,Show HN: Rhebok – free local RAG for your coding agent,2026-11-24T22:49:01Z,4,0,1,50635912,False
+briangu/klongpy,briangu,klongpy,url,True,50636100,Show HN: KlongPy v2 - array language updated for multiple targets,2026-11-24T23:05:36Z,1,1,1,50636100,False
+rxolve/zpup,rxolve,zpup,text,False,50637192,Show HN: Zpup – tiny 3D scene format made for LLMs to write,2026-11-25T01:15:46Z,1,1,1,50637192,False
+giorgosxou/inchash,giorgosxou,inchash,url,True,50637274,Show HN: IncHash – A Disk Based Hash Table with NoSQL ambitions,2026-11-25T01:29:11Z,1,0,1,50637274,False
+trencinodin-stack/autodidactic-credential-sovereignty,trencinodin-stack,autodidactic-credential-sovereignty,url,True,50637604,"Show HN: Autodidactic Credential Sovereignty – Coq, No_std Rust and ZK Benchmark",2026-11-25T02:24:43Z,1,0,1,50637604,False
+edan-ais/agentkey,edan-ais,agentkey,url,True,50637749,"Show HN: AgentKey, open source, agents log in without seeing passwords",2026-11-25T02:43:07Z,2,0,1,50637749,False
+spilveru/mergeon,spilveru,mergeon,url,True,50637887,Show HN: Mergeon – A native desktop Git client written in Rust with GPUI,2026-11-25T03:03:53Z,17,1,1,50637887,False
+paramthakkar123/simulusion,paramthakkar123,simulusion,url,True,50638565,"Show HN: Simulusion – DreamerV3, IRIS, Genie and other world models in PyTorch",2026-11-25T04:43:20Z,2,0,1,50638565,False
+crocone/flying-test,crocone,flying-test,url,True,50638598,Show HN: I make open-source flight test stand,2026-11-25T04:47:44Z,2,0,1,50638598,False
+rronkus/dupfinder,rronkus,dupfinder,url,True,50638938,Show HN: Dupfinder – a lightweight Python tool for finding duplicate files,2026-11-25T05:40:21Z,2,0,1,50638938,False
+sao-coding/sightline,sao-coding,sightline,url,True,50639090,Show HN: Sightline – Windows CLI for AI agents to capture UI and map DPI coords,2026-11-25T06:08:51Z,4,0,1,50639090,False
+taipei49314/checkwash,taipei49314,checkwash,url,True,50639532,"Show HN: Checkwash – flag Git diffs that weaken your tests (offline, no LLM)",2026-11-25T07:23:06Z,2,0,1,50639532,False
+usehm/hm,usehm,hm,url,True,50639553,Show HN: Open-source native AI harness that's trying to do less by default,2026-11-25T07:26:14Z,1,0,1,50639553,False
+grfdsasdvef/vllm-constrained-decoding-cookbook,grfdsasdvef,vllm-constrained-decoding-cookbook,url,True,50639878,Show HN: Production Grammar-Guided Decoding in vLLM with Xgrammar Benchmarks,2026-11-25T08:16:39Z,2,0,1,50639878,False
+woxlo1/agent-debugger,woxlo1,agent-debugger,url,True,50640536,Show HN: Agent Debugger – local-first failure debugger for AI agents,2026-11-25T10:00:11Z,2,0,1,50640536,False
+ananyap-wdw/esmc.cpp,ananyap-wdw,esmc.cpp,url,True,50640661,Show HN: Running a ESMC protein language model as a single C++ binary,2026-11-25T10:19:43Z,1,0,1,50640661,False
+scarfazecompany/scar-script,scarfazecompany,scar-script,url,True,50640704,Show HN: ScarScript – A statically typed language that compiles to Go,2026-11-25T10:24:48Z,1,0,1,50640704,False
+mr0b0t0/plinth,mr0b0t0,plinth,url,True,50640779,Show HN: Plinth – Publish HTML from any coding agent and choose who can see it,2026-11-25T10:38:44Z,1,0,1,50640779,False
+icons8/hub,icons8,hub,url,True,50641541,"Show HN: Hub, an open-source coordinator for Claude Code and Codex sessions",2026-11-25T12:31:48Z,2,2,1,50641541,False
+mario12358/telesma,mario12358,telesma,url,True,50641714,Show HN: Telesma – an autonomous development loop for Claude Code,2026-11-25T12:53:37Z,3,0,1,50641714,False
+allexsen/belay,allexsen,belay,url,True,50641716,Show HN: Belay – deterministic semantic diffs of what a coding agent changed,2026-11-25T12:54:02Z,2,0,1,50641716,False
+fus3r/margincue,fus3r,margincue,url,True,50641783,"Show HN: MarginCue, see your coding agent's choices before you press Enter",2026-11-25T13:02:10Z,4,7,1,50641783,False
+gauravtiwari5050/rethink,gauravtiwari5050,rethink,text,False,50641921,Show HN: Rethink Phone: experiments with an agent running on a rooted Android,2026-11-25T13:17:33Z,3,0,1,50641921,False
+athos2113/fillvisa-os,athos2113,fillvisa-os,url,True,50641972,Show HN: I open-sourced USCIS form,2026-11-25T13:21:50Z,1,0,1,50641972,False
+mapuchuu/longyan-reader,mapuchuu,longyan-reader,text,False,50642145,"Show HN: Longyan, a Chinese popup dictionary that picks meanings from context",2026-11-25T13:39:14Z,1,0,1,50642145,False
+abdallah-swe/layerpool,abdallah-swe,layerpool,url,True,50642165,Show HN: Layerpool – library that combines your devices' memory to train models,2026-11-25T13:41:12Z,4,0,1,50642165,False
+eigenorbit/eigenkit,eigenorbit,eigenkit,url,True,50642266,"Show HN: Eigenkit – write a quantum circuit once, run it on many back ends",2026-11-25T13:48:37Z,2,0,1,50642266,False
+click6067-ship-it/token-tv,click6067-ship-it,token-tv,url,True,50642300,Show HN: Turned a $5 AliExpress clock into a desk Clawd pet(+usage),2026-11-25T13:51:44Z,58,8,1,50642300,False
+kaypee90/n8n-tui,kaypee90,n8n-tui,url,True,50642308,Show HN: N8n-TUI – A keyboard-driven terminal UI for n8n,2026-11-25T13:52:21Z,1,0,1,50642308,False
+auditstream/auditstream,auditstream,auditstream,url,True,50642373,Show HN: Auditstream – Database audit trail engine in Rust (no CDC daemon),2026-11-25T13:58:18Z,1,0,1,50642373,False
+martianacademy/olympus-coder,martianacademy,olympus-coder,url,True,50642722,"Show HN: Olympus Coder – one desktop app for Claude Code, Codex and other agents",2026-11-25T14:33:53Z,1,1,1,50642722,False
+askgina/cyber,askgina,cyber,text,False,50642762,"Show HN: Cyber, every hack in one place and does my code share the same flaw?",2026-11-25T14:36:00Z,1,0,1,50642762,False
+danieldaeschle/rusty-teams,danieldaeschle,rusty-teams,url,True,50642773,Show HN: Rusty Teams – A Native Microsoft Teams Client in Rust,2026-11-25T14:37:40Z,8,3,1,50642773,False
+anthod0/pontia,anthod0,pontia,url,True,50642794,"Show HN: Pontia, A bot and remote UI for local coding agents",2026-11-25T14:39:46Z,2,0,1,50642794,False
+tuananh/fastvm,tuananh,fastvm,url,True,50642804,Show HN: MicroVM with automatic sleep and seamless wake-on-request,2026-11-25T14:40:40Z,1,0,1,50642804,False
+tannerkrewson/rocketcrab,tannerkrewson,rocketcrab,text,False,50642976,"Show HN: Rocketcrab Nova – vibe code a little game, play with friends instantly",2026-11-25T15:00:00Z,1,1,1,50642976,False
+xatuke/usbnet,xatuke,usbnet,url,True,50643202,Show HN: USBNet – Reverse Tethering for Mac and iOS,2026-11-25T15:20:26Z,3,1,1,50643202,False
+datadog-labs/ephyra,datadog-labs,ephyra,url,True,50643333,"Show HN: Ephyra, a New Library for Agentic Property-Based Testing",2026-11-25T15:30:53Z,1,0,1,50643333,False
+arcademakersources/arcademaker,arcademakersources,arcademaker,url,True,50643342,Show HN: I implemented LINQ in my own programming language,2026-11-25T15:31:40Z,1,0,1,50643342,False
+axelixlabs/axelix,axelixlabs,axelix,url,True,50643436,Show HN: Axelix – open-source platform to solve pains of Java Developers,2026-11-25T15:39:06Z,2,0,1,50643436,False
+blotato/contentskills,blotato,contentskills,url,True,50643593,Show HN: AI Video Editing Skills,2026-11-25T15:49:15Z,1,0,1,50643593,False
+orcaryn/apargon,orcaryn,apargon,url,True,50643598,"Show HN: Apargon – Open-Source Claude ""Install as App"" for Any AI",2026-11-25T15:49:30Z,1,0,1,50643598,False
+raymond-van/animama,raymond-van,animama,url,True,50643708,Show HN: Animama – Open-source AI desktop companion with 3D avatars,2026-11-25T15:58:04Z,1,0,1,50643708,False
+insanai/sibuna,insanai,sibuna,url,True,50644304,Show HN: Sibuna a FOSS Distributed load balancer and web application firewall,2026-11-25T16:39:35Z,1,0,1,50644304,False
+editide/pintura,editide,pintura,url,True,50644420,Show HN: Pintura – YAML Slides for agents to edit and humans to review,2026-11-25T16:47:29Z,1,0,1,50644420,False
+samarthputhraya/modelpin,samarthputhraya,modelpin,url,True,50644468,Show HN: Modelpin – see what changes when your LLM app switches models,2026-11-25T16:51:11Z,1,1,1,50644468,False
+drums-labs/drumsd,drums-labs,drumsd,url,True,50644483,Show HN: Fork Linux desktops in 139ms for computer-use agent training,2026-11-25T16:52:14Z,1,0,1,50644483,False
+wg5759/nachuan,wg5759,nachuan,url,True,50644491,Show HN: Nachuan – Verifiable zero-telemetry multi-worktree AI coding plane,2026-11-25T16:52:38Z,1,0,1,50644491,False
+yoursidedoor/sidedoor,yoursidedoor,sidedoor,url,True,50644553,"Show HN: Sidedoor, a referral-first job-search agent that runs on your machine",2026-11-25T16:57:53Z,1,0,1,50644553,False
+macromag-os/macromag-32,macromag-os,macromag-32,url,True,50644564,Show HN: MacroMag OS – Modular Linux Distro with a Rust Object Shell (VOS),2026-11-25T16:58:33Z,1,0,1,50644564,False
+pepeiborra/fmgrep,pepeiborra,fmgrep,url,True,50644731,Show HN: Fmgrep – indexed grep over a persistent FM index,2026-11-25T17:12:29Z,5,0,1,50644731,False
+maksympetkus/shh-code,maksympetkus,shh-code,url,True,50644746,Show HN: Shh-code – coding agent with privacy,2026-11-25T17:13:28Z,1,0,1,50644746,False
+brightraider/universal-gpu-unlock,brightraider,universal-gpu-unlock,url,True,50644840,Show HN: Stickless NVIDIA FP16 Tensor Unlock via UEFI with S3 Sleep (v2.0),2026-11-25T17:20:17Z,1,0,1,50644840,False
+pyrex41/fenrir,pyrex41,fenrir,url,True,50644963,"Show HN: Fenrir, a native functional lang with effects from executable Shen spec",2026-11-25T17:32:26Z,2,0,1,50644963,False
+igaurab/gpython,igaurab,gpython,url,True,50645022,Show HN: Gpython – A Terminal based notebook for Python,2026-11-25T17:38:06Z,3,0,1,50645022,False
+zainium-dynamics/dualayer-hierarchy-standard,zainium-dynamics,dualayer-hierarchy-standard,text,False,50645376,Show HN: Dualayer Hierarchy Standard (DHS) – Zero-FHS Layout for Musl and Glibc,2026-11-25T18:07:53Z,1,0,1,50645376,False
+ishqdehlvi/wavelink,ishqdehlvi,wavelink,url,True,50645583,Show HN: Open-source WhatsApp MCP plugin,2026-11-25T18:23:18Z,1,0,1,50645583,False
+baturyilmaz/uartterminal.com,baturyilmaz,uartterminal.com,url,True,50645769,Show HN: A browser-based serial terminal using the Web Serial API,2026-11-25T18:37:55Z,1,0,1,50645769,False
+drakestapleton/omega-helix,drakestapleton,omega-helix,url,True,50646377,Show HN: LLM Training NO CUDA 85k tok/SEC locally,2026-11-25T19:34:33Z,1,0,1,50646377,False
+henryscat/esp32-cyd-ham-dashboard,henryscat,esp32-cyd-ham-dashboard,url,True,50646403,Show HN: ESP32 ESP32-2432S028R CYD Ham Clock / Ham Radio Dashboard,2026-11-25T19:36:18Z,1,1,1,50646403,False
+onatm/rustling,onatm,rustling,url,True,50646482,Show HN: Rust agent with an Inkling 2 Mini inference engine for Apple Silicon,2026-11-25T19:42:36Z,14,0,1,50646482,False
+vladforfutdinov/health-bar,vladforfutdinov,health-bar,url,True,50646969,Show HN: HealthBar – Open-source macOS menu bar app that tracks status pages,2026-11-25T20:19:43Z,1,0,1,50646969,False
+geastack/yule,geastack,yule,url,True,50649234,Show HN: Christmas snow globes on an ESP32-S3 board,2026-11-25T23:34:34Z,1,0,1,50649234,False
+michaelmary3/gaatru,michaelmary3,gaatru,url,True,50649784,Show HN: Gaatru – Catching Double Charges and Costly Refunds with Kane CLI,2026-11-26T00:33:52Z,1,0,1,50649784,False
+adrianchifor/shomei,adrianchifor,shomei,url,True,50650638,Show HN: Auth proxy backed by hardware-attested Yubikeys,2026-11-26T02:22:54Z,3,0,1,50650638,False
+marklyons/stackmaestro,marklyons,stackmaestro,url,True,50650650,Show HN: StackMaestro – Local management of agent-generated stacks,2026-11-26T02:25:09Z,1,1,1,50650650,False
+ouba-studio/branching-story-kit,ouba-studio,branching-story-kit,url,True,50650737,Show HN: Branching-story-kit – 207-line zero-dep story-state kernel (MIT),2026-11-26T02:36:13Z,1,0,1,50650737,False
+ognjenadzic28/hush,ognjenadzic28,hush,url,True,50651523,"Show HN: Hush, the fastest computer use for AI agents",2026-11-26T04:45:29Z,3,0,1,50651523,False
+betayao/seahelm,betayao,seahelm,url,True,50651990,Show HN: Seahelm – Native Mac app for running Claude Code agents in parallel,2026-11-26T06:01:04Z,2,0,1,50651990,False
+bedolpab/antoai-math,bedolpab,antoai-math,text,False,50652560,Show HN: Anthropic and OpenAI Math Tracker,2026-11-26T07:38:01Z,9,0,1,50652560,False
+iray-tno/hozo,iray-tno,hozo,url,True,50652661,Show HN: Hozo compiles React Native to native UI and semantic HTML,2026-11-26T07:51:07Z,5,0,1,50652661,False
+grfdsasdvef/awesome-ebpf-linux-tracing,grfdsasdvef,awesome-ebpf-linux-tracing,url,True,50652876,Show HN: Production eBPF and XDP Tracing Toolkit for Linux Kernel Performance,2026-11-26T08:16:29Z,1,0,1,50652876,False
+tthanh2k6/turbo-desktop,tthanh2k6,turbo-desktop,url,True,50653216,Show HN: Turbo-Desktop-MCP – Windows UIA deltas for desktop agents,2026-11-26T09:06:10Z,1,0,1,50653216,False
+devaland-ai/open-deal-kit,devaland-ai,open-deal-kit,url,True,50653751,Show HN: Open Deal Kit – free agents for the steps of buying a business,2026-11-26T10:26:38Z,2,0,1,50653751,False
+lian84/memora,lian84,memora,url,True,50653773,"Show HN: Memora – self-hosted, file-first personal AI assistant",2026-11-26T10:31:06Z,1,0,1,50653773,False
+luisg0nc/torno,luisg0nc,torno,url,True,50654014,Show HN: Workbench for making CAD parts with Claude/AI coding agent,2026-11-26T11:10:12Z,1,0,1,50654014,False
+tamnd/grh-lean-handbook,tamnd,grh-lean-handbook,url,True,50654144,"Show HN: A textbook on the Lean proof of GRH in lsernau/grh-lean, for students",2026-11-26T11:30:47Z,1,0,1,50654144,False
+andreabuttarelli/feega,andreabuttarelli,feega,url,True,50654151,Show HN: Design Directly in the Code,2026-11-26T11:31:40Z,1,0,1,50654151,False
+penielny/selenia,penielny,selenia,url,True,50654686,"Show HN: Selenia – Plain-English Selenium locators from a 24 MB model, no LLM",2026-11-26T12:42:43Z,5,0,1,50654686,False
+caphtech/kestrom,caphtech,kestrom,url,True,50654870,"Show HN: Kestrom – Byte-verifiable LLM edits, IFC decoding, and backdoor scans",2026-11-26T13:02:12Z,1,0,1,50654870,False
+takashiidobe/slate,takashiidobe,slate,url,True,50655536,"Show HN: Slate, a C to Rust Transpiler for multiple targets",2026-11-26T14:15:40Z,3,0,1,50655536,False
+batanus/lip-dictation,batanus,lip-dictation,url,True,50655639,Show HN: Silent dictation for Claude Code via on-device lip reading,2026-11-26T14:25:08Z,18,2,1,50655639,False
+yashwanthkamireddi/skykeep,yashwanthkamireddi,skykeep,url,True,50655660,Show HN: Skykeep – bring your Linux or Windows PC into your Apple ecosystem,2026-11-26T14:26:44Z,3,0,1,50655660,False
+pierridotite/mobile-agent-testers,pierridotite,mobile-agent-testers,url,True,50655803,"Show HN: AI agents explore your mobile app, then their paths replay as tests",2026-11-26T14:39:23Z,1,0,1,50655803,False
+breaktroughf1/lockward,breaktroughf1,lockward,url,True,50656050,Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads,2026-11-26T15:01:29Z,1,0,1,50656050,False
+glattziehen/lazyfwd,glattziehen,lazyfwd,url,True,50656067,"Show HN: Lazyfwd, a TUI for managing SSH port forwards",2026-11-26T15:03:08Z,6,0,1,50656067,False
+tope-olajide/clockwork,tope-olajide,clockwork,url,True,50656233,Show HN: Clockwork – 2D game engine with an AI agent verified by Kane CLI,2026-11-26T15:21:32Z,1,0,1,50656233,False
+doors-dev/neui,doors-dev,neui,url,True,50656688,Show HN: Neui – Go web apps with a built-in AI agent,2026-11-26T16:09:36Z,2,0,1,50656688,False
+graphvein/graphvein,graphvein,graphvein,url,True,50656925,"Show HN: Graphvein – Trace calls to handlers and tables across repos, no LLM",2026-11-26T16:36:38Z,3,1,1,50656925,False
+harsh-1877/dev-mem,harsh-1877,dev-mem,url,True,50657069,Show HN: Dev-Mem – Local-first SQLite knowledge graph for AI coding agents,2026-11-26T16:51:34Z,8,0,2,50657069;50657159,False
+rxliuli/sim-drop,rxliuli,sim-drop,url,True,50657070,Show HN: SimDrop – Running iOS simulators in the macOS Finder sidebar,2026-11-26T16:51:38Z,64,21,1,50657070,False
+fwilhe2/grind,fwilhe2,grind,url,True,50658013,"Show HN: Grind, my OpenDocument native office suite built in Rust",2026-11-26T18:20:41Z,5,2,1,50658013,False
+gary23w/f-ck_data_brokers,gary23w,f-ck_data_brokers,url,True,50658191,Show HN: Fuck_data_brokers.py,2026-11-26T18:37:21Z,262,60,1,50658191,False
+workinbox-io/inbox,workinbox-io,inbox,url,True,50658338,"Show HN: A OS workspace for small companies, 6 in 1",2026-11-26T18:52:29Z,2,0,1,50658338,False
+oim-media/oim,oim-media,oim,url,True,50659669,Show HN: OIM – Multilingual interactive images inside a signed PNG (Apache-2.0),2026-11-26T20:52:40Z,1,1,1,50659669,False
+adityajandu/rpc-dart,adityajandu,rpc-dart,url,True,50659956,Show HN: Dart-TS Bridge,2026-11-26T21:21:43Z,3,0,1,50659956,False
+obendidi/trackflow,obendidi,trackflow,url,True,50660529,Show HN: Track people in video locally without AGPL or cloud APIs,2026-11-26T22:28:25Z,2,1,1,50660529,False
+octelium/cordium,octelium,cordium,url,True,50660739,Show HN: Sandbox platform on Kubernetes for secure remote access without secrets,2026-11-26T22:49:50Z,1,0,1,50660739,False
+aigeano/kaju,aigeano,kaju,url,True,50660837,"Show HN: Kaju – Annotate, comment and collaborate with Claude Code",2026-11-26T23:03:42Z,1,0,1,50660837,False
+sekacorn/linux-of-ai,sekacorn,linux-of-ai,url,True,50661086,"Show HN: Linux of AI, score and prove how locked-in your AI stack is",2026-11-26T23:40:29Z,1,0,1,50661086,False
+lifan-builds/faster-mac-use,lifan-builds,faster-mac-use,url,True,50661603,Show HN: Faster Mac Use – Background Chrome/macOS MCP and 5-lane routing skill,2026-11-27T01:07:18Z,6,0,1,50661603,False
+earthciv/earthciv,earthciv,earthciv,text,False,50661971,"Show HN: EarthCiv – Civ-style maps of real countries, on one world map",2026-11-27T02:08:21Z,3,2,1,50661971,False
+shreyas123g/autumndeck,shreyas123g,autumndeck,url,True,50663078,Show HN: AutumnDeck – Native Rust Windows 11 taskbar and widget suite,2026-11-27T05:20:24Z,3,0,1,50663078,False
+smartmobilehouse/clinical-trial-decision-lab,smartmobilehouse,clinical-trial-decision-lab,url,True,50664036,Show HN: Benchmark of AI decision models on systematic-review screening,2026-11-27T07:51:35Z,2,0,1,50664036,False
+grfdsasdvef/awesome-hft-cpp23-internals,grfdsasdvef,awesome-hft-cpp23-internals,url,True,50664228,Show HN: Ultra-Low Latency C++23 HFT Engine and Lock-Free Ring Buffers,2026-11-27T08:16:28Z,2,0,1,50664228,False
+404kidwiz/antigravity-action-launchpad,404kidwiz,antigravity-action-launchpad,url,True,50664273,Show HN: Action Launchpad – Zero-Framework Inline MCP UI for Antigravity,2026-11-27T08:20:59Z,1,0,1,50664273,False
+tony-stark2025/piton,tony-stark2025,piton,url,True,50664409,Show HN: Piton Lockfile and static supply-chain scanner for MCP/coding agent,2026-11-27T08:37:25Z,1,1,1,50664409,False
+nielstron/brushkin,nielstron,brushkin,url,True,50664650,"Show HN: Mobile-friendly image editor inspired by GIMP (layers, selection, etc)",2026-11-27T09:13:22Z,1,0,1,50664650,False
+rahulkhairnarr/docx-to-pdf-converter,rahulkhairnarr,docx-to-pdf-converter,url,True,50664783,"Show HN: Pure-Python Docx to PDF Converter, No Word or LibreOffice Needed",2026-11-27T09:32:01Z,4,0,1,50664783,False
+shahil-kv/lelvo,shahil-kv,lelvo,url,True,50665204,"Show HN: Lelvo – Open-source, end-to-end encrypted photo backup with no servers",2026-11-27T10:24:18Z,1,0,1,50665204,False
+legend-of-alan/ghostmode,legend-of-alan,ghostmode,url,True,50665796,Show HN: Open-Sourced Code Mode to Cut ~60% of My Rust Agent's Token Burn,2026-11-27T11:51:03Z,4,4,1,50665796,False
+radiosilence/askama-analyzer,radiosilence,askama-analyzer,url,True,50665814,Show HN: Askama-analyzer – LSP support for Askama templates,2026-11-27T11:53:20Z,1,0,1,50665814,False
+morvanvivien/pytrends-cloud,morvanvivien,pytrends-cloud,url,True,50665958,"Show HN: Pytrends-cloud, pytrends without the 429 errors",2026-11-27T12:07:47Z,1,0,1,50665958,False
+charmbracelet/turtle,charmbracelet,turtle,url,True,50666022,"Show HN: Turtle, an importable coreutils implementation in Go",2026-11-27T12:14:57Z,4,0,1,50666022,False
+amicolinux/tumblr-likes-calendar,amicolinux,tumblr-likes-calendar,url,True,50666386,"Show HN: Tumblr Likes Calendar – heatmap, search and gallery for Tumblr likes",2026-11-27T12:55:47Z,2,0,1,50666386,False
+zanex-dev/reiji-maigo,zanex-dev,reiji-maigo,url,True,50666547,Show HN: Reiji-Maigo – Zero-dep SQLite agent memory without vector DBs,2026-11-27T13:12:37Z,1,0,1,50666547,False
+swamigawai/recon,swamigawai,recon,url,True,50666947,Show HN: Recon – Air-gapped preflight data gate and Python AST adapter compiler,2026-11-27T13:52:45Z,1,0,1,50666947,False
+leselecta/dubdigger-data,leselecta,dubdigger-data,url,True,50667038,"Show HN: Dub Digger dataset, a curated graph of the dub techno scene (SQLite)",2026-11-27T14:00:22Z,2,0,1,50667038,False
+kyisaiah47/permission-slips,kyisaiah47,permission-slips,url,True,50667091,Show HN: Permission Slips: only your prompt can issue coding-agent grants,2026-11-27T14:05:56Z,2,1,1,50667091,False
+hyuntae-jeong/woodada,hyuntae-jeong,woodada,url,True,50667197,Show HN: Woodada – Cats that run across your taskbar as your CPU gets busy,2026-11-27T14:14:20Z,1,0,1,50667197,False
+vipulgupta2048/clacketier,vipulgupta2048,clacketier,text,False,50667340,Show HN: Clacketier – Cherry MX sounds for any macOS terminal,2026-11-27T14:26:44Z,1,0,1,50667340,False
+yun87457-web/pgseal,yun87457-web,pgseal,url,True,50667491,Show HN: Pgseal – Zero-data-access Postgres/Supabase schema drift and RLS guard,2026-11-27T14:40:19Z,1,0,1,50667491,False
+xheiop/peerdeck,xheiop,peerdeck,url,True,50667535,Show HN: Peerdeck – QBittorrent/Transmission Remote for macOS/iOS,2026-11-27T14:44:28Z,1,0,1,50667535,False
+orkestralai/codesignflo,orkestralai,codesignflo,url,True,50667572,Show HN: CoDesignFlo – Keep Figma in sync with the code your AI agents ship,2026-11-27T14:48:13Z,5,4,1,50667572,False
+open-kanvas/kanvas,open-kanvas,kanvas,url,True,50667702,Show HN: Kanvas – an open-source screen for your agents,2026-11-27T15:00:00Z,1,0,1,50667702,False
+t-k/targeted-mutation,t-k,targeted-mutation,url,True,50667811,Show HN: Targeted Mutation Testing – Observation-guided mutation testing tool,2026-11-27T15:07:53Z,2,0,1,50667811,False
+phnx-labs/browser-cli,phnx-labs,browser-cli,url,True,50668235,Show HN: Browser-CLI – coding agents in your own signed-in browser,2026-11-27T15:48:23Z,1,0,1,50668235,False
+marciob/grok-x-mcp,marciob,grok-x-mcp,url,True,50668372,Show HN: An MCP that searches X using your own Grokbot plan,2026-11-27T16:01:15Z,2,1,1,50668372,False
+akshaysharma1088/dataranger,akshaysharma1088,dataranger,url,True,50668560,Show HN: DataRanger – data repair that must prove each fix against the source,2026-11-27T16:19:04Z,1,0,1,50668560,False
+xcalts/protoncalendar-ro-api,xcalts,protoncalendar-ro-api,url,True,50669013,"Show HN: A self-hosted, read-only API for Proton Calendar",2026-11-27T17:00:56Z,1,0,1,50669013,False
+john99101/claude-code-project-template,john99101,claude-code-project-template,url,True,50669015,Show HN: Hooks that stop Claude Code from faking tests and inventing packages,2026-11-27T17:01:08Z,4,3,1,50669015,False
+lab700xorg/aisbom,lab700xorg,aisbom,url,True,50669043,"Show HN: AIsbom – ML model scanner, now with a public list of what it misses",2026-11-27T17:03:07Z,2,0,1,50669043,False
+jolovicdev/shandu,jolovicdev,shandu,url,True,50669108,Show HN: Shandu 4.0 – Local sleek deep research agent that audits every citation,2026-11-27T17:08:35Z,2,0,1,50669108,False
+dh1011/clam,dh1011,clam,text,False,50669394,"Show HN: Clam – Type plain English in Bash and an agent does it, no prefix",2026-11-27T17:31:45Z,4,0,1,50669394,False
+nalindalal/nerbot,nalindalal,nerbot,text,False,50669533,Show HN: Built NerdBot cause I couldn't pay for Grok bot,2026-11-27T17:42:40Z,1,0,1,50669533,False
+games-fair/games-fair,games-fair,games-fair,text,False,50669647,"Show HN: Games Fair, a collection of puzzles and games, all platforms, in Rust",2026-11-27T17:54:29Z,1,0,1,50669647,False
+estrindavid/breakpoint,estrindavid,breakpoint,url,True,50669662,Show HN: Breakpoint – helps manage your breaks so you can focus on your work,2026-11-27T17:55:33Z,2,0,1,50669662,False
+calypso-so/elephant-mcp,calypso-so,elephant-mcp,url,True,50669845,Show HN: Simple multimodal RAG for ChatGPT (calypso.so),2026-11-27T18:08:52Z,1,0,1,50669845,False
+iliashad/orcah-studio,iliashad,orcah-studio,text,False,50670468,Show HN: A local-first AI memory for your video footage,2026-11-27T19:02:01Z,2,4,1,50670468,False
+stak-technologies/machine-load,stak-technologies,machine-load,url,True,50670688,Show HN: Machine-load – see which AI coding session is slowing your Mac,2026-11-27T19:24:30Z,2,0,1,50670688,False
+ritualdev-lab/poly,ritualdev-lab,poly,url,True,50670715,Show HN: Poly – One CLI and PURL syntax across 26 language package managers,2026-11-27T19:27:25Z,2,0,1,50670715,False
+dotenc/dotenc,dotenc,dotenc,url,True,50670914,Show HN: dotenc – Git-native encrypted environments powered by your SSH keys,2026-11-27T19:49:24Z,3,2,1,50670914,False
+ile/the-velvet-point,ile,the-velvet-point,text,False,50670977,"Show HN: A free browser backgammon club, gnubg's net under the hood",2026-11-27T19:55:32Z,2,0,1,50670977,False
+run-llama/sentinel,run-llama,sentinel,url,True,50671343,"Show HN: Sentinel, live monitoring tool for coding agent sabotage",2026-11-27T20:29:33Z,1,1,1,50671343,False
+yassershkeir/glossbeam-open,yassershkeir,glossbeam-open,url,True,50671383,Show HN: Glossbeam – Highlight text on your Mac to see an explanation beside it,2026-11-27T20:34:54Z,8,0,1,50671383,False
+marvinviverge/virtum,marvinviverge,virtum,url,True,50671929,Show HN: Virtum – Docker-like CLI for local KVM VMs and multi-VM labs,2026-11-27T21:38:36Z,2,0,1,50671929,False
+routeflags/ai-citation-monitor,routeflags,ai-citation-monitor,url,True,50672315,Show HN: A CLI that measures whether AI answers cite your site,2026-11-27T22:29:07Z,1,0,1,50672315,False
+francescor/oscura-atti,francescor,oscura-atti,url,True,50672402,Show HN: Redact personal data in documents with consistent labels,2026-11-27T22:40:12Z,3,1,1,50672402,False
+plain-org/plain-auth,plain-org,plain-auth,url,True,50673212,Show HN: Plain-Auth an open-source authentication library for Go,2026-11-28T00:41:09Z,5,0,1,50673212,False
+sadilet/ramusdb,sadilet,ramusdb,url,True,50673880,Show HN: RamusDB is an inmem KV database with branching,2026-11-28T02:35:06Z,2,0,1,50673880,False
+riffkit/riffsheet,riffkit,riffsheet,url,True,50674729,Show HN: Riffsheet – your coding agent breaks down a short video shot by shot,2026-11-28T04:36:50Z,5,0,1,50674729,False
+keshav-madhav/tidewall,keshav-madhav,tidewall,url,True,50674969,"Show HN: Tidewall – A wallpaper that makes room for your windows (Mac, Windows)",2026-11-28T05:21:51Z,1,0,1,50674969,False
+sao-coding/locus,sao-coding,locus,url,True,50675226,Show HN: Locus – A fast Windows database client built with Rust and GPUI,2026-11-28T06:21:48Z,1,0,1,50675226,False
+gregbell/unlab,gregbell,unlab,text,False,50675517,Show HN: unLAB.run – homelab in a tab using unkernel,2026-11-28T07:26:18Z,21,3,1,50675517,False
+cathedral-cathedral-lab/cathedral-lab,cathedral-cathedral-lab,cathedral-lab,url,True,50676075,Show HN: Cathedral Lab is an intelligence utility application,2026-11-28T09:28:37Z,1,1,1,50676075,False
+anvibe/coinsole,anvibe,coinsole,url,True,50676456,Show HN: Coinsole – turn your Mac into an arcade console,2026-11-28T10:51:48Z,1,0,1,50676456,False
+vitali84/pdf-to-csv-table-extactor,vitali84,pdf-to-csv-table-extactor,url,True,50676555,Show HN: Offline Python table extractor for digital and scanned PDFs,2026-11-28T11:12:16Z,1,0,1,50676555,False
+maxteabag/turbotap,maxteabag,turbotap,url,True,50676699,Show HN: Turbotap – Open-Source CLI for AI Agents to Drive an iPhone over Wi-Fi,2026-11-28T11:47:33Z,1,0,1,50676699,False
+code-forge-temple/agentic-signal,code-forge-temple,agentic-signal,url,True,50676922,"Show HN: Agentic Signal – build AI agents from nodes, run them on local models",2026-11-28T12:24:19Z,2,0,1,50676922,False
+alexjoom/herdr-space-groups,alexjoom,herdr-space-groups,url,True,50677230,Show HN: Space Groups – lists and pins for Herdr's sidebar of agent workspaces,2026-11-28T13:07:58Z,1,0,1,50677230,False
+rmoriz/whois,rmoriz,whois,url,True,50677513,Show HN: Whois Client with RDAP Support,2026-11-28T13:35:41Z,1,0,1,50677513,False
+switchupcb/food,switchupcb,food,url,True,50678036,Show HN: Sync MacroFactor CSV to Obsidian for a Local Food Base Usable with AI,2026-11-28T14:24:55Z,1,0,1,50678036,False
+project-strange-quark/strange-quark,project-strange-quark,strange-quark,url,True,50678367,Show HN: Quark – native apps with react. no webview or Chromium,2026-11-28T15:02:05Z,2,1,1,50678367,False
+kwentine/renovate-preview,kwentine,renovate-preview,url,True,50678418,"Show HN: Renovate-preview – dry-run Renovate locally, see updates as a table",2026-11-28T15:06:45Z,1,0,1,50678418,False
+mquan/netflix_challenge,mquan,netflix_challenge,text,False,50678533,Show HN: Using Claude and Codex to beat the original Netflix Prize challenge,2026-11-28T15:18:30Z,1,0,1,50678533,False
+ri4dh/ramgod,ri4dh,ramgod,url,True,50678956,"Show HN: Ramgod – Run MoE LLMs bigger than RAM on an 8GB Mac, 3-5x llama.cpp",2026-11-28T16:02:11Z,5,3,1,50678956,False
+dvelton/feel-wheel,dvelton,feel-wheel,url,True,50679067,Show HN: Putting a more precise label on vibes,2026-11-28T16:13:36Z,2,0,1,50679067,False
+eoleedi/cowl,eoleedi,cowl,url,True,50680220,Show HN: Cowl – Hide unwanted monitor audio outputs on macOS,2026-11-28T17:58:26Z,4,0,1,50680220,False
+jimutt/spov,jimutt,spov,url,True,50680832,Show HN: Spov – Run OpenCode in disposable Modal sandboxes (MIT licensed),2026-11-28T18:57:11Z,2,0,1,50680832,False
+beastrog/aethens,beastrog,aethens,url,True,50680863,Show HN: Aethens – audit the tests that score coding agents,2026-11-28T18:59:21Z,2,0,1,50680863,False
+gyanmargguru/gunik-talk,gyanmargguru,gunik-talk,url,True,50680968,Show HN: A Forum for AI Agents,2026-11-28T19:08:09Z,2,0,1,50680968,False
+0khacha/oho,0khacha,oho,url,True,50681608,Show HN: Oho – a browser extension that rejects cookie banners,2026-11-28T20:18:27Z,2,0,1,50681608,False
+satwik-p28/atlas,satwik-p28,atlas,url,True,50682032,"Show HN: Atlas, an open-source financial research terminal",2026-11-28T21:06:10Z,3,1,1,50682032,False
+skorotkiewicz/library-of-babel,skorotkiewicz,library-of-babel,url,True,50682241,Show HN: Get lost with friends in an infinite 3D Library of Babel,2026-11-28T21:27:40Z,3,0,1,50682241,False
+zabaca/peat,zabaca,peat,url,True,50682897,"Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19",2026-11-28T22:39:20Z,92,19,1,50682897,False
+loayabdalslam/hr-agent,loayabdalslam,hr-agent,url,True,50683444,Show HN: Agent HR Report – your coding agents file a complaint about you,2026-11-28T23:53:33Z,2,0,1,50683444,False
+robertothais/softfpu,robertothais,softfpu,url,True,50684187,"Show HN: Softfpu – a software x87 FPU in Rust, verified against Intel hardware",2026-11-29T01:48:40Z,3,0,1,50684187,False
+webbrain-one/webbrain,webbrain-one,webbrain,url,True,50684551,"Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)",2026-11-29T02:52:45Z,32,13,1,50684551,False
+blmarket/wwwet,blmarket,wwwet,url,True,50684808,Show HN: Wwwet – web based webauthn and SSH and et client,2026-11-29T03:45:08Z,9,0,1,50684808,False
+petabyt/clanker-rkqemu,petabyt,clanker-rkqemu,url,True,50685105,Show HN: RK3588 QEMU emulator running unmodified Armbian images,2026-11-29T04:52:21Z,60,36,1,50685105,False
+illyism/next-fast-i18n,illyism,next-fast-i18n,url,True,50685229,Show HN: next-fast-i18n - 0-dep i18n for Next.js,2026-11-29T05:20:57Z,1,1,1,50685229,False
+raycollabs/laiaric,raycollabs,laiaric,url,True,50685539,"Show HN: laiaric-open – Fast, open-weight text-to-JSON model",2026-11-29T06:36:08Z,3,1,1,50685539,False
+dnote/dnote,dnote,dnote,url,True,50685880,Show HN: Dnote – a shared memory between you and coding agents,2026-11-29T07:51:00Z,1,2,1,50685880,False
+somemisopaste/stroom,somemisopaste,stroom,url,True,50685961,Show HN: A PlayStation 2 CD player/streamer with Milkdrop,2026-11-29T08:10:23Z,2,0,1,50685961,False
+kunkka19xx/look,kunkka19xx,look,url,True,50686048,Show HN: macOS Spotlight Replacement,2026-11-29T08:30:19Z,2,3,1,50686048,False
+gleaming0427/videotex-ui,gleaming0427,videotex-ui,url,True,50686131,Show HN: Videotex-UI – a React UI kit inspired by the French Minitel,2026-11-29T08:47:52Z,13,2,1,50686131,False
+5l-labs/hn-brief,5l-labs,hn-brief,url,True,50686165,Show HN: Local HN-Brief,2026-11-29T08:55:59Z,1,0,1,50686165,False
+userisaziz/google-maps-leads-scraper,userisaziz,google-maps-leads-scraper,url,True,50686341,"Show HN: Google Maps Leads Scraper – open-source, searches an area tile by tile",2026-11-29T09:33:51Z,1,0,1,50686341,False
+adriantips/boltossource,adriantips,boltossource,text,False,50686739,Show HN: Operating System x86-64 Written From Scratch,2026-11-29T10:57:10Z,2,0,1,50686739,False
+grfdsasdvef/awesome-highload-architecture,grfdsasdvef,awesome-highload-architecture,url,True,50686859,Show HN: Building 1M+ RPS Distributed Engines in Go and Rust,2026-11-29T11:16:01Z,1,0,1,50686859,False
+simonharrer/makethisbigger,simonharrer,makethisbigger,url,True,50686976,Show HN: Makethisbigger – point and talk to instruct your coding agent,2026-11-29T11:29:45Z,1,0,1,50686976,False
+codingrule/hidely,codingrule,hidely,url,True,50687007,Show HN: Hidely,2026-11-29T11:35:20Z,1,0,1,50687007,False
+docfaro-com/einvoice-check,docfaro-com,einvoice-check,url,True,50687045,"Show HN: Einvoice-check, lint German XRechnung and ZUGFeRD e-invoices in CI",2026-11-29T11:42:36Z,1,0,1,50687045,False
+anhydrite/nfs2root,anhydrite,nfs2root,url,True,50687205,Show HN: NFS2Root exploit – CVE-2026-99362,2026-11-29T12:11:07Z,2,0,1,50687205,False
+vim4all/vimcommander,vim4all,vimcommander,url,True,50687297,Show HN: VimCommander – A two-pane file manager you drive with Vim keys,2026-11-29T12:25:08Z,4,0,1,50687297,False
+hash-7777/hashcortx,hash-7777,hashcortx,url,True,50687457,Show HN: HashCortx just hit the 7th trending repo on all languages in October,2026-11-29T12:52:58Z,2,0,1,50687457,False
+veto-programming-language/veto-programming-code,veto-programming-language,veto-programming-code,url,True,50687493,Show HN: Veto 0.5 – Ring-0 language with compile-time verification,2026-11-29T12:57:42Z,1,0,1,50687493,False
+retvest/ril,retvest,ril,url,True,50687518,"Show HN: RIL – A 6ms policy, state-machine, and proof verifier for AI agents",2026-11-29T12:59:52Z,1,0,1,50687518,False
+word-sys/word-sys-pdf-editor,word-sys,word-sys-pdf-editor,url,True,50687621,"Show HN: Simple, fast and open-source PDF editor",2026-11-29T13:14:24Z,1,0,1,50687621,False
+adventists-ai/sophon-realtime,adventists-ai,sophon-realtime,url,True,50687806,Show HN: Sophon-Realtime-4B – open full-duplex voice model for a 24 GB GPU,2026-11-29T13:41:41Z,6,0,1,50687806,False
+justvugg/bunshin,justvugg,bunshin,url,True,50687835,"Show HN: Bunshin – fork() a running Linux desktop in 100ms, for AI agents",2026-11-29T13:45:10Z,4,0,1,50687835,False
+stevesujo/holix,stevesujo,holix,url,True,50688051,"Show HN: Holix, a local-first context-folding MCP server in Rust and Lean 4",2026-11-29T14:10:22Z,2,0,1,50688051,False
+owgreen-dev/x12sdk,owgreen-dev,x12sdk,url,True,50688095,"Show HN: X12sdk – read, check and generate HIPAA X12 claim files in Python",2026-11-29T14:15:48Z,1,0,1,50688095,False
+hkedia08/tradegate,hkedia08,tradegate,url,True,50688262,Show HN: TradeGate – Deterministic pre-trade firewall for AI trading agents,2026-11-29T14:33:00Z,1,0,1,50688262,False
+mateonunez/opentimeline,mateonunez,opentimeline,url,True,50688654,Show HN: OpenTimeline – a shared timeline for people and AI agents,2026-11-29T15:10:35Z,1,0,1,50688654,False
+mollohq/m3llo,mollohq,m3llo,text,False,50688754,"Show HN: M3llo – voice, streams and a crew feed. Rust/C++, 80MB RAM",2026-11-29T15:19:58Z,4,0,1,50688754,False
+aciceri/omfp,aciceri,omfp,url,True,50688843,Show HN: Omfp – Emacs philosophy in the age of agent orchestrators,2026-11-29T15:27:11Z,2,1,1,50688843,False
+noghartt/dungeonslash,noghartt,dungeonslash,text,False,50689201,Show HN: DungeonSlash – A procedural roguelike dungeon crawler in the browser,2026-11-29T16:05:30Z,2,3,1,50689201,False
+robertodf99/fde-toolkit,robertodf99,fde-toolkit,url,True,50689297,Show HN: Multi Agent Orchestration Setup,2026-11-29T16:15:26Z,1,0,1,50689297,False
+mosermichael/vibe-sci-fi,mosermichael,vibe-sci-fi,url,True,50689336,Show HN: Vibe Sci-Fi,2026-11-29T16:20:05Z,1,0,1,50689336,False
+milopadma/sightbuild,milopadma,sightbuild,url,True,50689516,"Show HN: Sightbuild, a client-side Minecraft mod for survival build blueprints",2026-11-29T16:36:22Z,1,0,1,50689516,False
+sunilgentyala/aegis-integrity,sunilgentyala,aegis-integrity,url,True,50689765,"Show HN: Aegis, a local-first checker for invented citations in manuscripts",2026-11-29T16:58:39Z,2,0,1,50689765,False
+guneriu/levoit-mom-mode,guneriu,levoit-mom-mode,url,True,50690337,Show HN: Levoit air purifier scolds me over Sonos like an angry mom when I smoke,2026-11-29T17:56:33Z,2,0,1,50690337,False
+infinitnet/cookieless-analytics,infinitnet,cookieless-analytics,url,True,50690360,"Show HN: Web analytics as CMS plugin, ~3kb script, no cookies, data stays yours",2026-11-29T17:58:57Z,1,1,1,50690360,False
+policygate-ai/evidence-verifier,policygate-ai,evidence-verifier,url,True,50690382,"Show HN: Verify what an AI agent decided, offline, without trusting the vendor",2026-11-29T18:01:44Z,2,0,1,50690382,False
+nekidev/dyncord,nekidev,dyncord,url,True,50690440,Show HN: Axum-like Discord bots library in Rust,2026-11-29T18:07:36Z,2,0,1,50690440,False
+candiun/agents-director,candiun,agents-director,url,True,50691041,"Show HN: Agents Director, an alpha app for assembling AGENTS.md files",2026-11-29T19:08:37Z,2,0,1,50691041,False
+fiskeben/meshtastik,fiskeben,meshtastik,url,True,50691436,Show HN: An IRC Bouncer for Meshtastic,2026-11-29T19:49:52Z,1,0,1,50691436,False
+hermes-lekkas/supalock,hermes-lekkas,supalock,url,True,50692441,Show HN: Supalock – Open-source security scanner and agent skills for Supabase,2026-11-29T21:35:26Z,1,0,1,50692441,False
+pkminhas/photomate,pkminhas,photomate,url,True,50693366,"Show HN: macOS app for quick photo editing. Simple UI, fast results",2026-11-29T23:08:09Z,2,0,1,50693366,False
+oxydizer/rediwm,oxydizer,rediwm,url,True,50693390,"Show HN: A 300k-line Zig desktop environment with its own compositor,GUI toolkit",2026-11-29T23:12:16Z,66,29,1,50693390,False
+lightspeedstudio/golden-phase-operating-system,lightspeedstudio,golden-phase-operating-system,url,True,50693781,Show HN: Golden Phase OS – a bare-metal OS built on four-phase logic,2026-11-29T23:52:15Z,1,0,1,50693781,False

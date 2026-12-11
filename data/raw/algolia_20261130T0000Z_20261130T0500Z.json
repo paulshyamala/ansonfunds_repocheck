@@ -1,0 +1,595 @@
+{
+ "fetched_at": "2026-12-11T02:04:49Z",
+ "pages": [
+  {
+   "exhaustive": {
+    "nbHits": true,
+    "typo": true
+   },
+   "exhaustiveNbHits": true,
+   "exhaustiveTypo": true,
+   "hits": [
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "bnchandrapal"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: Zephy \u2013 Find end-of-life software in your repos, images and SBOMs"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://github.com/0xbadshah/zephy"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_bnchandrapal",
+      "story_50695846",
+      "show_hn"
+     ],
+     "author": "bnchandrapal",
+     "created_at": "2026-11-30T04:47:19Z",
+     "created_at_i": 1796014039,
+     "num_comments": 0,
+     "objectID": "50695846",
+     "points": 3,
+     "story_id": 50695846,
+     "title": "Show HN: Zephy \u2013 Find end-of-life software in your repos, images and SBOMs",
+     "updated_at": "2026-11-30T12:47:11Z",
+     "url": "https://github.com/0xbadshah/zephy"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "geoctl"
+      },
+      "story_text": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Cordium is a FOSS, self-hosted, identity-based, general-purpose sandbox platform built on Kubernetes. The differentiator here is that Cordium automatically assigns an identity to each sandbox to provide &quot;secretless&quot; secure zero-trust remote access to resources/infrastructure (e.g. APIs, SSH, databases, k8s, etc.) without having to hold credentials and secrets (e.g. API keys and access tokens, SSH private keys/passwords, database passwords, mTLS private keys, etc.) inside the sandbox.\nThe way it works is that every Cordium sandbox includes an Octelium ZTNA client (see <a href=\"https://github.com/octelium/octelium\" rel=\"nofollow\">https://github.com/octelium/octelium</a>) which routes requests from the sandbox to the upstream resources through the Octelium Cluster running on the same underlying Kubernetes cluster over WireGuard tunnels. In the Octelium Cluster, each upstream resource is protected by a corresponding identity-aware proxy that actually holds the upstream credential that injects the credential on-the-fly to the upstream if the downstream (i.e. the Cordium sandbox) is authorized by an Octelium policy. Both Cordium and Octelium Clusters run on the exact same underlying Kubernetes cluster.<p>In short, Cordium is basically a sandbox platform with a _dual nature_: it doesn't just provide isolated execution runtimes but it also provides an identity and access infrastructure to provide secure secretless remote access, identity management, L7-aware access control and visibility for every request originating from within the sandbox. You can use it for various use cases from a personal self-hosted GitHub Codespaces alternative for remote development as well as a scalable sandbox platform for AI agents to access infrastructure without handling them your credentials at scale.<p>The primary features include declarative management, Templates and prebuilds, persistent, ephemeral and forkable storage via Kubernetes volume snapshots, lifecycle tasks, controls such as linux caps, read-only filesystem and egress control, access and management over web portal/SSH/CLI as well as SDKs in Go/Rust/Python/Typescript. You can learn more about Cordium, its features in detail and how it works, please visit the docs at <a href=\"https://octelium.com/docs/cordium/latest/overview/intro\" rel=\"nofollow\">https://octelium.com/docs/cordium/latest/overview/intro</a><p>You can also try a live demo for the Cordium web portal at <a href=\"https://demo.octelium.com/cordium\" rel=\"nofollow\">https://demo.octelium.com/cordium</a> and a CLI playground at <a href=\"https://demo.octelium.com/cli\" rel=\"nofollow\">https://demo.octelium.com/cli</a>"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: FOSS identity-based sandbox platform on K8s that eliminates credentials"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://github.com/octelium/cordium"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_geoctl",
+      "story_50695759",
+      "show_hn"
+     ],
+     "author": "geoctl",
+     "created_at": "2026-11-30T04:28:48Z",
+     "created_at_i": 1796012928,
+     "num_comments": 0,
+     "objectID": "50695759",
+     "points": 4,
+     "story_id": 50695759,
+     "story_text": "Cordium is a FOSS, self-hosted, identity-based, general-purpose sandbox platform built on Kubernetes. The differentiator here is that Cordium automatically assigns an identity to each sandbox to provide &quot;secretless&quot; secure zero-trust remote access to resources&#x2F;infrastructure (e.g. APIs, SSH, databases, k8s, etc.) without having to hold credentials and secrets (e.g. API keys and access tokens, SSH private keys&#x2F;passwords, database passwords, mTLS private keys, etc.) inside the sandbox.\nThe way it works is that every Cordium sandbox includes an Octelium ZTNA client (see <a href=\"https:&#x2F;&#x2F;github.com&#x2F;octelium&#x2F;octelium\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;octelium&#x2F;octelium</a>) which routes requests from the sandbox to the upstream resources through the Octelium Cluster running on the same underlying Kubernetes cluster over WireGuard tunnels. In the Octelium Cluster, each upstream resource is protected by a corresponding identity-aware proxy that actually holds the upstream credential that injects the credential on-the-fly to the upstream if the downstream (i.e. the Cordium sandbox) is authorized by an Octelium policy. Both Cordium and Octelium Clusters run on the exact same underlying Kubernetes cluster.<p>In short, Cordium is basically a sandbox platform with a _dual nature_: it doesn&#x27;t just provide isolated execution runtimes but it also provides an identity and access infrastructure to provide secure secretless remote access, identity management, L7-aware access control and visibility for every request originating from within the sandbox. You can use it for various use cases from a personal self-hosted GitHub Codespaces alternative for remote development as well as a scalable sandbox platform for AI agents to access infrastructure without handling them your credentials at scale.<p>The primary features include declarative management, Templates and prebuilds, persistent, ephemeral and forkable storage via Kubernetes volume snapshots, lifecycle tasks, controls such as linux caps, read-only filesystem and egress control, access and management over web portal&#x2F;SSH&#x2F;CLI as well as SDKs in Go&#x2F;Rust&#x2F;Python&#x2F;Typescript. You can learn more about Cordium, its features in detail and how it works, please visit the docs at <a href=\"https:&#x2F;&#x2F;octelium.com&#x2F;docs&#x2F;cordium&#x2F;latest&#x2F;overview&#x2F;intro\" rel=\"nofollow\">https:&#x2F;&#x2F;octelium.com&#x2F;docs&#x2F;cordium&#x2F;latest&#x2F;overview&#x2F;intro</a><p>You can also try a live demo for the Cordium web portal at <a href=\"https:&#x2F;&#x2F;demo.octelium.com&#x2F;cordium\" rel=\"nofollow\">https:&#x2F;&#x2F;demo.octelium.com&#x2F;cordium</a> and a CLI playground at <a href=\"https:&#x2F;&#x2F;demo.octelium.com&#x2F;cli\" rel=\"nofollow\">https:&#x2F;&#x2F;demo.octelium.com&#x2F;cli</a>",
+     "title": "Show HN: FOSS identity-based sandbox platform on K8s that eliminates credentials",
+     "updated_at": "2026-11-30T06:49:25Z",
+     "url": "https://github.com/octelium/cordium"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "shubham3582"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: TulaDB \u2013 a ledger database with holds, limits and idempotent retries"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://tuladb.com/docs/quick-eval/"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_shubham3582",
+      "story_50695421",
+      "show_hn"
+     ],
+     "author": "shubham3582",
+     "children": [
+      50695426
+     ],
+     "created_at": "2026-11-30T03:29:14Z",
+     "created_at_i": 1796009354,
+     "num_comments": 0,
+     "objectID": "50695421",
+     "points": 1,
+     "story_id": 50695421,
+     "title": "Show HN: TulaDB \u2013 a ledger database with holds, limits and idempotent retries",
+     "updated_at": "2026-11-30T03:30:55Z",
+     "url": "https://tuladb.com/docs/quick-eval/"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "blendemini"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: Record a Playwright test in a cloud browser, then watch it run"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://blendra.app/try"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_blendemini",
+      "story_50695404",
+      "show_hn"
+     ],
+     "author": "blendemini",
+     "children": [
+      50695406
+     ],
+     "created_at": "2026-11-30T03:26:16Z",
+     "created_at_i": 1796009176,
+     "num_comments": 0,
+     "objectID": "50695404",
+     "points": 2,
+     "story_id": 50695404,
+     "title": "Show HN: Record a Playwright test in a cloud browser, then watch it run",
+     "updated_at": "2026-11-30T05:07:10Z",
+     "url": "https://blendra.app/try"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "vikrantrathore"
+      },
+      "story_text": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Hi Everyone,<p>I have been using haproxy for my work, but then to implement Web Application Firewall and also to protect from AI bot attacks its bit harder to do with plugins. So initially I built sibuna as an experiment to learn zig (later moved to rust due to the way community treated my work and intentions) to build a web application firewall similar to cloudflare enterprise product running behind haproxy. One issue in that approach was that I cannot handle TLS and required the frontend to change it, so thought to convert sibuna into a load balancer and web application firewall.<p>Also thought sibuna can help with post-quantum cryptography support for things which cannot be easily changed, so included details on how companies can leverage sibuna to comply with various post quantum crytography mandate in future.<p>It has detailed documentation including every design choice and details which you can verify.<p>Also it has packages for openbsd, freebsd, linux, windows and osx.<p>You can find the project landing page with all the details at: <a href=\"https://insanai.github.io/sibuna/\" rel=\"nofollow\">https://insanai.github.io/sibuna/</a><p>This project is done with extensive coding help from LLM (large language models), so there might be some areas I might not have been able to review, but tried my best with as much efforts as possible to cross verify the implementation through adversarial efforts."
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: Sibuna \u2013 A FOSS easy clustered load balancer to protect from AI bots"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://github.com/insanai/sibuna"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_vikrantrathore",
+      "story_50695403",
+      "show_hn"
+     ],
+     "author": "vikrantrathore",
+     "created_at": "2026-11-30T03:26:08Z",
+     "created_at_i": 1796009168,
+     "num_comments": 0,
+     "objectID": "50695403",
+     "points": 1,
+     "story_id": 50695403,
+     "story_text": "Hi Everyone,<p>I have been using haproxy for my work, but then to implement Web Application Firewall and also to protect from AI bot attacks its bit harder to do with plugins. So initially I built sibuna as an experiment to learn zig (later moved to rust due to the way community treated my work and intentions) to build a web application firewall similar to cloudflare enterprise product running behind haproxy. One issue in that approach was that I cannot handle TLS and required the frontend to change it, so thought to convert sibuna into a load balancer and web application firewall.<p>Also thought sibuna can help with post-quantum cryptography support for things which cannot be easily changed, so included details on how companies can leverage sibuna to comply with various post quantum crytography mandate in future.<p>It has detailed documentation including every design choice and details which you can verify.<p>Also it has packages for openbsd, freebsd, linux, windows and osx.<p>You can find the project landing page with all the details at: <a href=\"https:&#x2F;&#x2F;insanai.github.io&#x2F;sibuna&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;insanai.github.io&#x2F;sibuna&#x2F;</a><p>This project is done with extensive coding help from LLM (large language models), so there might be some areas I might not have been able to review, but tried my best with as much efforts as possible to cross verify the implementation through adversarial efforts.",
+     "title": "Show HN: Sibuna \u2013 A FOSS easy clustered load balancer to protect from AI bots",
+     "updated_at": "2026-11-30T03:30:55Z",
+     "url": "https://github.com/insanai/sibuna"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "imbobbytables"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: An early-warning system for when RSA kicks the bucket"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://fucked.natey.sh"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_imbobbytables",
+      "story_50695186",
+      "show_hn"
+     ],
+     "author": "imbobbytables",
+     "children": [
+      50698172,
+      50697684
+     ],
+     "created_at": "2026-11-30T02:51:38Z",
+     "created_at_i": 1796007098,
+     "num_comments": 2,
+     "objectID": "50695186",
+     "points": 7,
+     "story_id": 50695186,
+     "title": "Show HN: An early-warning system for when RSA kicks the bucket",
+     "updated_at": "2026-12-07T19:34:00Z",
+     "url": "https://fucked.natey.sh"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "rahul_cloudhike"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: InkFolio \u2013 Handwritten notes app with AI for iPad and iPhone"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://apps.apple.com/us/app/inkfolio-handwritten-notes/id6830744573"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_rahul_cloudhike",
+      "story_50695103",
+      "show_hn"
+     ],
+     "author": "rahul_cloudhike",
+     "children": [
+      50695106
+     ],
+     "created_at": "2026-11-30T02:38:45Z",
+     "created_at_i": 1796006325,
+     "num_comments": 1,
+     "objectID": "50695103",
+     "points": 2,
+     "story_id": 50695103,
+     "title": "Show HN: InkFolio \u2013 Handwritten notes app with AI for iPad and iPhone",
+     "updated_at": "2026-11-30T02:45:55Z",
+     "url": "https://apps.apple.com/us/app/inkfolio-handwritten-notes/id6830744573"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "alazarmb"
+      },
+      "story_text": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "thought, why not have models respond in any text box I type in?<p>vibed with astra"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: Genie \u2013 any model, at any text box"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://github.com/Lazarus-931/genie"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_alazarmb",
+      "story_50695083",
+      "show_hn"
+     ],
+     "author": "alazarmb",
+     "created_at": "2026-11-30T02:36:28Z",
+     "created_at_i": 1796006188,
+     "num_comments": 0,
+     "objectID": "50695083",
+     "points": 1,
+     "story_id": 50695083,
+     "story_text": "thought, why not have models respond in any text box I type in?<p>vibed with astra",
+     "title": "Show HN: Genie \u2013 any model, at any text box",
+     "updated_at": "2026-11-30T02:38:40Z",
+     "url": "https://github.com/Lazarus-931/genie"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "drjsarat"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: Zero-retention pre-payment IBAN/VAT/LEI CSV checker and XDR-1 receipts"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://hcrb.in/shield"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_drjsarat",
+      "story_50694651",
+      "show_hn"
+     ],
+     "author": "drjsarat",
+     "children": [
+      50694656
+     ],
+     "created_at": "2026-11-30T01:40:21Z",
+     "created_at_i": 1796002821,
+     "num_comments": 0,
+     "objectID": "50694651",
+     "points": 1,
+     "story_id": 50694651,
+     "title": "Show HN: Zero-retention pre-payment IBAN/VAT/LEI CSV checker and XDR-1 receipts",
+     "updated_at": "2026-11-30T01:42:26Z",
+     "url": "https://hcrb.in/shield"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "eskibars"
+      },
+      "story_text": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Like I'm sure many here, I've been thinking a lot about secure software and how it's (d)evolving, especially in the face of agents.  I led security from a product side on several big open source companies and others that have been highly regulated, and I think the whole thing is just completely broken and getting much more broken quickly.<p>Companies go through SOC 2, ISO 27001 (and similar) to supposedly show they're doing secure software development, but basically <i>none</i> of that was ever great for ensuring software security and now that agents are writing a lot of code, many of them aren't even following what little guidelines actually existed.<p>You go through a pentest and maybe have to show you're doing code scanning with these frameworks once per year, but a lot of times the pentests provide limited coverage and for every other month in the year, they're out of date.<p>Your company wants to increase its velocity so you're all using agents, and agents are notoriously good at writing functional code and notoriously good at finding exploits but also (often counterintuitively) notoriously bad at writing <i>secure</i> functional code.<p>Some people realize this and realize the arms race, so they seek to increase their scan frequency for vulnerabilities.  They look for agents to help with this, but all of the frontier labs don't know how to tease apart bad actors from legitimate security-conscious teams, so they downgrade to dumber models or reject requests to do penetration testers.<p>So the launch: I've built ZeroQuarry to do live penetration tests and security code scans and now I'm launching the ability to teach agents how to securely develop code and follow your organization's SDLC policies over MCP.  It dynamically builds skills and dynamically delivers them over the wire to your agents based on your policies. So if you have a policy around security backports or private releases of security fixes and those policies include things like &quot;should run a security scan before release,&quot; ZeroQuarry can now <i>teach</i> your agents how to do that via MCP.<p>I've written up how ZeroQuarry does this at <a href=\"https://zeroquarry.com/research/skills-over-mcp/\" rel=\"nofollow\">https://zeroquarry.com/research/skills-over-mcp/</a> and recorded a demo video at <a href=\"https://www.youtube.com/watch?v=_QJznt6nsKc\" rel=\"nofollow\">https://www.youtube.com/watch?v=_QJznt6nsKc</a><p>(I've written up how we contain our agents at <a href=\"https://zeroquarry.com/research/agent-containment/\" rel=\"nofollow\">https://zeroquarry.com/research/agent-containment/</a> for those that are curious)<p>I'd love to get feedback from the community!"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: Teaching agents your secure development practices over MCP"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://zeroquarry.com/research/skills-over-mcp/"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_eskibars",
+      "story_50694644",
+      "show_hn"
+     ],
+     "author": "eskibars",
+     "children": [
+      50702058,
+      50697781
+     ],
+     "created_at": "2026-11-30T01:39:00Z",
+     "created_at_i": 1796002740,
+     "num_comments": 0,
+     "objectID": "50694644",
+     "points": 2,
+     "story_id": 50694644,
+     "story_text": "Like I&#x27;m sure many here, I&#x27;ve been thinking a lot about secure software and how it&#x27;s (d)evolving, especially in the face of agents.  I led security from a product side on several big open source companies and others that have been highly regulated, and I think the whole thing is just completely broken and getting much more broken quickly.<p>Companies go through SOC 2, ISO 27001 (and similar) to supposedly show they&#x27;re doing secure software development, but basically <i>none</i> of that was ever great for ensuring software security and now that agents are writing a lot of code, many of them aren&#x27;t even following what little guidelines actually existed.<p>You go through a pentest and maybe have to show you&#x27;re doing code scanning with these frameworks once per year, but a lot of times the pentests provide limited coverage and for every other month in the year, they&#x27;re out of date.<p>Your company wants to increase its velocity so you&#x27;re all using agents, and agents are notoriously good at writing functional code and notoriously good at finding exploits but also (often counterintuitively) notoriously bad at writing <i>secure</i> functional code.<p>Some people realize this and realize the arms race, so they seek to increase their scan frequency for vulnerabilities.  They look for agents to help with this, but all of the frontier labs don&#x27;t know how to tease apart bad actors from legitimate security-conscious teams, so they downgrade to dumber models or reject requests to do penetration testers.<p>So the launch: I&#x27;ve built ZeroQuarry to do live penetration tests and security code scans and now I&#x27;m launching the ability to teach agents how to securely develop code and follow your organization&#x27;s SDLC policies over MCP.  It dynamically builds skills and dynamically delivers them over the wire to your agents based on your policies. So if you have a policy around security backports or private releases of security fixes and those policies include things like &quot;should run a security scan before release,&quot; ZeroQuarry can now <i>teach</i> your agents how to do that via MCP.<p>I&#x27;ve written up how ZeroQuarry does this at <a href=\"https:&#x2F;&#x2F;zeroquarry.com&#x2F;research&#x2F;skills-over-mcp&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;zeroquarry.com&#x2F;research&#x2F;skills-over-mcp&#x2F;</a> and recorded a demo video at <a href=\"https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=_QJznt6nsKc\" rel=\"nofollow\">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=_QJznt6nsKc</a><p>(I&#x27;ve written up how we contain our agents at <a href=\"https:&#x2F;&#x2F;zeroquarry.com&#x2F;research&#x2F;agent-containment&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;zeroquarry.com&#x2F;research&#x2F;agent-containment&#x2F;</a> for those that are curious)<p>I&#x27;d love to get feedback from the community!",
+     "title": "Show HN: Teaching agents your secure development practices over MCP",
+     "updated_at": "2026-11-30T16:38:30Z",
+     "url": "https://zeroquarry.com/research/skills-over-mcp/"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "williamz902"
+      },
+      "story_text": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "There is someone out there who can help you with literally anything you need. Write your request in plain English, the way you would say it to a friend. MatchClick will find the person who can help with your request and setup a chat. It also takes your personality into consideration, so that you don't clash. It's intelligent enough to know if you need someone close by, far away, or online. Or you can offer your own skills and services, or just chat to people we think you would get on well with."
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: Ask for anything, we'll find the person who can help"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://www.matchclick.ai/"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_williamz902",
+      "story_50694246",
+      "show_hn"
+     ],
+     "author": "williamz902",
+     "children": [
+      50694528
+     ],
+     "created_at": "2026-11-30T00:45:09Z",
+     "created_at_i": 1795999509,
+     "num_comments": 1,
+     "objectID": "50694246",
+     "points": 2,
+     "story_id": 50694246,
+     "story_text": "There is someone out there who can help you with literally anything you need. Write your request in plain English, the way you would say it to a friend. MatchClick will find the person who can help with your request and setup a chat. It also takes your personality into consideration, so that you don&#x27;t clash. It&#x27;s intelligent enough to know if you need someone close by, far away, or online. Or you can offer your own skills and services, or just chat to people we think you would get on well with.",
+     "title": "Show HN: Ask for anything, we'll find the person who can help",
+     "updated_at": "2026-11-30T01:28:54Z",
+     "url": "https://www.matchclick.ai/"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "pavithrarajan22"
+      },
+      "story_text": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Hey everyone,<p>This is my first post on HN and I've always been someone who went through others' posts. Hopefully, this idea interest you and would really love some feedback!<p>A while back I came across SadServers through a LinkedIn post. It's been one of the most useful ways I've found to practice real troubleshooting. Thanks fduran for building this.<p>I wanted to keep practising on my own machine as well, offline and sometimes with no time limit if I am deep into reading some docs, so I built brokenbox. It's a small Python CLI that runs the same kind of scenario in disposable KVM VMs.<p>How it works:<p>- Each scenario is a qcow2 copy-on-write overlay on a shared golden image, created through libvirt. cloud-init creates the user and SSH keys.<p>- the setup and checker scripts are piped to root over SSH stdin, so they're never written to the guest's disk and you can't read the answer from inside the VM.<p>- After setup, a disk+memory snapshot is taken, so reset is near-instant and is useful if someone does end up messing up the VM while troubleshooting.<p>There are 15 scenarios so far. Each one is based on a question people keep asking on Stack Exchange, and those questions for inspiration are linked in the scenario. I've personally solved these as well and was a fun learning experience.<p>If you loved this, I'd love contributions on tasks as well.<p>It needs Linux with KVM and libvirt. I wrote more about why and how I built it in <a href=\"https://pavithra.dev/blogs/5\" rel=\"nofollow\">https://pavithra.dev/blogs/5</a>"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: Brokenbox-a local environment to practice troubleshooting"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://brokenbox.org"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_pavithrarajan22",
+      "story_50694178",
+      "show_hn"
+     ],
+     "author": "pavithrarajan22",
+     "children": [
+      50694818,
+      50700483
+     ],
+     "created_at": "2026-11-30T00:36:06Z",
+     "created_at_i": 1795998966,
+     "num_comments": 3,
+     "objectID": "50694178",
+     "points": 5,
+     "story_id": 50694178,
+     "story_text": "Hey everyone,<p>This is my first post on HN and I&#x27;ve always been someone who went through others&#x27; posts. Hopefully, this idea interest you and would really love some feedback!<p>A while back I came across SadServers through a LinkedIn post. It&#x27;s been one of the most useful ways I&#x27;ve found to practice real troubleshooting. Thanks fduran for building this.<p>I wanted to keep practising on my own machine as well, offline and sometimes with no time limit if I am deep into reading some docs, so I built brokenbox. It&#x27;s a small Python CLI that runs the same kind of scenario in disposable KVM VMs.<p>How it works:<p>- Each scenario is a qcow2 copy-on-write overlay on a shared golden image, created through libvirt. cloud-init creates the user and SSH keys.<p>- the setup and checker scripts are piped to root over SSH stdin, so they&#x27;re never written to the guest&#x27;s disk and you can&#x27;t read the answer from inside the VM.<p>- After setup, a disk+memory snapshot is taken, so reset is near-instant and is useful if someone does end up messing up the VM while troubleshooting.<p>There are 15 scenarios so far. Each one is based on a question people keep asking on Stack Exchange, and those questions for inspiration are linked in the scenario. I&#x27;ve personally solved these as well and was a fun learning experience.<p>If you loved this, I&#x27;d love contributions on tasks as well.<p>It needs Linux with KVM and libvirt. I wrote more about why and how I built it in <a href=\"https:&#x2F;&#x2F;pavithra.dev&#x2F;blogs&#x2F;5\" rel=\"nofollow\">https:&#x2F;&#x2F;pavithra.dev&#x2F;blogs&#x2F;5</a>",
+     "title": "Show HN: Brokenbox-a local environment to practice troubleshooting",
+     "updated_at": "2026-12-01T03:54:44Z",
+     "url": "https://brokenbox.org"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Wayy10"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: Just Dashboard 0.9.1 out, open-source Linux full management dashboard"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://just-dashboard.com/"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_Wayy10",
+      "story_50694160",
+      "show_hn"
+     ],
+     "author": "Wayy10",
+     "created_at": "2026-11-30T00:34:36Z",
+     "created_at_i": 1795998876,
+     "num_comments": 0,
+     "objectID": "50694160",
+     "points": 2,
+     "story_id": 50694160,
+     "title": "Show HN: Just Dashboard 0.9.1 out, open-source Linux full management dashboard",
+     "updated_at": "2026-11-30T01:02:10Z",
+     "url": "https://just-dashboard.com/"
+    },
+    {
+     "_highlightResult": {
+      "author": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "ionwake"
+      },
+      "story_text": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Its sort of a combination now of Super Smash Bros, Polymarket and well cats.<p>I got a demo working yesterday with 2 &quot;server streamed&quot; fighters in a ring based on a deterministic seed and today I was finally able to accomplish the goal of converting it into a groups of wrestling cats.<p>I have no idea why I built this but if anyone likes it or has any input please let me know, thanks!"
+      },
+      "title": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "Show HN: My Prediction Market Based on a Sumo Wrestling Clowder of Cats"
+      },
+      "url": {
+       "matchLevel": "none",
+       "matchedWords": [],
+       "value": "https://moai.studio/SUMOMARKET/"
+      }
+     },
+     "_tags": [
+      "story",
+      "author_ionwake",
+      "story_50693975",
+      "show_hn"
+     ],
+     "author": "ionwake",
+     "created_at": "2026-11-30T00:12:14Z",
+     "created_at_i": 1795997534,
+     "num_comments": 0,
+     "objectID": "50693975",
+     "points": 2,
+     "story_id": 50693975,
+     "story_text": "Its sort of a combination now of Super Smash Bros, Polymarket and well cats.<p>I got a demo working yesterday with 2 &quot;server streamed&quot; fighters in a ring based on a deterministic seed and today I was finally able to accomplish the goal of converting it into a groups of wrestling cats.<p>I have no idea why I built this but if anyone likes it or has any input please let me know, thanks!",
+     "title": "Show HN: My Prediction Market Based on a Sumo Wrestling Clowder of Cats",
+     "updated_at": "2026-11-30T13:08:58Z",
+     "url": "https://moai.studio/SUMOMARKET/"
+    }
+   ],
+   "hitsPerPage": 100,
+   "nbHits": 14,
+   "nbPages": 1,
+   "page": 0,
+   "params": "tags=show_hn&numericFilters=created_at_i%3E%3D1795996800%2Ccreated_at_i%3C1796014800&hitsPerPage=100&page=0&advancedSyntax=true&analyticsTags=backend",
+   "processingTimeMS": 1,
+   "processingTimingsMS": {
+    "_request": {
+     "queue": 80,
+     "roundTrip": 20
+    },
+    "afterFetch": {
+     "format": {
+      "highlighting": 1,
+      "total": 1
+     }
+    },
+    "total": 1
+   },
+   "query": "",
+   "serverTimeMS": 83
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+repo_key,hn_id,reason
+mapbox/storytelling,50623005,"third-party project cited in the post, not the launch"
+scrapinghub/article-extraction-benchmark,50656884,"benchmark cited in the post, not the launch"
+feedmypixel/principles,50628286,"author's other repo, not the launched project"
