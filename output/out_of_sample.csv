@@ -1,0 +1,44 @@
+metric,predictor,outcome,value,ci_low,ci_high,n,note
+spearman,follow_through,after_commit_days_per_day,0.583180243934055,,,345,after-window period is only 2-9 days per repo
+spearman,attention,after_commit_days_per_day,0.13779070301513882,,,345,after-window period is only 2-9 days per repo
+spearman,hn_points,after_commit_days_per_day,-0.0027479016579034224,,,345,after-window period is only 2-9 days per repo
+spearman,stars_d0_1,after_commit_days_per_day,0.24547319001179513,,,345,after-window period is only 2-9 days per repo
+spearman,persistence,after_commit_days_per_day,0.5563125470646645,,,345,after-window period is only 2-9 days per repo
+spearman,community,after_commit_days_per_day,0.3888018570590463,,,345,after-window period is only 2-9 days per repo
+spearman,adoption,after_commit_days_per_day,0.46723479169759136,,,49,after-window period is only 2-9 days per repo
+spearman,follow_through,after_outside_issues_per_day,0.3712030744482799,,,345,after-window period is only 2-9 days per repo
+spearman,attention,after_outside_issues_per_day,0.2814637160811995,,,345,after-window period is only 2-9 days per repo
+spearman,hn_points,after_outside_issues_per_day,0.09863666366371604,,,345,after-window period is only 2-9 days per repo
+spearman,stars_d0_1,after_outside_issues_per_day,0.3753717336941054,,,345,after-window period is only 2-9 days per repo
+spearman,persistence,after_outside_issues_per_day,0.24007274556908959,,,345,after-window period is only 2-9 days per repo
+spearman,community,after_outside_issues_per_day,0.46144865263204676,,,345,after-window period is only 2-9 days per repo
+spearman,adoption,after_outside_issues_per_day,0.7138397578465056,,,49,after-window period is only 2-9 days per repo
+spearman,follow_through,after_stars_per_day,0.44422874764673304,,,345,after-window period is only 2-9 days per repo
+spearman,attention,after_stars_per_day,0.3495544151835589,,,345,after-window period is only 2-9 days per repo
+spearman,hn_points,after_stars_per_day,0.1300102194945732,,,345,after-window period is only 2-9 days per repo
+spearman,stars_d0_1,after_stars_per_day,0.4736192999290562,,,345,after-window period is only 2-9 days per repo
+spearman,persistence,after_stars_per_day,0.3387451223133319,,,345,after-window period is only 2-9 days per repo
+spearman,community,after_stars_per_day,0.4756408499263438,,,345,after-window period is only 2-9 days per repo
+spearman,adoption,after_stars_per_day,0.846130389342406,,,49,after-window period is only 2-9 days per repo
+spearman,follow_through,after_forks_per_day,0.40078664984082846,,,345,after-window period is only 2-9 days per repo
+spearman,attention,after_forks_per_day,0.27667171217986913,,,345,after-window period is only 2-9 days per repo
+spearman,hn_points,after_forks_per_day,0.07861864295547814,,,345,after-window period is only 2-9 days per repo
+spearman,stars_d0_1,after_forks_per_day,0.39810979824959103,,,345,after-window period is only 2-9 days per repo
+spearman,persistence,after_forks_per_day,0.2358345789698792,,,345,after-window period is only 2-9 days per repo
+spearman,community,after_forks_per_day,0.5524942279998888,,,345,after-window period is only 2-9 days per repo
+spearman,adoption,after_forks_per_day,0.8026699563138815,,,49,after-window period is only 2-9 days per repo
+auc,follow_through,alive after window (any commit after day 10),0.8079514824797843,,,345,after-window period is only 2-9 days per repo
+auc,attention,alive after window (any commit after day 10),0.5758972903958008,,,345,after-window period is only 2-9 days per repo
+auc,hn_points,alive after window (any commit after day 10),0.4952475528443751,,,345,after-window period is only 2-9 days per repo
+auc,stars_d0_1,alive after window (any commit after day 10),0.6344694282877004,,,345,after-window period is only 2-9 days per repo
+auc,persistence,alive after window (any commit after day 10),0.7889062278337353,,,345,after-window period is only 2-9 days per repo
+auc,community,alive after window (any commit after day 10),0.661015746914456,,,345,after-window period is only 2-9 days per repo
+auc,adoption,alive after window (any commit after day 10),0.7545955882352942,,,49,after-window period is only 2-9 days per repo
+spearman_diff,follow_through - attention,after_commit_days_per_day,0.44538954091891614,0.32626449187545836,0.5622466723403353,345,after-window period is only 2-9 days per repo
+spearman_diff,follow_through - attention,after_outside_issues_per_day,0.08973935836708036,-0.01514129732124458,0.1899033777759049,345,after-window period is only 2-9 days per repo
+spearman_diff,follow_through - attention,after_stars_per_day,0.09467433246317414,-0.02929357774341216,0.21532998388342428,345,after-window period is only 2-9 days per repo
+spearman_diff,follow_through - attention,after_forks_per_day,0.12411493766095932,0.0003192992485946226,0.24679083448921454,345,after-window period is only 2-9 days per repo
+spearman_diff,community - attention,after_commit_days_per_day,0.2510111540439075,0.13680704986310863,0.37185403316810256,345,after-window period is only 2-9 days per repo
+spearman_diff,community - attention,after_outside_issues_per_day,0.17998493655084724,0.061557756000674806,0.28815816470701633,345,after-window period is only 2-9 days per repo
+spearman_diff,community - attention,after_stars_per_day,0.12608643474278491,0.010023255974108951,0.237562597334613,345,after-window period is only 2-9 days per repo
+spearman_diff,community - attention,after_forks_per_day,0.27582251582001965,0.15271124084205612,0.3981377511961136,345,after-window period is only 2-9 days per repo

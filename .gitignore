@@ -179,3 +179,10 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Test runs of src/fetch_github.py --limit
+data/processed/_limit_test/
+
+# Raw GitHub API responses (about 717 MB); rebuild with src/fetch_github.py
+data/raw/github/
+data/raw/probe/

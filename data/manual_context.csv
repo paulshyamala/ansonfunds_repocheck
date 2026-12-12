@@ -1,0 +1,2 @@
+repo_key,field,action,reason
+firstcontributions/first-contributions,working_forks,blank,"Tutorial instructs every reader to fork the repo, so forks measure tutorial use, not adoption"
