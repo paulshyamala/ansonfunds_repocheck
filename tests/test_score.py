@@ -118,7 +118,8 @@ def test_attention_floor():
 def row(**changes):
     r = {"status": "ok", "quadrant": "Genuine", "follow_through": 0.8, "persistence": 0.8,
          "community": 0.7, "adoption": np.nan, "dq_pulls_missing": False,
-         "dq_commits_capped": False, "dq_owner_mismatch": False, "quadrant_stable": True,
+         "dq_commits_capped": False, "dq_window_capped": False, "dq_insiders_checked": False,
+         "dq_owner_mismatch": False, "quadrant_stable": True,
          "stars_d0_1": 50, "hn_points": 30, **{s: 1 for s in FOLLOW_SIGNALS}}
     r.update(changes)
     return pd.DataFrame([r])
@@ -143,11 +144,23 @@ def test_confidence_high():
 # Inputs: none.
 # Returns: nothing; fails if the result is wrong.
 def test_confidence_one_failure_is_medium():
-    assert rate(dq_commits_capped=True)[0] == "Medium"
+    level, reason = rate(dq_commits_capped=True)
+    assert level == "Medium" and "insiders not checked" in reason
     assert rate(quadrant_stable=False)[0] == "Medium"
     assert rate(stars_d0_1=19, hn_points=19)[0] == "Medium"
     level, reason = rate(community=0.3)          # 2 families: both must agree
     assert level == "Medium" and "families disagree" in reason
+
+
+# Capped commits pass check (a) only when the insider check ran and the
+# window itself is not capped.
+# Inputs: none.
+# Returns: nothing; fails if the result is wrong.
+def test_confidence_capped_commits():
+    assert rate(dq_commits_capped=True, dq_insiders_checked=True) == ("High", "all checks pass")
+    level, reason = rate(dq_commits_capped=True, dq_insiders_checked=True,
+                         dq_window_capped=True)
+    assert level == "Medium" and "more than 1,000 commits in the window" in reason
 
 
 # Enough data needs 20 launch stars OR 20 HN points, not both.

@@ -43,9 +43,11 @@ def commit(login, hours, kind="User"):
 
 # Builds the input tables for one repo, "o/r", owned by "Owner".
 # Inputs: tables to replace (lists of row dicts), plus repo settings:
-#   status, age_days (repo age at launch), stars_now, pulls_missing.
+#   status, age_days (repo age at launch), stars_now, pulls_missing,
+#   capped (commits capped), insider_checks (rows of insider_checks.csv).
 # Returns: the data dict compute_signals expects.
-def make_data(status="ok", age_days=30, stars_now=0, pulls_missing=False, **tables):
+def make_data(status="ok", age_days=30, stars_now=0, pulls_missing=False, capped=False,
+              insider_checks=None, **tables):
     data = {
         "repos": pd.DataFrame([{
             "repo_key": KEY, "owner": "owner", "launch_hn_id": "1", "all_hn_ids": "1;2",
@@ -53,11 +55,13 @@ def make_data(status="ok", age_days=30, stars_now=0, pulls_missing=False, **tabl
         "github": pd.DataFrame([{
             "repo_key": KEY, "status": status, "owner_login": "Owner",
             "created_at": t(-24 * age_days), "stargazers_count_now": stars_now,
-            "fetched_at": t(24 * 18), "commits_capped": False, "forks_capped": False}]),
+            "fetched_at": t(24 * 18), "commits_capped": capped, "forks_capped": False}]),
         "posts": pd.DataFrame([
             {"hn_id": "1", "author": "owner", "points_firebase": 30, "num_comments": 4},
             {"hn_id": "2", "author": "owner", "points_firebase": 5, "num_comments": 1}]),
         "pulls_missing": {KEY} if pulls_missing else set(),
+        "insider_checks": None if insider_checks is None else pd.DataFrame(
+            insider_checks, columns=["repo_key", "login", "status", "insider"]),
     }
     columns = {
         "stars_daily": ["repo_key", "date", "stars"],
@@ -143,6 +147,53 @@ def test_bots_are_excluded():
     assert row["flag_solo_maintainer"]
 
 
+# AI coding agents count as activity but never as people; humans whose names
+# contain an agent's name are people.
+# Inputs: none.
+# Returns: nothing; fails if the result is wrong.
+def test_agents_count_as_activity_not_people():
+    row = run(
+        commits=[commit("owner", -50), commit("claude", -40), commit("Claude", 50),
+                 commit("Copilot", 80, kind="Bot"), commit("devin-ai-integration[bot]", 110,
+                                                            kind="Bot")],
+        pulls=[{"repo_key": KEY, "author_login": "cursoragent", "author_type": "User",
+                "created_at": t(10), "merged_at": t(20)}],
+        issues=[{"repo_key": KEY, "author_login": "codex", "author_type": "User",
+                 "created_at": t(5)}])
+    assert row["commit_active_days_d2_9"] == 3
+    assert row["bot_commit_days_d2_9"] == 0
+    assert row["outside_contributors"] == 0
+    assert row["outside_prs_merged"] == 0
+    assert row["outside_issues"] == 0
+    assert row["flag_solo_maintainer"]
+
+    row = run(commits=[commit("owner", -50), commit("devin-williams", 50)],
+              issues=[{"repo_key": KEY, "author_login": "SumanCodex", "author_type": "User",
+                       "created_at": t(5)}])
+    assert row["outside_contributors"] == 1
+    assert row["outside_issues"] == 1
+    assert not row["flag_solo_maintainer"]
+
+
+# Automated maintenance: bot commits on days 2-9 but no human or agent commit day.
+# Inputs: none.
+# Returns: nothing; fails if the result is wrong.
+def test_automated_maintenance():
+    row = run(commits=[commit("owner", -5), commit("github-actions[bot]", 50),
+                       commit("github-actions[bot]", 55), commit("dependabot[bot]", 24 * 5)])
+    assert row["bot_commit_days_d2_9"] == 2
+    assert row["commit_active_days_d2_9"] == 0
+    assert row["automated_maintenance"]
+
+    row = run(commits=[commit("github-actions[bot]", 50), commit("claude", 24 * 5)])
+    assert row["bot_commit_days_d2_9"] == 1
+    assert not row["automated_maintenance"]
+
+    row = run(commits=[commit("github-actions[bot]", 10)])   # day 0: outside days 2-9
+    assert row["bot_commit_days_d2_9"] == 0
+    assert not row["automated_maintenance"]
+
+
 # Pre-launch committers and the owner are insiders (any case); others are outsiders.
 # Inputs: none.
 # Returns: nothing; fails if the result is wrong.
@@ -164,6 +215,46 @@ def test_insiders_and_outsiders():
     assert row["outside_prs_merged"] == 1     # carol
     assert row["outside_issues"] == 1         # bob
     assert not row["flag_solo_maintainer"]
+
+
+# On a capped repo, a login the insider check found committing before launch
+# is an insider; the check is complete only if every outsider left was checked.
+# Inputs: none.
+# Returns: nothing; fails if the result is wrong.
+def test_insider_checks_on_capped_repo():
+    tables = dict(
+        commits=[commit("owner", -5), commit("Bob", 30)],
+        pulls=[{"repo_key": KEY, "author_login": "carol", "author_type": "User",
+                "created_at": t(10), "merged_at": t(20)},
+               {"repo_key": KEY, "author_login": "bob", "author_type": "User",
+                "created_at": t(10), "merged_at": t(20)}],
+        issues=[{"repo_key": KEY, "author_login": "bob", "author_type": "User",
+                 "created_at": t(5)}])
+    checks = [(KEY, "bob", 200, True), (KEY, "carol", 200, False)]
+    row = run(capped=True, insider_checks=checks, **tables)
+    assert row["outside_contributors"] == 1      # carol only
+    assert row["outside_prs_merged"] == 1
+    assert row["outside_issues"] == 0            # bob is an insider
+    assert row["dq_insiders_checked"] and not row["dq_window_capped"]
+    # carol not checked (or her check failed): not complete
+    assert not run(capped=True, insider_checks=checks[:1], **tables)["dq_insiders_checked"]
+    assert not run(capped=True, insider_checks=[checks[0], (KEY, "carol", 500, False)],
+                   **tables)["dq_insiders_checked"]
+    # without the check file bob is an outsider again
+    row = run(capped=True, **tables)
+    assert row["outside_contributors"] == 2 and not row["dq_insiders_checked"]
+    # checks never apply to the flag on uncapped repos
+    assert not run(insider_checks=checks, **tables)["dq_insiders_checked"]
+
+
+# The window itself is capped when no fetched commit is older than launch.
+# Inputs: none.
+# Returns: nothing; fails if the result is wrong.
+def test_window_capped():
+    assert run(capped=True, commits=[commit("owner", 1), commit("owner", 30)])["dq_window_capped"]
+    assert not run(capped=True, commits=[commit("owner", -1), commit("owner", 30)])[
+        "dq_window_capped"]
+    assert not run(capped=False, commits=[commit("owner", 30)])["dq_window_capped"]
 
 
 # Without pull request data, PR counts are blank and contributors come from commits.

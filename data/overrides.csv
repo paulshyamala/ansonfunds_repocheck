@@ -1,0 +1,3 @@
+repo,field,old_value,new_value,reason
+firstcontributions/first-contributions,quadrant,Genuine,No signal,"10-year-old tutorial repo relaunched; outside PRs are readers completing the tutorial's practice PR and launch stars match its normal star rate, so the launch had no measurable effect"
+ruairidhflint/news-blocklist,confidence,High,Medium,"the README's weekly refresh runs by github-actions (Nov 23, Nov 30, Dec 7), which the bot filter excludes, so persistence is understated; the Inflated call rests on adoption (21 launch stars, 3 later, no outside engagement)"

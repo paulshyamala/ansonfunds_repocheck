@@ -1,0 +1,3 @@
+Your previous answer for this project had these problems:
+{problems}
+Answer again for the same packet and fix them. Every number in the rationale must be the value of the field named by the words right after it, written as digits; drop any number you are not sure of rather than rewording it. If confidence is not High, state the reason with a phrase from confidence_caveats and no other reason. Keep the rationale to one or two sentences and text_vs_numbers_reason to at most 20 words.

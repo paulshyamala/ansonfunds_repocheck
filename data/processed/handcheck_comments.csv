@@ -1,0 +1,149 @@
+comment_id,repo,hn_link,context_link,parent_text,comment_text,human_label
+50675704,rxliuli/sim-drop,https://news.ycombinator.com/item?id=50675704,https://news.ycombinator.com/context?id=50675704,[post] Show HN: SimDrop – Running iOS simulators in the macOS Finder sidebar,Interesting. Does it detect changes and send notifications whenever the simulator files are updated?,question
+50686824,petabyt/clanker-rkqemu,https://news.ycombinator.com/item?id=50686824,https://news.ycombinator.com/context?id=50686824,"Sorry to be harsh, but the only thing worth demo'ing is getting such emulation accepted by upstream Qemu. That would be awesome!","Why? A fork can be useful if the alternative is not having a solution at all.
+
+Of course it would be better to have it upstream but maintaining an up to date fork is a bit easier nowadays",other
+50613624,codex-config/codexed,https://news.ycombinator.com/item?id=50613624,https://news.ycombinator.com/context?id=50613624,[post] Show HN: Codexed – A local settings editor for Codex CLI,"Think Codexed users would be interested in linking their settings to actual incidents? I proposed an integration with Codexed + Stay Safe, a project that I maintain:
+https://github.com/codex-config/codexed/issues/1",other
+50686485,petabyt/clanker-rkqemu,https://news.ycombinator.com/item?id=50686485,https://news.ycombinator.com/context?id=50686485,"Yeah but can it run the DDR training blobs?  Do that and I'll really be impressed.
+
+edit
+
+> Get the proprietary DDR image working
+
+Wow, shit did you really do this?  Or are you simply ignoring the DDR image's writes and feeding it plausible-enough values that it believes ""the DDR is trained"" and proceeds to the next stage?
+
+Actually emulating the DDR controller would be impressive.
+
+The DDR controller is from Synopsys; most of their DDR controllers are in fact a tiny ARC core (different instruction set).  Are you emulating that thing too?
+
+edit
+
+> The current test proves that the image returns success with synthetic controller and PHY responses, not that real DDR training is emulated
+
+Ah, so it's just feeding the DDR training blob whatever values it has to in order to get it to move on to the next step.  Too bad.  Having a real model of the DDR controller would make it straightforward to write one that's open source... making rk3588 the newest blobless CPU by a large margin.","> Having a real model of the DDR controller would make it straightforward to write one that's open source
+
+With all the link training stuff you leave the easy-to-emulate sphere and go into the RF black magic sphere where digital logic meets physical and legal (EMI compliance) limits. And on top of that you'll have to deal with physical effects relating to the specific manufacture process of both the chip, the packaging and the board layouts.
+
+AI will not be a help for this for a long time to come, a lot of this stuff can't even be simulated accurately but is essentially an iteration process until something eventually produces high enough yields. And no, just pointing an algorithm at a chip and telling it to ""make it work, make no mistakes"" isn't sufficient - there's a significant chance the algorithm will just make something uniquely tuned to the very specific instance of the chip and its surroundings like that research team in 2007 [1].
+
+[1] https://www.damninteresting.com/on-the-origin-of-circuits/",other
+50660793,gary23w/f-ck_data_brokers,https://news.ycombinator.com/item?id=50660793,https://news.ycombinator.com/context?id=50660793,"Is this an American problem? In the EU, this kind of business sounds illegal, and I'd like to know whether I have any idea what's going on... I have seen a lot of these anti data broker service ads but I haven't experienced the problem, so I wonder if they're targeted at the US or whether I should also be interested in this, as an EU citizen.","> so I wonder if they're targeted at the US or whether I should also be interested in this, as an EU citizen.
+
+I would wager your data is out there with people that don't care about your laws and rights, because the value of the data is worth more than the risk of prosecution.",other
+50659057,rxliuli/sim-drop,https://news.ycombinator.com/item?id=50659057,https://news.ycombinator.com/context?id=50659057,"I recently learned that you can now use .json project files in Xcode starting with 27. Why xcodegen? Backwards compatibility with older Xcode versions?
+
+https://developer.apple.com/documentation/xcode/updating-you...",The same reason why you wouldn’t buy a 1st gen iPhone Duo,other
+50610795,taladb/taladb,https://news.ycombinator.com/item?id=50610795,https://news.ycombinator.com/context?id=50610795,[post] Show HN: TalaDB – An embedded document and vector database that runs anywhere,This is really cool! Could be very useful for local-first projects.,other
+50693080,gleaming0427/videotex-ui,https://news.ycombinator.com/item?id=50693080,https://news.ycombinator.com/context?id=50693080,[post] Show HN: Videotex-UI – a React UI kit inspired by the French Minitel,"Cool! I will try and make an RPG in it. Here's my first, naive pass: https://www.gavmor.com/minitel-rpg/",tried_it
+50637404,rxolve/zpup,https://news.ycombinator.com/item?id=50637404,https://news.ycombinator.com/context?id=50637404,[post] Show HN: Zpup – tiny 3D scene format made for LLMs to write,"Nice job. I'm glad that we're seeing a lot more exploration of using LLMs to drive custom procedural graphics programming languages.
+
+I've actually been experimenting a fair amount with similar stuff around loopable pixel-based dioramas [1], and it's astonishing how much progress newer models like Opus 5.5 and even open-weight models like Qwen 3.8 27B have made.
+
+Some feedback: I was kind of disappointed that the cat didn't seem to want to interact/chase the bird in the included demo scene. :)
+
+[1] - https://pixel-dioramas.specr.net",tried_it
+50611378,ruairidhflint/news-blocklist,https://news.ycombinator.com/item?id=50611378,https://news.ycombinator.com/context?id=50611378,[post] Show HN: News Blocklist – a DNS blocklist of 14k news and current-affairs sites,"You've missed one:
+
+news.ycombinator.com",other
+50659785,gary23w/f-ck_data_brokers,https://news.ycombinator.com/item?id=50659785,https://news.ycombinator.com/context?id=50659785,[post] Show HN: Fuck_data_brokers.py,Oh man I love it,other
+50702872,orkestralai/codesignflo,https://news.ycombinator.com/item?id=50702872,https://news.ycombinator.com/context?id=50702872,[post] Show HN: CoDesignFlo – Keep Figma in sync with the code your AI agents ship,Amazing! Exactly what I need,other
+50667907,orkestralai/codesignflo,https://news.ycombinator.com/item?id=50667907,https://news.ycombinator.com/context?id=50667907,[post] Show HN: CoDesignFlo – Keep Figma in sync with the code your AI agents ship,Game changer,other
+50719319,reylosql/reylo,https://news.ycombinator.com/item?id=50719319,https://news.ycombinator.com/context?id=50719319,[post] Show HN: Reylo – Import .sql files into TypeScript with full type inference,"This looks so great! Excited to try it.
+
+Do you have any ideas for how you could support limited dynamic SQL that doesn't modify the return type?
+
+That is the one thing that I think would prevent me from really using this.
+
+I don't see how I can currently express things like dynamic where clauses.
+
+What about allowing handlebars to be used in certain places in the query?",wants_to_use
+50684077,zabaca/peat,https://news.ycombinator.com/item?id=50684077,https://news.ycombinator.com/context?id=50684077,"> Code should always be written such that the block storage back-end (whether its local in the form of local hard disk space or whether its remote, in the form of Internet accessible block-based storage) is either #ifdef'd around (or the programming language's equivalent of #ifdef, i.e., ""conditional compilation"", ""conditionally compiled"", for example, in Rust it's '#[cfg(...)]', in Go it's '//go:build ...', in Zig it's 'if (@import(""builtin"")....)' or 'comptime', in Delphi/Pascal/FreePascal it's '{$IFDEF}..{$ENDIF}', etc., etc.
+
+I don’t think the main issue is the actual fread() calls. Virtualizing file access and having a pluggable interface for storage is nothing new.
+
+The real complexity is keeping that storage in sync when the server itself is distributed. In core PostgreSQL there’s a shared memory buffer pool. It’s accessed and serialized by all readers and writers. Offloading the physical writes is the easy part.",">The real complexity is keeping that storage in sync when the server itself is distributed. In core PostgreSQL there’s a shared memory buffer pool. It’s accessed and serialized by all readers and writers. Offloading the physical writes is the easy part.
+
+An excellent point!
+
+Yes, there is the distributed aspect to things, and yes, keeping storage in sync if the server itself is distributed would be the greater complexity!
+
+(Random observation: There's a distinct difference here between databases with distributed servers here along the lines of ""is a given distributed server going instance going to be used read only or must it also write? I.e., Read-Only distributed server instances, vs. Read-Write.  If each instance has to be both, then yes, that's a lot of additional complexity!  Another observation: If we permit write only instances, then write transactions are typically of two types: 1) Must lock all relevant records during update from all other writers (i.e. bank or financial transactions) and 2) Timestamped, locking unneeded, eventually consistent across all nodes (i.e., posts, status updates, likes, etc.)... if any instance has to do all of that (read and write) across the data shared by all nodes, then yes, that's quite complex! (Also, you haven't told me if instances are permitted to communicate to one another directly, or if all of their communication must be block-based, i.e., from the back-end, because then it needs to be determined how the communication for updates propagates!  i.e., are multiple back-end blocks re-read at a specific interval?) etc., etc.)
+
+But yes, completely agreed!
+
+Related:
+
+CAP theorem:
+
+https://en.wikipedia.org/wiki/CAP_theorem
+
+Errors in Database Systems, Eventual Consistency, and the
+CAP Theorem (Michael Stonebraker):
+
+https://dsf.berkeley.edu/cs286/papers/errors-cacmblog2010.pd...
+
+Byzantine fault:
+
+https://en.wikipedia.org/wiki/Byzantine_fault
+
+GitHub: Awesome distributed databases:
+
+https://github.com/awelist/awesome-distributed-databases
+
+GitHub: Awesome distributed systems:
+
+https://github.com/FedericoPonzi/awesome-distributed-systems",other
+50661291,batanus/lip-dictation,https://news.ycombinator.com/item?id=50661291,https://news.ycombinator.com/context?id=50661291,[post] Show HN: Silent dictation for Claude Code via on-device lip reading,"You could train a MIMO wifi access point to read micromovements of your trachea and train a classifier to turn the data into your inner monologue as text. Just think your prompt, no mouthing needed.",other
+50685561,zabaca/peat,https://news.ycombinator.com/item?id=50685561,https://news.ycombinator.com/context?id=50685561,">""What it is
+
+Serverless Postgres, with storage separated from compute""
+
+(Which is a very good idea, btw!)
+
+Observation: All future databases should be written like this, that is, with a clear separation of whatever block (aka storage ""bucket"") based engine actually loads and stores the data on the back-end (sub-observation: this observation is relevant to future OS'es as well!) from the data structures and code and processing that goes on in the compute (aka CPU, aka running code) component in the main engine.
+
+Code should always be written such that the block storage back-end (whether its local in the form of local hard disk space or whether its remote, in the form of Internet accessible block-based storage) is either #ifdef'd around (or the programming language's equivalent of #ifdef, i.e., ""conditional compilation"", ""conditionally compiled"", for example, in Rust it's '#[cfg(...)]', in Go it's '//go:build ...', in Zig it's 'if (@import(""builtin"")....)' or 'comptime', in Delphi/Pascal/FreePascal it's '{$IFDEF}..{$ENDIF}', etc., etc.
+
+(Most languages have some form of #ifdef, or their own version, for conditional compilation: https://en.wikipedia.org/wiki/Conditional_compilation)
+
+Or, optionally, the code could use plug-ins.  Plug-ins for each of the separate database back ends supported.
+
+If a database is to run on a local disk, then with conditional compilation you retain the ability to have a single fast local database executable that ""does it all"" and you have the ability to ""compile the local back-end out"" (i.e., switch to a plug-in or different code) simply by toggling the macro/directive that governs those #ifdefs on or off, i.e., present or absent during compile...
+
+If you're into OOP, you could also do all of the above with Objects (different objects represent different back-end types, instantiate what you need at runtime) instead of #ifdefs and/or plug-ins...
+
+Anyway, we welcome Peat to the storage separated from compute database arena!
+
+Related:
+
+https://en.wikipedia.org/wiki/Separation_of_concerns
+
+https://en.wikipedia.org/wiki/Modular_programming
+
+https://en.wikipedia.org/wiki/Encapsulation_(computer_progra...","Separating compute and storage is fine and all but you have to make sure the scaling curve makes sense. Cloud native designs are great but until recently ram was extremely cheap and you can go very, very far with just a single node. Anything less than 10TB, until fairly recently, was cheaper to run on local hardware, especially if you have a server class Xeon (or nowadays, a high end M series Mac chip).
+
+Products like DuckDB came about because of what I like to call Big Data Fatigue where you don't really have Big Data (unless you actually have a viral scale product which most medium size SaaS companies do not).
+
+Not to knock on S3 though, it's an amazing product and I have loved what it spawned. Here's a shout out to the logging products I have been enjoying:
+
+-https://github.com/VictoriaMetrics/VictoriaLogs
+
+- https://github.com/quickwit-oss/quickwit
+
+- https://github.com/rootprint/rootprint
+
+- https://github.com/openobserve/openobserve
+
+And for your #ifdefs, I raise you OpenDAL
+
+https://opendal.apache.org/blog/opendal-access-data-freely/
+
+I have found that SQLite, Litestream, and Honker have gotten me very, very far in production.
+
+- https://honker.dev/
+
+- https://litestream.io/",skeptical
+50694925,oxydizer/rediwm,https://news.ycombinator.com/item?id=50694925,https://news.ycombinator.com/context?id=50694925,"I'm getting tired of this AI slop ""look what I didn't write!""",And the OP is just reposting this every month.,skeptical
+50635663,hatchet-dev/brickie,https://news.ycombinator.com/item?id=50635663,https://news.ycombinator.com/context?id=50635663,[post] Show HN: Brickie – Deploy sandboxes in your own AWS account,"this is a very interresting concept; the first time i am reading about snapshots and, in brickie's case, persistent filesystem snapshots - very cool.",other
+50659827,oim-media/oim,https://news.ycombinator.com/item?id=50659827,https://news.ycombinator.com/context?id=50659827,[post] Show HN: OIM – Multilingual interactive images inside a signed PNG (Apache-2.0),It reminds me of flash SWF files.,other

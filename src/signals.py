@@ -2,6 +2,7 @@
 
 Inputs:  data/processed/ repos_dedup, github_repos, stars_daily, commits,
          commits_after, issues, pulls, forks, releases, show_hn_posts (CSV),
+         insider_checks.csv (from check_insiders.py; optional),
          data/raw/github/<repo>/pulls_p1.json (to spot repos whose pulls
          endpoint returned 404), and data/manual_context.csv (hand edits).
 Outputs: data/processed/signals.csv (one row per repo) and a printed summary.
@@ -16,11 +17,22 @@ Definitions
   date + d days.
 - Commit time = committer_date. Commits with no author_login are ignored for
   people counts but still count for active days.
+- AI coding agent = login in AGENT_LOGINS below. Agents commit on behalf of
+  the maintainer, so their commits count as activity (active days, commits
+  on days 1-9, after-window commits) but they are never people: not
+  insiders, contributors, outsiders, or outside PR/issue authors.
 - Bot = login ends with "[bot]", or author_type == "Bot", or login is in
-  BOT_LOGINS below.
+  BOT_LOGINS below, and the login is not an agent.
 - Insiders = owner_login plus anyone who authored a commit before T0
   (case-insensitive logins). Outsider = any non-bot login that is not an insider.
+  On commit-capped repos, logins that check_insiders.py found committing
+  before T0 are insiders too. dq_window_capped = capped and no fetched commit
+  is older than T0 (so window commits may be missing); dq_insiders_checked =
+  capped and every remaining outsider login was checked.
 
+Context (not scored): bot_commit_days_d2_9 (distinct day indices 2-9 with a
+  bot commit) and automated_maintenance (bot commits on days 2-9 but
+  commit_active_days_d2_9 = 0, so the repo was only kept up by automation).
 Attention: hn_points and hn_comments (summed over all posts of the repo),
   stars_d0_1.
 Follow-through: commit_active_days_d2_9 (distinct day indices 2-9 with a
@@ -54,6 +66,13 @@ DAY = pd.Timedelta(days=1)
 BOT_LOGINS = {"dependabot", "renovate", "github-actions", "pre-commit-ci", "allcontributors",
               "imgbot", "codecov", "snyk-bot", "greenkeeper", "mergify"}
 
+# AI coding-agent accounts (lowercase), found in the commits data by their
+# author emails (noreply@anthropic.com, codex@openai.com, cursoragent@cursor.com,
+# amp@ampcode.com, copilot-swe-agent, devin-ai-integration). Humans whose names
+# merely contain these words (devin-williams, SumanCodex, JulesGzl) are not here.
+AGENT_LOGINS = {"claude", "codex", "cursoragent", "copilot", "devin-ai-integration[bot]",
+                "ampagent"}
+
 # Thresholds
 RETENTION_MIN_SPIKE = 10          # stars on days 0-1 needed to compute retention
 WORKING_FORK_SECONDS = 60         # fork pushed this long after creation = working fork
@@ -76,10 +95,20 @@ INFLATION_FLAGS = ["flag_prelaunch_burst", "flag_stars_per_point", "flag_hollow_
 ALL_FLAGS = INFLATION_FLAGS + ["flag_relaunch", "flag_solo_maintainer"]
 
 
-# Checks whether a GitHub account is a bot.
+# Checks whether a GitHub account is an AI coding agent.
+# Inputs: login (may be blank).
+# Returns: True or False.
+def is_agent(login):
+    return isinstance(login, str) and login.lower() in AGENT_LOGINS
+
+
+# Checks whether a GitHub account is a bot. Agents are not bots: their
+# commits count as activity.
 # Inputs: login (may be blank); kind, the author_type (may be blank).
 # Returns: True or False.
 def is_bot(login, kind):
+    if is_agent(login):
+        return False
     if kind == "Bot":
         return True
     if not isinstance(login, str) or not login:
@@ -128,6 +157,10 @@ def load_inputs():
                  "releases"]:
         data[name] = read(name)
 
+    checks_path = PROCESSED / "insider_checks.csv"
+    data["insider_checks"] = (pd.read_csv(checks_path, keep_default_na=False)
+                              if checks_path.exists() else None)
+
     data["pulls_missing"] = set()
     for key in data["repos"]["repo_key"]:
         path = RAW_GITHUB / key.replace("/", "__") / "pulls_p1.json"
@@ -136,7 +169,8 @@ def load_inputs():
     return data
 
 
-# Parses time columns as UTC and marks bots, so each table is ready to use.
+# Parses time columns as UTC and marks bots and agents, so each table is
+# ready to use.
 # Inputs: data, the dict from load_inputs.
 # Returns: a dict of table name -> {repo_key: that repo's rows}.
 def prepare(data):
@@ -154,6 +188,8 @@ def prepare(data):
             table["bot"] = pd.Series([is_bot(login, kind) for login, kind
                                       in zip(table["author_login"], table["author_type"])],
                                      index=table.index, dtype=bool)
+            table["agent"] = pd.Series([is_agent(login) for login in table["author_login"]],
+                                       index=table.index, dtype=bool)
         groups[name] = {key: rows for key, rows in table.groupby("repo_key")}
         groups[name]["_empty"] = table.iloc[0:0]
     stars = data["stars_daily"]
@@ -198,11 +234,30 @@ def star_columns(by_date, t0, stars_now, fetched_at):
     }
 
 
+# Reads the insider checks into two sets per repo.
+# Inputs: checks, the insider_checks table (or None).
+# Returns: (repo_key -> logins found committing before T0,
+#   repo_key -> logins checked without an error).
+def insider_sets(checks):
+    found, checked = {}, {}
+    if checks is None:
+        return found, checked
+    for r in checks.to_dict("records"):
+        login = str(r["login"]).lower()
+        if int(r["status"]) in (200, 409):
+            checked.setdefault(r["repo_key"], set()).add(login)
+        if str(r["insider"]) == "True":
+            found.setdefault(r["repo_key"], set()).add(login)
+    return found, checked
+
+
 # Computes all GitHub-based columns for one repo that exists.
 # Inputs: groups, from prepare(); key; gh, the repo's github_repos row;
-#   t0, the launch time; pulls_missing, True if the pulls endpoint 404ed.
+#   t0, the launch time; pulls_missing, True if the pulls endpoint 404ed;
+#   checked_insiders, logins found committing before T0 by check_insiders.py;
+#   checked, every login check_insiders.py checked for this repo.
 # Returns: a dict of columns.
-def github_columns(groups, key, gh, t0, pulls_missing):
+def github_columns(groups, key, gh, t0, pulls_missing, checked_insiders=(), checked=()):
     end = t0 + WINDOW_DAYS * DAY
     fetched_at = pd.Timestamp(gh["fetched_at"])
     owner = str(gh["owner_login"]).lower()
@@ -213,13 +268,17 @@ def github_columns(groups, key, gh, t0, pulls_missing):
     commits = commits.assign(day=np.floor((commits["committer_date"] - t0) / DAY))
     before = commits[commits["committer_date"] < t0]
     window = commits[(commits["committer_date"] >= t0) & (commits["committer_date"] < end)]
-    human = window[~window["bot"]]
+    human = window[~window["bot"]]    # people and agents: the activity that counts
+    bots = window[window["bot"]]
 
-    insiders = {owner} | set(before["login"].dropna())
+    def people(rows):
+        return rows[rows["login"].notna() & ~rows["bot"] & ~rows["agent"]]
+
+    insiders = {owner} | set(people(before)["login"]) | set(checked_insiders)
 
     def outsiders(rows):
-        rows = rows[rows["login"].notna() & ~rows["bot"] & ~rows["login"].isin(insiders)]
-        return set(rows["login"])
+        rows = people(rows)
+        return set(rows.loc[~rows["login"].isin(insiders), "login"])
 
     def in_window(rows, column):
         return rows[(rows[column] >= t0) & (rows[column] < end)]
@@ -233,10 +292,19 @@ def github_columns(groups, key, gh, t0, pulls_missing):
     outside_prs = pulls[pulls["login"].isin(pr_outsiders)]
     working = forks["pushed_at"] > forks["created_at"] + pd.Timedelta(seconds=WORKING_FORK_SECONDS)
 
-    others = commits[commits["login"].notna() & ~commits["bot"] & (commits["login"] != owner)]
+    others = people(commits)
+    others = others[others["login"] != owner]
     age_days = (t0 - created) / DAY
+    # Capped repos: is every outsider left (commits, PRs, issues up to the
+    # fetch) covered by the insider check?
+    capped = bool(gh["commits_capped"])
+    all_issues = rows_for(groups, "issues", key)
+    issues_since_t0 = all_issues[(all_issues["created_at"] >= t0)
+                                 & (all_issues["created_at"] < fetched_at)]
+    remaining = outsiders(window) | pr_outsiders | outsiders(issues_since_t0)
     out.update({
         "commit_active_days_d2_9": human.loc[human["day"].between(2, 9), "day"].nunique(),
+        "bot_commit_days_d2_9": bots.loc[bots["day"].between(2, 9), "day"].nunique(),
         "releases_d0_9": releases["tag_name"].map(release_version).nunique(),
         "outside_contributors": len(outsiders(window) | (set() if pulls_missing
                                                          else pr_outsiders)),
@@ -249,7 +317,11 @@ def github_columns(groups, key, gh, t0, pulls_missing):
         "commits_d1_9": int(human["day"].between(1, 9).sum()),
         "forks_d0_9": len(forks),
         "flag_solo_maintainer": others.empty,
+        "dq_window_capped": capped and (commits.empty or commits["committer_date"].min() >= t0),
+        "dq_insiders_checked": capped and remaining <= set(checked),
     })
+    out["automated_maintenance"] = (out["bot_commit_days_d2_9"] > 0
+                                    and out["commit_active_days_d2_9"] == 0)
     out["outside_prs_per_contributor"] = (out["outside_prs_merged"] / out["outside_contributors"]
                                           if out["outside_contributors"] else np.nan)
     spike = out["stars_d0_1"]
@@ -262,7 +334,6 @@ def github_columns(groups, key, gh, t0, pulls_missing):
     after_commits = after_commits[(after_commits["committer_date"] >= end)
                                   & (after_commits["committer_date"] < fetched_at)
                                   & ~after_commits["bot"]]
-    all_issues = rows_for(groups, "issues", key)
     after_issues = all_issues[(all_issues["created_at"] >= end)
                               & (all_issues["created_at"] < fetched_at)]
     all_forks = rows_for(groups, "forks", key)
@@ -285,6 +356,7 @@ def github_columns(groups, key, gh, t0, pulls_missing):
 # Returns: a DataFrame with one row per repo.
 def compute_signals(data):
     groups = prepare(data)
+    found, checked = insider_sets(data.get("insider_checks"))
     github = data["github"].set_index("repo_key")
     posts = data["posts"].set_index("hn_id")
     rows = []
@@ -307,12 +379,15 @@ def compute_signals(data):
             "dq_deleted": status != "ok",
             "dq_pulls_missing": key in data["pulls_missing"],
             "dq_commits_capped": bool(gh is not None and gh["commits_capped"]),
+            "dq_window_capped": False,       # set by github_columns for live repos
+            "dq_insiders_checked": False,
             "dq_forks_capped": bool(gh is not None and gh["forks_capped"]),
             "dq_owner_mismatch": (repo["link_source"] == "text" and not names_match(
                 owner_login, posts.loc[repo["launch_hn_id"], "author"])),
         }
         if status == "ok":
-            row.update(github_columns(groups, key, gh, t0, key in data["pulls_missing"]))
+            row.update(github_columns(groups, key, gh, t0, key in data["pulls_missing"],
+                                      found.get(key, set()), checked.get(key, set())))
         rows.append(row)
     # Every column exists even if no repo is ok (deleted repos get blanks).
     df = pd.DataFrame(rows)
@@ -393,10 +468,11 @@ COLUMNS = [
     # context
     "repo_age_days_at_launch", "commits_before_t0", "stars_before_launch", "stars_d2_9",
     "forks_d0_9", "stars_dm7_m2", "peak_star_day", "peak_star_count", "commits_d1_9",
+    "bot_commit_days_d2_9", "automated_maintenance",
     # flags
     *ALL_FLAGS, "n_inflation_flags",
-    "dq_deleted", "dq_pulls_missing", "dq_commits_capped", "dq_forks_capped",
-    "dq_owner_mismatch",
+    "dq_deleted", "dq_pulls_missing", "dq_commits_capped", "dq_window_capped",
+    "dq_insiders_checked", "dq_forks_capped", "dq_owner_mismatch",
     # out-of-sample
     "days_after", "after_commit_days_per_day", "after_outside_issues_per_day",
     "after_stars_per_day", "after_forks_per_day",
@@ -429,7 +505,8 @@ def print_summary(df, log):
 
     print("\nFlag counts:")
     for column in ALL_FLAGS + ["dq_deleted", "dq_pulls_missing", "dq_commits_capped",
-                               "dq_forks_capped", "dq_owner_mismatch"]:
+                               "dq_window_capped", "dq_insiders_checked", "dq_forks_capped",
+                               "dq_owner_mismatch"]:
         print(f"  {column:<26}{df[column].sum():>5}")
     print(f"  repos with >= 1 inflation flag: {(df['n_inflation_flags'] > 0).sum()}")
 

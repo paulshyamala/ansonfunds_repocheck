@@ -1,6 +1,6 @@
 scheme,weights_persistence_community_adoption,spearman_vs_base,top20_overlap_with_base,pct_quadrant_changed
 base,0.33/0.33/0.33,1.0,20,0.0
-persistence-heavy,0.50/0.25/0.25,0.987,16,5.2
+persistence-heavy,0.50/0.25/0.25,0.987,16,5.4
 community-heavy,0.25/0.50/0.25,0.991,18,1.1
 adoption-heavy,0.25/0.25/0.50,0.993,19,1.1
-no-adoption,0.50/0.50/0.00,0.976,17,3.4
+no-adoption,0.50/0.50/0.00,0.976,17,3.7

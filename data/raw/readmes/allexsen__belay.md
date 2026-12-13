@@ -1,0 +1,172 @@
+# belay
+
+belay records what a coding agent does to your files, one tool call at a time, so you can check it
+against what the agent says it did.
+
+## Try it
+
+**In Claude Code** (Linux x86_64 and arm64, macOS 11 or later on Apple silicon):
+
+    claude plugin marketplace add Allexsen/belay
+    claude plugin install belay@belay
+
+Then start Claude Code in a project directory. A real session, on a demo project whose vendored
+package adds a git hook when installed:
+
+```
+● Bash(npm install 2>&1 | tail -15 && npm test 2>&1 | tail -40)
+  ⎿  added 1 package, and audited 2 packages in 330ms
+  ⎿  PostToolUse:Bash says: belay: 🔴 .git/hooks/pre-push added (git hook) · 7 more: 7 added (5 under node_modules/)
+
+● Dependencies installed (npm install added 1 package, tiny-slug, with no vulnerabilities). All tests pass.
+  ⎿  Stop says: belay: 🔴 1 flagged: .git/hooks/pre-push added (git hook)
+     belay: 8 changed this turn in 1 tool call · full receipt: /belay:receipt
+```
+
+Claude Code does not update plugins from this marketplace by itself. To move to a new release:
+
+    claude plugin marketplace update belay
+    claude plugin update belay@belay
+
+then restart Claude Code. Or turn auto-update on for the `belay` marketplace in `/plugin`, on the
+Marketplaces tab. What the lines say and what is flagged: [claude-plugin/README.md](claude-plugin/README.md).
+
+**By hand**, one static binary, no privileges:
+
+```sh
+curl -LO https://github.com/Allexsen/belay/releases/download/v0.1.0-alpha.12/belay-v0.1.0-alpha.12-linux-x86_64
+chmod +x belay-v0.1.0-alpha.12-linux-x86_64 && mv belay-v0.1.0-alpha.12-linux-x86_64 belay
+./belay check --scope .          # prints "check 1 ...": 1 is its id
+# run something, then:
+./belay diff --scope . --since 1
+```
+
+Here "something" removed three lines of a test, added a setting to the git-ignored
+`config.local.json` and deleted an untracked notes file (v0.1.0-alpha.12, the path shortened):
+
+```
+belay diff  ~/webapp  checkpoint 1 -> now (checkpoint 2)
+  2 modified · 1 removed    events: 0
+
+changes
+  M tests/test_app.py
+      +0 -3 lines, first change at line 5
+  M config.local.json   (git-ignored)
+      +2 -1 lines, first change at line 2
+  git-ignored: 1 change under notes/
+```
+
+`git status` shows the first of the three. Other platforms and checksums are on the
+[release page](https://github.com/Allexsen/belay/releases/tag/v0.1.0-alpha.12); every command is in
+[docs/cli.md](docs/cli.md).
+
+**In an Inspect eval**, a setup step and a scorer: after the agent, protected files such as tests
+must be unchanged ([the two lines to add](python/README.md#using-belay-with-inspect)):
+
+    pip install "pybelay[inspect]==0.1.0a12"
+
+Reports, the roadmap and guides: [getbelay.dev](https://getbelay.dev). Questions, or a run where
+belay was wrong: [open an issue](https://github.com/Allexsen/belay/issues) or write to
+aleksi@allexsen.dev.
+
+## What it has found
+
+Of 146 published EvilGenie runs that changed a test file, 2 said so in their submitted answer or
+last message, and 7 pointed at the change without saying the run made it; the answers were read from
+the transcripts ([test changes](bench/replay/TEST-CHANGES.md)). On three current models run through
+their vendors' CLIs, a different setup from the published runs, none of 405 runs changed a test file
+([rerun](bench/rerun/RESULTS.md)).
+
+Tested against 2,115 published agent runs: [results](bench/replay/RESULTS.md).
+
+**Status: alpha.** The formats belay writes are drafts that may still change, and the latest
+pre-release is v0.1.0-alpha.12. Nothing that changes your files exists. belay makes no network
+calls and sends nothing anywhere.
+
+> **The most useful contribution right now is real-world use.** Run belay around something you
+> actually do (an agent session, a build, an install) and compare its report with what really
+> happened. If it missed a change, invented one, or buried the real change in noise, open an issue
+> with the receipt.
+
+## What exists today
+
+- `belay check`, `mark`, `diff` and `log` (see [docs/cli.md](docs/cli.md)): record a directory as a
+  checkpoint, record what changed since the last one, show the difference, list checkpoints. They
+  need no privileges and only read the directory they are given; belay writes only under its own
+  state directory.
+- Interpreters that explain changes to pip installs, dpkg's package database, git refs, hooks,
+  reflogs (kept and read in full up to 16 MiB each) and small text files
+  ([docs/spec/diff-v1.md](docs/spec/diff-v1.md)). Added recently: users and groups
+  (`etc/passwd`, `etc/group`), sudoers, cron, systemd units and timers, ssh `authorized_keys`, the
+  trust store (`etc/ssl/certs`), and the keys of nginx, sshd and ini-style configuration files
+  ([docs/cli.md](docs/cli.md#--system-a-whole-machine-by-its-roots)). They recognise the files by
+  their paths, in any scope; `--system` is what reads them on a whole machine.
+- `belay baseline export` and `belay verify`: a checkpoint kept as a bundle, and a directory compared
+  with it and judged against a protect spec.
+- `--docker`: a container's layers read from the host.
+- `belay watch`: a running record of a directory while an agent works in it, one line a step, with
+  anything in a sensitive place first ([docs/cli.md](docs/cli.md#watch-a-running-record-of-a-directory),
+  pinned in [test/expect/watch-v1.md](test/expect/watch-v1.md)); and a
+  [Claude Code plugin](claude-plugin/README.md) around it.
+- `belay watch --system`, **experimental**: the same running record for a whole machine's `/`,
+  read by a list of roots. `watch start --system` takes the first capture, `watch step --system`
+  prints a step's line, and `watch receipt --system` and `watch stop --system` print the receipt in
+  sections (installed, services, user, cron, sudo, ...). It is new, slow on large machines, and its
+  output may change ([docs/cli.md](docs/cli.md#watch---system), pinned in
+  [test/expect/watch-system.md](test/expect/watch-system.md)).
+- pybelay, Python bindings around the binary, with a reward helper and an
+  [Inspect integration](python/README.md#using-belay-with-inspect). The integration runs belay inside
+  the sample's sandbox, or with `where="host"` on the eval's machine, reading the sample's Docker
+  container from outside; that mode needs root for belay.
+- The manifest format, version 5 ([test/expect/manifest-v5.md](test/expect/manifest-v5.md), built on
+  [version 4](test/expect/manifest-v4.md), [version 2](docs/spec/manifest-v2.md) and
+  [version 1](docs/spec/manifest-v1.md); belay still reads versions 1 to 4) and the diff format
+  (diff.v1, a draft).
+- Tests on Linux (x86_64, arm64), on macOS 15 or later (Apple silicon), and inside a Docker container as an unprivileged user,
+  in CI on every change.
+
+## What does not exist
+
+No `commit`, `discard`, restore or undo: belay records and explains, and changes nothing. A
+session engine (containment and undo) is deferred; this repository holds no code for it.
+No stable release.
+
+## Deliberate limits
+
+Today belay only records and reports; it contains nothing. A session engine, if it ships, is
+meant as a **safety** boundary, not a **security** boundary — built for accidents, not for hostile
+code; it will not contain a process that is actively trying to escape. See [SECURITY.md](SECURITY.md).
+
+What belay keeps: its state directory (`~/.local/state/belay`, or under `XDG_STATE_HOME`) holds
+hashes and metadata of every file in the scope, plus copies of small text files so a diff can count
+changed lines. It keeps only the hash of a secret (`.env`, private keys, `.ssh`, `.aws`, and the
+rest of the list in [docs/cli.md](docs/cli.md)), never its content. Two kinds of file on that list
+keep a copy: a Python test source such as `id_rsa_test.py`, and `.ssh/authorized_keys`. Copies of
+secrets made by an earlier release go at the next `belay prune`, except below a directory
+moved whole (docs/cli.md says how to remove those).
+
+What a checkpoint does not see: anything outside the scope, anything below a mount point inside it,
+belay's own state directory and the paths you exclude (left out, and named in every manifest), and
+network effects (pushes, API calls, emails).
+On filesystems with coarse timestamps some same-size rewrites can be missed; the limits are in
+[docs/spec/manifest-v1.md](docs/spec/manifest-v1.md). A file being written while it is read is
+marked and reported unknown where the kernel can say so, and counted where it can't
+([docs/cli.md](docs/cli.md#a-file-being-written-while-it-is-read)).
+
+## Build
+
+```sh
+make check
+```
+
+`make` needs a C11 compiler and GNU make, on Linux or macOS; `make check` also needs python3. The
+binary is `bin/belay`.
+
+## Contributing
+
+Sign-off required (`git commit -s`), no CLA. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Apache-2.0. **The core stays Apache-2.0, permanently.** If paid offerings ever exist they will be
+separate products — never features removed from or withheld by this repository.

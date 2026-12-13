@@ -186,3 +186,5 @@ data/processed/_limit_test/
 # Raw GitHub API responses (about 717 MB); rebuild with src/fetch_github.py
 data/raw/github/
 data/raw/probe/
+.DS_Store
+scratch/

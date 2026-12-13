@@ -218,8 +218,10 @@ def confidence(df, f_cut):
         fails = []
         if r["dq_pulls_missing"]:
             fails.append("data incomplete: pulls endpoint missing")
-        elif r["dq_commits_capped"]:
-            fails.append("data incomplete: commits capped at 1,000")
+        elif r["dq_commits_capped"] and r["dq_window_capped"]:
+            fails.append("data incomplete: more than 1,000 commits in the window")
+        elif r["dq_commits_capped"] and not r["dq_insiders_checked"]:
+            fails.append("data incomplete: commits capped at 1,000, insiders not checked")
 
         high = r["follow_through"] >= f_cut
         present = [r[f] for f in FOLLOW_FAMILIES if pd.notna(r[f])]
