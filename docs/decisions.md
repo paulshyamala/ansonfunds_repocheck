@@ -225,6 +225,9 @@ Goal: rerun every step after the fetch steps from committed files alone.
    - ruairidhflint/news-blocklist (LLM): "Attention 0.96 from 21 HN points and 21 launch stars, but follow-through 0.3: only 3 more stars later in the window, 0 commit days from people, and 1 bot commit day from an automated refresh."
    - kwentine/renovate-preview (LLM): "No signal: 1 HN point and 2 launch stars, with commits on 0 days from people; only an automated bot refresh kept the repo updated, with 1 bot commit day. Confidence is low: little data."
    - bedolpab/antoai-math (template): "No signal: 9 HN points, 0 stars in 10 days, no commits by people or outside activity after launch, only 8 bot commit days."
+5. **Charts.**
+   - `quadrant_scatter.png` now shows final quadrants (23 Genuine, 12 Inflated, 116 Underrated, 198 No signal): it is drawn by `rank.py` after the overrides (`score.draw_charts`), and firstcontributions/first-contributions is labelled "(override)".
+   - `star_curves.png` now also draws the memo pick, petabyt/clanker-rkqemu, as a third line, next to gary23w/f-ck_data_brokers and hatchet-dev/brickie.
 
 ## Manual review
 

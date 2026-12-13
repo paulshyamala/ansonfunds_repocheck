@@ -6,6 +6,8 @@ Inputs:  data/processed/ scores.csv, signals.csv, annotations.csv,
          (current repo names), data/overrides.csv, prompts/rationale_v2*.txt
          and ANTHROPIC_API_KEY from .env.
 Outputs: output/ranking.csv (every column), output/RANKING.md (one table),
+         output/quadrant_scatter.png and output/star_curves.png (drawn here,
+         after the overrides, by score.draw_charts, so they show final labels),
          data/processed/llm_rationales.json (cache of every LLM result),
          and a printed summary with the review packet.
 
@@ -63,7 +65,7 @@ from dotenv import load_dotenv
 from annotate import (EFFORT, MAX_TOKENS, MODEL, WORKERS, call_with_backoff, usage_of)
 from annotate import cache_key as annotate_cache_key
 from annotate import load_prompt as annotate_prompt
-from score import stars_by_day
+from score import draw_charts, stars_by_day
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
@@ -85,6 +87,7 @@ RATIONALE_MAX_SENTENCES = 2
 RATIONALE_MAX_WORDS = 45
 VERDICTS = ["consistent", "contradicts"]
 MEMO_REPOS = ["hatchet-dev/brickie", "ruairidhflint/news-blocklist", "petabyt/clanker-rkqemu"]
+MEMO_PICK = "petabyt/clanker-rkqemu"   # the memo's most misleading launch (third star curve)
 FLAGGED_REPOS = ["andreabuttarelli/feega", "cerulion-inc/cerulion", "rxliuli/sim-drop",
                  "pierridotite/mobile-agent-testers", "sao-coding/locus", "icons8/hub",
                  "maximhq/bifrost"]
@@ -991,8 +994,17 @@ def main():
     print(f"Saved output/ranking.csv ({len(ranked)} rows, {len(ranked.columns)} columns) "
           "and output/RANKING.md")
 
+    stars = pd.read_csv(PROCESSED / "stars_daily.csv")
+    charts = ranked.set_index("repo_key").assign(quadrant=lambda d: d["final_quadrant"])
+    overridden = sorted(ranked.loc[ranked["final_quadrant"] != ranked["computed_quadrant"],
+                                   "repo_key"])
+    curve_repo = draw_charts(charts, stars, overridden, MEMO_PICK)
+    print(f"Saved output/quadrant_scatter.png (final quadrants: "
+          f"{charts['quadrant'].value_counts().to_dict()}) and output/star_curves.png "
+          f"(f-ck_data_brokers, {curve_repo}, {MEMO_PICK})")
+
     print_summary(ranked, list(records.values()), new)
-    print_review_packet(ranked, pd.read_csv(PROCESSED / "stars_daily.csv"))
+    print_review_packet(ranked, stars)
 
 
 if __name__ == "__main__":

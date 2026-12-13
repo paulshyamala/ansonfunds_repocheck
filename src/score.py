@@ -1,11 +1,13 @@
 """Step 7 of 10: turn the per-repo signals into percentile scores, quadrants and confidence.
 
 Inputs:  data/processed/signals.csv (from signals.py), plus github_repos.csv
-         (primary language, owner type, fetch time), stars_daily.csv (charts
-         and memo) and commits_after.csv (after-window commit counts, memo only).
+         (primary language, owner type, fetch time), stars_daily.csv (memo)
+         and commits_after.csv (after-window commit counts, memo only).
 Outputs: data/processed/scores.csv, output/sensitivity.csv,
-         output/out_of_sample.csv, output/quadrant_scatter.png,
-         output/star_curves.png, and a printed summary with the memo shortlist.
+         output/out_of_sample.csv, and a printed summary with the memo shortlist.
+         The two charts (quadrant_scatter.png, star_curves.png) are drawn by
+         draw_charts() below, which rank.py calls after the overrides, so
+         they show final labels.
 
 Run: python src/score.py
 
@@ -81,6 +83,7 @@ COLORS = {"Genuine": "#257de0", "Inflated": "#f47230", "Underrated": "#00b894",
           "No signal": "#b4b4b4"}
 TEXT = "#333333"
 MUTED = "#767676"
+EXTRA_COLOR = "#7b52c7"   # a third star curve (purple, distinct from the quadrant colours)
 
 INFLATION_FLAGS = ["flag_prelaunch_burst", "flag_stars_per_point", "flag_hollow_stars",
                    "flag_spike_off_day", "flag_launch_and_leave"]
@@ -308,7 +311,7 @@ def out_of_sample(df):
 # Inputs: ax, the chart; rows, the repos to label (attention, follow_through).
 # Returns: nothing.
 def place_labels(ax, rows):
-    char_width, line_height = 0.0072, 0.03   # rough text size in data units at 7.5pt
+    char_width, line_height = 0.0072, 0.032   # rough text size in data units at 7.5pt
     placed = []
     for key, r in rows.iterrows():
         x, y = r["attention"], r["follow_through"]
@@ -321,16 +324,21 @@ def place_labels(ax, rows):
             label_y -= line_height
         placed.append((x0, x0 + width, label_y))
         moved = abs(label_y - (y + 0.012)) > 1e-9
-        ax.annotate(key, (x, y), xytext=(x - 0.012 if left else x + 0.012, label_y),
-                    ha="right" if left else "left", va="center", fontsize=7.5, color=TEXT,
-                    zorder=4, arrowprops={"arrowstyle": "-", "color": MUTED, "linewidth": 0.6,
-                                          "shrinkA": 0, "shrinkB": 3} if moved else None)
+        text_x = x - 0.012 if left else x + 0.012
+        if moved:   # leader line, drawn under every label box so it never crosses a name
+            ax.plot([x, text_x], [y, label_y], color=MUTED, linewidth=0.6, zorder=3.5)
+        ax.text(text_x, label_y, key, ha="right" if left else "left", va="center",
+                fontsize=7.5, color=TEXT, zorder=5,
+                bbox={"boxstyle": "square,pad=0.1", "facecolor": "white",
+                      "edgecolor": "none", "alpha": 0.85})
 
 
 # Draws attention against follow-through, coloured by quadrant.
-# Inputs: df, the scores table; a_cut and f_cut, the cutoffs; path, where to save.
+# Inputs: df, the scores table (quadrant = the label to colour by); a_cut and
+#   f_cut, the cutoffs; path, where to save; overridden, repo keys whose
+#   quadrant was changed by hand (labelled "<repo> (override)").
 # Returns: nothing.
-def quadrant_scatter(df, a_cut, f_cut, path):
+def quadrant_scatter(df, a_cut, f_cut, path, overridden=()):
     fig, ax = plt.subplots(figsize=(10, 7.5), dpi=150)
     for quad in QUADRANTS:
         part = df[df["quadrant"] == quad]
@@ -347,8 +355,11 @@ def quadrant_scatter(df, a_cut, f_cut, path):
         ax.text(x, y, quad, transform=ax.transAxes, ha=ha, va=va, fontsize=13,
                 fontweight="bold", color=TEXT, alpha=0.75)
 
-    labelled = set(df["attention"].nlargest(8).index) | set(df["gap"].nlargest(5).index)
-    place_labels(ax, df.loc[sorted(labelled, key=lambda k: -df.loc[k, "follow_through"])])
+    labelled = (set(df["attention"].nlargest(8).index) | set(df["gap"].nlargest(5).index)
+                | set(overridden))
+    rows = df.loc[sorted(labelled, key=lambda k: -df.loc[k, "follow_through"])]
+    rows.index = [f"{k} (override)" if k in overridden else k for k in rows.index]
+    place_labels(ax, rows)
 
     ax.set_xlabel("Attention score (percentile of HN points, HN comments and launch stars)",
                   color=TEXT)
@@ -377,7 +388,8 @@ def quadrant_scatter(df, a_cut, f_cut, path):
 def star_curves(df, stars, repos, path):
     fig, ax = plt.subplots(figsize=(9, 5.5), dpi=150)
     days = list(range(-3, 10))
-    colors = [COLORS["Genuine"], COLORS["Inflated"]]
+    colors = [COLORS["Genuine"], COLORS["Inflated"], EXTRA_COLOR]
+    ends = []
     for (key, label), color in zip(repos, colors):
         day0 = pd.Timestamp(df.loc[key, "launch_time_utc"]).date()
         by_date = dict(zip(stars.loc[stars["repo_key"] == key, "date"],
@@ -387,8 +399,14 @@ def star_curves(df, stars, repos, path):
         values = [c / base for c in counts]
         ax.plot(days, values, color=color, linewidth=2, marker="o", markersize=5,
                 label=f"{key} ({label})")
-        ax.annotate(key, (days[-1], values[-1]), xytext=(6, 0), textcoords="offset points",
-                    va="center", fontsize=8, color=TEXT)
+        ends.append((values[-1], key, color))
+    # Name each line at its last point; names closer than min_gap are pushed apart.
+    min_gap = 0.09   # in y units, about one line of 8pt text on this chart
+    label_y = []
+    for value, key, color in sorted(ends):
+        label_y.append(max(value, label_y[-1] + min_gap) if label_y else value)
+        ax.annotate(key, (days[-1], value), xytext=(days[-1] + 0.15, label_y[-1]),
+                    va="center", fontsize=8, color=color)
     ax.axhline(1, color=MUTED, linestyle=":", linewidth=1)
     ax.axvspan(-0.5, 1.5, color="#f2f2f2", zorder=0)
     ax.text(0.5, ax.get_ylim()[1] * 0.97, "launch days", ha="center", va="top",
@@ -447,10 +465,9 @@ def stars_by_day(df, stars, key, first, last):
 
 # Prints the summary asked for in the brief.
 # Inputs: df, the scores table; sens, the sensitivity table; oos, the
-#   out-of-sample table; a_cut and f_cut, the cutoffs; curve_repo, the
-#   Inflated repo drawn in star_curves.png.
+#   out-of-sample table; a_cut and f_cut, the cutoffs.
 # Returns: nothing.
-def print_summary(df, sens, oos, a_cut, f_cut, curve_repo):
+def print_summary(df, sens, oos, a_cut, f_cut):
     fmt = {"float_format": "%.2f", "index": False}
     print(f"Cutoffs ({int(HIGH_CUTOFF * 100)}th percentile): attention {a_cut:.3f}, "
           f"follow_through {f_cut:.3f}")
@@ -501,7 +518,6 @@ def print_summary(df, sens, oos, a_cut, f_cut, curve_repo):
     for r in oos[oos["metric"] == "auc"].itertuples():
         print(f"  {r.predictor:<16} {r.value:.3f}  (n={r.n})")
 
-    print(f"\nstar_curves.png compares {REFERENCE_REPO} with {curve_repo}")
     top_attention = df["attention"] >= df["attention"].quantile(0.9)
     memo = show[(top_attention | df["suspected_inflation"]).values].sort_values(
         "gap", ascending=False)
@@ -516,7 +532,28 @@ def print_summary(df, sens, oos, a_cut, f_cut, curve_repo):
         print(f"  {r.repo_key:<40} {r.stars_m3_9:<52} {r.flags}")
 
 
-# Runs scoring, checks, charts and the summary.
+# Draws both charts from final labels. Called by rank.py after the overrides.
+# Inputs: df, one row per repo indexed by repo_key, with attention,
+#   follow_through, gap, stars_d0_1, launch_time_utc and quadrant (the final
+#   label); stars, the stars_daily table; overridden, repo keys whose quadrant
+#   was overridden; memo_repo, the memo's pick, drawn as a third star curve;
+#   output, the folder to save in.
+# Returns: the Inflated repo with the largest gap (the second star curve).
+def draw_charts(df, stars, overridden, memo_repo, output=OUTPUT):
+    a_cut, f_cut = cutoff(df["attention"]), cutoff(df["follow_through"])
+    quadrant_scatter(df, a_cut, f_cut, output / "quadrant_scatter.png", overridden)
+    inflated = df[(df["quadrant"] == "Inflated") & (df["stars_d0_1"] > 0)
+                  & (df.index != REFERENCE_REPO)]
+    curve_repo = inflated["gap"].idxmax()
+    curves = [(REFERENCE_REPO, df.loc[REFERENCE_REPO, "quadrant"]),
+              (curve_repo, "Inflated, largest gap")]
+    if memo_repo not in (REFERENCE_REPO, curve_repo):
+        curves.append((memo_repo, f"{df.loc[memo_repo, 'quadrant']}, memo pick"))
+    star_curves(df, stars, curves, output / "star_curves.png")
+    return curve_repo
+
+
+# Runs scoring, checks and the summary (charts: see draw_charts).
 # Inputs: none.
 # Returns: nothing.
 def main():
@@ -554,16 +591,9 @@ def main():
     sens.to_csv(OUTPUT / "sensitivity.csv", index=False)
     oos.to_csv(OUTPUT / "out_of_sample.csv", index=False)
 
-    quadrant_scatter(df, a_cut, f_cut, OUTPUT / "quadrant_scatter.png")
-    inflated = df[(df["quadrant"] == "Inflated") & (df["stars_d0_1"] > 0)
-                  & (df.index != REFERENCE_REPO)]
-    curve_repo = inflated["gap"].idxmax()
-    star_curves(df, stars, [(REFERENCE_REPO, df.loc[REFERENCE_REPO, "quadrant"]),
-                            (curve_repo, "Inflated, largest gap")],
-                OUTPUT / "star_curves.png")
-    print_summary(df, sens, oos, a_cut, f_cut, curve_repo)
+    print_summary(df, sens, oos, a_cut, f_cut)
     print("\nSaved data/processed/scores.csv, output/sensitivity.csv, "
-          "output/out_of_sample.csv, output/quadrant_scatter.png, output/star_curves.png")
+          "output/out_of_sample.csv (charts are drawn by rank.py)")
 
 
 if __name__ == "__main__":

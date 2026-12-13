@@ -17,6 +17,16 @@ Read in this order:
 - **Most understated:** danieldaeschle/rusty-teams got 8 HN points and 19 launch stars, yet had 20 outside contributors and 66 outside issues in 10 days, and 100 commits after the window.
 - **Does attention predict staying power?** For "still active after the window", HN points scored an AUC of 0.50 (a coin flip); follow-through scored 0.81.
 
+### Charts
+
+![Attention vs follow-through](output/quadrant_scatter.png)
+
+Each of the 349 repos placed by its attention and follow-through scores; the dashed 60th-percentile cutoffs divide the chart into the four quadrants (final labels, after the 2 overrides).
+
+![Star curves](output/star_curves.png)
+
+Daily stars from 3 days before to 9 days after launch, scaled so launch days average 1: a genuine launch (gary23w/f-ck_data_brokers), the largest attention–follow-through gap (hatchet-dev/brickie) and the memo pick (petabyt/clanker-rkqemu).
+
 ## How to run
 
 Built and tested with Python 3.12.4.
