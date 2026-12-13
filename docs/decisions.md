@@ -1,6 +1,34 @@
 # Decisions log
 
-A running record of what was assumed, decided and checked, and what the data can't tell us.
+## Final results at a glance
+
+Final numbers from the committed outputs (`output/ranking.csv`, `output/sensitivity.csv`, `output/out_of_sample.csv`). They are reproduced, with no API calls, by `python run_pipeline.py`.
+
+- **Repos:** 349 GitHub repos from the 1,028 Show HN posts of Nov 23-29, 2026 (UTC). 231 were reviewed with the LLM; 118 were screened out (4 deleted, 114 No signal with no follow-through activity).
+- **Quadrants, computed:** 24 Genuine, 12 Inflated, 116 Underrated, 197 No signal. **Final, after the 2 overrides:** 23 Genuine, 12 Inflated, 116 Underrated, 198 No signal.
+- **Confidence, computed:** 143 High, 85 Medium, 121 Low. **Final:** 142 High, 86 Medium, 121 Low.
+- **The 2 overrides** (`data/overrides.csv`):
+  - firstcontributions/first-contributions, quadrant Genuine → No signal: a 10-year-old tutorial repo relaunched, whose outside PRs are readers doing the tutorial's practice PR.
+  - ruairidhflint/news-blocklist, confidence High → Medium: its weekly refresh is run by github-actions, which the bot filter excludes, so persistence is understated.
+- **Sensitivity:** 317 of 349 repos keep their quadrant under every weight scheme. Spearman with the base weights is 0.976-0.993, the top 20 overlaps by 16-19 repos, and 1.1-5.4% of repos change quadrant.
+- **Out-of-sample** (345 live repos, 2-9 days after the window):
+  - AUC for "alive after the window": follow-through 0.81, attention 0.58, HN points 0.50, launch stars 0.63.
+  - Community family alone minus attention (Spearman, 95% bootstrap CI), all CIs above zero: later commit days +0.25 [+0.14, +0.37], later outside issues +0.18 [+0.06, +0.29], later stars +0.13 [+0.01, +0.24], later forks +0.27 [+0.15, +0.40].
+- **LLM comment labels vs hand labels:** 15 of 20 agree (75%), Cohen's kappa 0.53.
+- **Rationales:** 231 from the LLM (0 fell back to the template after the fact check), 118 from the code template. 1 is flagged `contradicts` (scarif-labs/horus).
+- **Tests:** 166 unit tests, all passing.
+
+The sections below are a running record of what was assumed, decided and checked, and what the data can't tell us. They are in the order the work was done, so earlier sections show numbers from that stage.
+
+**Step labels.** The sections use the labels the work had at the time. In the pipeline numbering used by `run_pipeline.py` and the script docstrings (1 fetch_hn, 2 verify_counts, 3 extract_repos, 4 fetch_github, 5 check_insiders, 6 signals, 7 score, 8 annotate, 9 agreement, 10 rank):
+
+| Old label | What it was | Pipeline steps |
+|---|---|---|
+| Step 6 | LLM annotation | 8 (`annotate.py`) |
+| Step 8 | Ranked assessment | 10 (`rank.py`) |
+| Step 8b | Fixes found in review | 5 (`check_insiders.py`, new), then reruns of 6-10; `diagnostics.py` is a utility, not a step |
+| Step 8c | More review fixes | 6 (`signals.py`), 7 (`score.py`), 10 (`rank.py`) |
+| Step 10a | Reproducibility | `run_pipeline.py` (new), 4, 6, 8 and 10; a work stage, not pipeline step 10 |
 
 ## Assumptions
 
@@ -16,7 +44,7 @@ A running record of what was assumed, decided and checked, and what the data can
 - **One day at a time:** Algolia returns at most about 1,000 results per query, so each day is fetched separately.
 - **Raw HN data is committed:** the raw Algolia and Firebase responses (fetched 2026-12-11, about 02:00 UTC) and the Algolia comment trees in `data/raw/hn_items/` (fetched 2026-12-12) are committed with their fetch timestamps.
 - **Raw GitHub data is not committed:** the raw GitHub responses in `data/raw/github/` (717 MB) and the API probe in `data/raw/probe/` are left out of the repo because of their size. They were fetched on 2026-12-12 between 05:37 and 06:22 UTC and can be refetched with `python src/fetch_github.py` and `python src/fetch_github.py --after-window`. A refetch shows GitHub as it is on that day, so counts after Dec 12 will differ.
-- **Processed GitHub tables are committed:** every table derived from those responses is committed in `data/processed/` (github_repos, stars_daily, commits, commits_after, issues, pulls, forks, releases, hn_comments, repos_dedup, id_merges, and insider_checks from Step 8b). `signals.py` and `score.py` can therefore be rerun without any API calls.
+- **Processed GitHub tables are committed:** every table derived from those responses is committed in `data/processed/` (github_repos, stars_daily, commits, commits_after, issues, pulls, forks, releases, hn_comments, repos_dedup, id_merges, and insider_checks from Step 8b). Since Step 10a, the few facts later steps used to read from the raw responses are committed too (`github_description`, `readme_path` and `pulls_missing` in github_repos.csv, and every README in `data/raw/readmes/`), so steps 2-3 and 6-10 rerun from committed files with no API calls (`python run_pipeline.py`).
 
 ### Choosing repos
 
@@ -29,7 +57,7 @@ A running record of what was assumed, decided and checked, and what the data can
 
 ### Scope
 
-- **349 repos, against the brief's 40-90:** we plan to compute signals for all 349, then use a stated screen to pick about 200 for deep review.
+- **349 repos, against the brief's 40-90:** signals were computed for all 349, and a stated screen (see Screening) left 231 for the LLM review.
 
 ### GitHub data
 
@@ -46,7 +74,7 @@ A running record of what was assumed, decided and checked, and what the data can
 - **Commit time:** a commit's time is its `committer_date`, when it landed in the repo, rather than when it was first written. Commits with no linked GitHub account still count as activity, but not as people.
 - **Bots:** a login ending in `[bot]`, author type "Bot", or one of: dependabot, renovate, github-actions, pre-commit-ci, allcontributors, imgbot, codecov, snyk-bot, greenkeeper, mergify. Bots never count as activity or as people.
 - **AI coding agents** (Step 8c): the accounts claude, codex, cursoragent, Copilot, devin-ai-integration[bot] and ampagent (`AGENT_LOGINS` in `signals.py`) author commits on behalf of the maintainer. Their commits count as activity (commit days, commits on days 1-9, after-window commits), but they are never people: not insiders, contributors, outsiders, or outside PR or issue authors, and they don't break `flag_solo_maintainer`. The list comes from the commits data, by author email (noreply@anthropic.com, codex@openai.com, cursoragent@cursor.com, amp@ampcode.com, copilot-swe-agent, devin-ai-integration). Humans whose logins merely contain these words (devin-williams, SumanCodex, JulesGzl, JulesT-SI) and agenticsymphony-tech (a personal Gmail account) are not on it. Copilot and devin-ai-integration[bot] were already filtered as bots; they now count as activity instead.
-- **Automated maintenance** (Step 8c, context only, not scored): `bot_commit_days_d2_9` is the number of distinct days 2-9 with a bot commit, and `automated_maintenance` is True when that is above 0 but `commit_active_days_d2_9` is 0, i.e. only bots kept the repo up after launch. It is shown in `RANKING.md`.
+- **Automated maintenance** (Step 8c, context only, not scored): `bot_commit_days_d2_9` is the number of distinct days 2-9 with a bot commit, and `automated_maintenance` is True when that is above 0 but `commit_active_days_d2_9` is 0, i.e. only bots kept the repo up after launch. It is shown in `RANKING.md`, and since Step 10a it is in the rationale packet (see Step 10a).
 - **Insiders and outsiders:** insiders are the repo owner plus anyone who committed before T0 (logins compared ignoring case). Anyone else, apart from bots and AI coding agents, is an outsider.
 - **Retention:** average daily stars on days 2-9 divided by average daily stars on days 0-1. It is left blank, not set to 0, when days 0-1 have fewer than 10 stars.
 - **Owner match:** for text-linked repos, the GitHub owner and the HN author count as the same person if, after lowercasing and removing everything but letters and digits, one name contains the other. Otherwise `dq_owner_mismatch` is set.
@@ -151,7 +179,7 @@ Run order after the fixes: `check_insiders.py` (new, GitHub calls), then `signal
    - Why: the old check only asked whether a number existed somewhere in the packet, so "48 outside issues" passed when 48 was the contributor count. It also didn't check the stated confidence reason.
    - What: the packet gains `confidence_caveats` (the code's reasons as plain phrases), and the prompt asks for the field words right after each number.
    - Test: before the rerun, the new check was run on the 227 v1 LLM rationales. Its number part flagged only real changes from fix 1 (for example bifrost's 48 → 46 outside contributors) and the now-stale "capped at 1,000", with no false positives.
-   - Status: the rerun of all 231 stopped at 169 when the Anthropic account ran out of credit (195 calls, $0.59; 1 repo needed a retry for a fact-check problem and none fell back to the template). It was finished in Step 8c, which also rewrote `output/ranking.csv` and `output/RANKING.md`.
+   - Status: in Step 8b the rerun of all 231 stopped at 169 when the Anthropic account ran out of credit (195 calls, $0.59; 1 repo needed a retry for a fact-check problem and none fell back to the template). The remaining 62 were done in Step 8c, which also rewrote `output/ranking.csv` and `output/RANKING.md`, so all 231 rationales use prompt v2.
 5. **Hand-check sheet:** `handcheck_llm_labels.csv` now holds the v2 labels for the same 20 comment ids (3 changed: 50686485 skeptical → other, 50693080 tried_it → wants_to_use, 50659827 alternative_mentioned → other). `handcheck_comments.csv` gained `parent_text` (the full parent comment, or "[post] <title>" for a direct reply) and `context_link` (`https://news.ycombinator.com/context?id=<id>`). The comment ids, their order and every `human_label` are unchanged; the sheet is sampled once and only refreshed after that.
 6. **Diagnostics** (`src/diagnostics.py`, report only; nothing changed).
    - (a) Star-day alignment: of 56 live repos with 10+ stars on days -1 to 1, 14 (25%) have more stars on day -1 than on day 0. By post hour (UTC) the share is 50% for 00-03, 25% for 04-07, 33% for 08-11, 21% for 12-15, 11% for 16-19 and 25% for 20-23.
@@ -164,7 +192,7 @@ Run order after the fixes: `check_insiders.py` (new, GitHub calls), then `signal
    - 12 of the 24 Genuine repos have 3 or fewer HN points. All of them clear the attention floor on launch stars, with 23 or more.
    - Spearman correlation between HN points and follow-through across all 349 repos: -0.06.
    - petabyt/clanker-rkqemu has 60 HN points: 5th of the 349 repos and 24th of the week's 1,028 Show HN posts.
-- **Cost of Step 8b:** about $2.97 of LLM calls so far ($2.38 annotation and descriptions, $0.59 for the partial rationale run). GitHub: 1,067 API calls for the insider checks (679 by login, 388 by email), plus 62 for the control tests.
+- **Cost of Step 8b:** about $2.97 of LLM calls ($2.38 annotation and descriptions, $0.59 for the 169 rationales done in Step 8b; the other 62 are counted under Step 8c). GitHub: 1,067 API calls for the insider checks (679 by login, 388 by email), plus 62 for the control tests.
 
 ### Step 8c: more review fixes
 
@@ -178,7 +206,25 @@ Run order: `signals.py`, `score.py` (with sensitivity and out-of-sample), `rank.
 2. **Automated maintenance** (see Signals). It fires on 3 repos: ruairidhflint/news-blocklist (1 bot day, Inflated), bedolpab/antoai-math (8 bot days, No signal) and kwentine/renovate-preview (1 bot day, No signal).
 3. **Overrides:** two, written after checking that their old values match the recomputed output (see Manual review).
 4. **Rationales finished:** 153 rationales were reused from the cache and 78 were called: the 62 left over from Step 8b, 10 whose packet changed here (flags, makethisbigger and the two overrides), and a few whose follow-through moved at the second decimal because removing makethisbigger's contributor re-ranks the outside-contributor percentile for everyone. That was 100 calls including retries, $0.32. 47 repos needed a retry, 0 fell back to the template, and 8 kept a `text_vs_numbers_reason` of 21-23 words. scarif-labs/horus is still the only `contradicts`.
-5. **Result:** computed counts are unchanged: 24 Genuine, 12 Inflated, 116 Underrated, 197 No signal; 143 High, 85 Medium, 121 Low. With the overrides, final counts are 23 Genuine, 12 Inflated, 116 Underrated, 198 No signal; 142 High, 86 Medium, 121 Low. Sensitivity: 317 of 349 stable (was 318). Out-of-sample: unchanged to 2 decimals except follow-through minus attention, which moved by 0.01 at most (see Out-of-sample check).
+5. **Result:** computed counts are unchanged: 24 Genuine, 12 Inflated, 116 Underrated, 197 No signal; 143 High, 85 Medium, 121 Low. With the overrides, final counts are 23 Genuine, 12 Inflated, 116 Underrated, 198 No signal; 142 High, 86 Medium, 121 Low. Sensitivity: 317 of 349 stable (was 318). Out-of-sample: the AUCs are unchanged to 2 decimals; the bootstrap differences moved by 0.01 at most (follow-through minus attention, and community minus attention for later forks, +0.28 → +0.27). The Out-of-sample check above shows the earlier values; the final ones are in Final results at a glance.
+
+### Step 10a: reproducibility
+
+Goal: rerun every step after the fetch steps from committed files alone.
+
+1. **Raw GitHub reads replaced.** Steps 3 and 6-10 read the gitignored `data/raw/github/` in three places:
+   - `signals.py` read `<repo>/pulls_p1.json` to spot a 404 from the pulls endpoint. Now it reads `pulls_missing` in github_repos.csv (3 repos: saphalpdyl/maeto, trencinodin-stack/autodidactic-credential-sovereignty, bedolpab/antoai-math).
+   - `annotate.py` read `<repo>/repo_p1.json` for the GitHub description of screened-out repos. Now it reads `github_description` in github_repos.csv, which is filled for every repo (325 of the 345 live repos have a description; blank otherwise and for the 4 deleted).
+   - `annotate.py` read `<repo>/readme_p1.json` and copied `data/raw/github/readmes/<repo>.md` into `data/raw/readmes/`, or fetched the README from GitHub. Now it reads the file named by `readme_path` in github_repos.csv (`data/raw/readmes/<owner>__<repo>.md`; all 345 live repos have one, blank for the 4 deleted). The 101 READMEs that had never been copied (screened-out repos with a GitHub description, which never needed one) were added; the 244 already there were byte-identical to the cache. `annotate.py` no longer calls GitHub: a missing README file stops it.
+   - verify_counts, extract_repos, score, agreement and rank never read the folder.
+   - `fetch_github.py` now writes the three columns and saves READMEs straight to `data/raw/readmes/`. The columns were generated once by running its own code on the raw cache (a `--limit` run, which writes to `_limit_test/`; 0 GitHub and 0 Algolia calls). Every other column of github_repos.csv, and every other table, came out identical to the committed ones.
+   - `check_insiders.py` (step 5) still reads the raw commit pages for author emails. It is a fetch step and runs only with `--refetch`.
+2. **`run_pipeline.py`.** By default it runs steps 2, 3, 6, 7, 8, 9 and 10 from committed files, with `annotate.py --cache-only` and `rank.py --cache-only`: no API calls, no keys loaded, and a result missing from a cache stops the run. `--refetch` runs all 10 steps with API calls and `--refresh` on the fetch steps. Each step prints "Step N/10", and the run stops at the first error.
+3. **Check.** With `data/raw/github/` renamed, `GITHUB_TOKEN` and `ANTHROPIC_API_KEY` unset and every HTTP request sent to a dead proxy, `python run_pipeline.py` ran all 7 steps. Every file in `data/processed/` and `output/` came out identical (the two PNGs the same size). On the first run, the one difference was the missing final newline in `handcheck_comments.csv` (saved by hand when the human labels were filled in). `annotate.py` writes the file with that newline, and that version is kept; the content is unchanged.
+4. **Automated maintenance in the rationale.** For repos where `automated_maintenance` is True, the packet gains `automated_maintenance` and `bot_commit_days_d2_9`. A note after the packet (`AUTOMATED_NOTE` in `rank.py`) asks the LLM to state the bot refresh as "N bot commit days", which the fact check compares with `bot_commit_days_d2_9`. The system prompt is unchanged, so the other 229 cached rationales stayed valid: 2 repos were called (3 calls with one retry, $0.02, 0 template fallbacks). bedolpab/antoai-math is screened out, so its code template now says the same. No label changed. The three rationales:
+   - ruairidhflint/news-blocklist (LLM): "Attention 0.96 from 21 HN points and 21 launch stars, but follow-through 0.3: only 3 more stars later in the window, 0 commit days from people, and 1 bot commit day from an automated refresh."
+   - kwentine/renovate-preview (LLM): "No signal: 1 HN point and 2 launch stars, with commits on 0 days from people; only an automated bot refresh kept the repo updated, with 1 bot commit day. Confidence is low: little data."
+   - bedolpab/antoai-math (template): "No signal: 9 HN points, 0 stars in 10 days, no commits by people or outside activity after launch, only 8 bot commit days."
 
 ## Manual review
 
@@ -198,7 +244,8 @@ What was checked by hand, and the outcome.
 - **Daily counts:** posts saved match Algolia's `nbHits` on all 7 days. See `output/daily_counts.csv`.
 - **Points:** Algolia and Firebase agree on all 1,028 posts (0 differences).
 - **Titles:** every title starts with "Show HN" (0 dropped).
-- **Unit tests:** 150 tests, covering link cleaning and exclusions, GitHub data flattening, id merges, every signal and flag (including the insider check, the window cap, AI agent accounts and automated maintenance), the scoring (percentiles, families, weights, quadrants and every confidence rule), the LLM annotation checks (reply context, description-only answers, the hand-check refresh), and the ranking (overrides, ordering, the fact check, template rationales and the Automated column).
+- **Unit tests:** 166 tests, covering link cleaning and exclusions, GitHub data flattening, id merges, every signal and flag (including the insider check, the window cap, AI agent accounts and automated maintenance), the scoring (percentiles, families, weights, quadrants and every confidence rule), the LLM annotation checks (reply context, description-only answers, the hand-check refresh), the ranking (overrides, ordering, the fact check, template rationales, the Automated column and automated maintenance in the packet), the github_repos.csv columns that replace the raw GitHub reads, `--cache-only` in annotate and rank, the steps `run_pipeline.py` runs, and checks on the committed tables.
+- **Offline reproduction:** `python run_pipeline.py` with the raw GitHub folder hidden and no keys reproduces every file in `data/processed/` and `output/` (see Step 10a, item 3).
 - **Insider-check control:** 52 known pre-launch committers on the capped repos were looked up with the same query; the login filter found 48, the email fallback the other 4.
 - **Typo guard:** the script stops if a repo in `data/manual_exclusions.csv` isn't in the data.
 - **Manual spot checks** (random seed 42, reproducible): 7 daily counts against Algolia, 5 posts, 5 repos, 5 exclusions, 3 manual exclusions and 2 reposts, all checked by hand against HN and GitHub. All correct.
@@ -214,4 +261,5 @@ What was checked by hand, and the outcome.
 - **Zero-heavy percentiles:** most repos have zero for most follow-through signals (81-88% for each community signal, 42% for commit days, 56% for releases). Tied zeros share the average rank, so a zero lands at about 0.41-0.45 on a community signal, and a single outside contributor, issue, merged PR or working fork jumps to about 0.88-0.91. The scale therefore separates "none" from "one" far more than "one" from "fifty". A repo with one outside issue scores close to one with dozens, and a repo with no community activity still gets a community score of about 0.4. Follow-through is best read as "how many kinds of activity happened", not "how much".
 - **Agent list is by hand:** `AGENT_LOGINS` holds the agent accounts seen in this data. An agent working through the maintainer's own login (most Claude Code or Codex use) is invisible and counts as the maintainer, which is the intended reading. A new agent account would count as a person until added.
 - **Bot-only upkeep scores as no persistence:** a repo whose only post-launch work is a scheduled bot job (e.g. a data refresh) gets 0 commit days. `automated_maintenance` marks these, but they are not scored differently.
+- **LLM caches after a refetch:** `annotate.py` reuses a cached annotation by repo + prompt + model, not by its inputs, so after `run_pipeline.py --refetch` a repo whose README or comments changed keeps its old annotation unless its cache entry is removed. Rationales are redone whenever their packet changes.
 - **Insider check is login-based for PR and issue authors:** for 285 of the 679 checked logins (PR- or issue-only), there is no commit email to fall back on, so a pre-launch committer whose commits GitHub doesn't link to their login would still count as an outsider. The control test suggests this misses about 8% of insiders found by login alone.

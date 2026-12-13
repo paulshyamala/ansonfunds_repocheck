@@ -1,4 +1,4 @@
-"""Fetch all Show HN posts in a date range (UTC days) and save them to a CSV.
+"""Step 1 of 10: fetch all Show HN posts in a date range (UTC days) and save them to a CSV.
 
 Inputs:  the Algolia HN search API (lists the posts) and the official HN
          Firebase API (gives each post's current values). Responses already

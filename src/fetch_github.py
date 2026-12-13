@@ -1,13 +1,17 @@
-"""Fetch and save raw GitHub and HN comment data for every repo. No signals yet.
+"""Step 4 of 10: fetch and save raw GitHub and HN comment data for every repo. No signals yet.
 
 Inputs:  data/processed/repos.csv and data/processed/show_hn_posts.csv (from
          the earlier steps), GITHUB_TOKEN from .env (never printed or saved),
          the GitHub REST API and the Algolia HN items API.
-Outputs: raw responses in data/raw/github/<owner>__<repo>/, READMEs in
-         data/raw/github/readmes/, HN items in data/raw/hn_items/, and tidy
+Outputs: raw responses in data/raw/github/<owner>__<repo>/ (not committed),
+         READMEs in data/raw/readmes/, HN items in data/raw/hn_items/, and tidy
          tables in data/processed/: github_repos, stars_daily, commits, issues,
          pulls, forks, releases, hn_comments, plus repos_dedup.csv and
          id_merges.csv for repos that turn out to be the same GitHub repo.
+         github_repos.csv also keeps the facts later steps need from the raw
+         responses, so they never read data/raw/github/: github_description,
+         readme_path (the saved README, blank when GitHub has none) and
+         pulls_missing (the pulls endpoint returned 404).
          With --after-window it only fetches commits made after each repo's
          10-day window, to data/processed/commits_after.csv. Those are for
          the out-of-sample check and are never used for scoring.
@@ -37,7 +41,7 @@ from fetch_hn import get_json
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
 RAW_GITHUB = ROOT / "data" / "raw" / "github"
-READMES = RAW_GITHUB / "readmes"
+READMES = ROOT / "data" / "raw" / "readmes"   # committed
 HN_ITEMS = ROOT / "data" / "raw" / "hn_items"
 
 GITHUB = "https://api.github.com"
@@ -313,6 +317,7 @@ def fetch_repo(session, repo, refresh):
         {"state": "all", "sort": "created", "direction": "desc", "per_page": 100},
         refresh, stop=before_t0)
     out["errors"] += [f"pulls {error}"] if error else []
+    out["pulls_missing"] = error == 404
     out["forks"], out["forks_capped"], error = get_pages(
         session, folder, "forks", f"{base}/forks", {"sort": "newest", "per_page": 100},
         refresh, stop=before_t0)
@@ -325,12 +330,14 @@ def fetch_repo(session, repo, refresh):
 
     # 8. README, saved as text.
     page = get_page(session, f"{base}/readme", {}, folder / "readme_p1.json", refresh)
-    out["readme_bytes"] = None
+    out["readme_bytes"], out["readme_path"] = None, None
     if page["status"] == 200:
         text = base64.b64decode(page["body"]["content"]).decode("utf-8", errors="replace")
+        path = READMES / f"{key.replace('/', '__')}.md"
         READMES.mkdir(parents=True, exist_ok=True)
-        (READMES / f"{key.replace('/', '__')}.md").write_text(text)
+        path.write_text(text)
         out["readme_bytes"] = page["body"]["size"]
+        out["readme_path"] = path.relative_to(ROOT).as_posix()
     return out
 
 
@@ -359,6 +366,7 @@ def repo_row(r):
         "repo_key": r["key"],
         "repo_id": meta.get("id"),
         "full_name_now": meta.get("full_name"),
+        "github_description": (meta.get("description") or "").strip(),
         "status": r["status"],
         "created_at": meta.get("created_at"),
         "pushed_at": meta.get("pushed_at"),
@@ -374,8 +382,10 @@ def repo_row(r):
         "owner_type": owner.get("type"),
         "homepage": meta.get("homepage"),
         "readme_bytes": r.get("readme_bytes"),
+        "readme_path": r.get("readme_path"),
         "commits_capped": r.get("commits_capped", False),
         "forks_capped": r.get("forks_capped", False),
+        "pulls_missing": r.get("pulls_missing", False),
         "fetched_at": r["fetched_at"],
     }
 

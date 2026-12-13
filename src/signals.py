@@ -1,10 +1,10 @@
-"""Compute every signal and flag per repo. No percentiles or scores yet.
+"""Step 6 of 10: compute every signal and flag per repo. No percentiles or scores yet.
 
-Inputs:  data/processed/ repos_dedup, github_repos, stars_daily, commits,
+Inputs:  data/processed/ repos_dedup, github_repos (its pulls_missing column
+         marks repos whose pulls endpoint returned 404), stars_daily, commits,
          commits_after, issues, pulls, forks, releases, show_hn_posts (CSV),
-         insider_checks.csv (from check_insiders.py; optional),
-         data/raw/github/<repo>/pulls_p1.json (to spot repos whose pulls
-         endpoint returned 404), and data/manual_context.csv (hand edits).
+         insider_checks.csv (from check_insiders.py; optional), and
+         data/manual_context.csv (hand edits). No network calls.
 Outputs: data/processed/signals.csv (one row per repo) and a printed summary.
 
 Run: python src/signals.py
@@ -45,7 +45,6 @@ Flags: see the thresholds below and add_flags(). Data-quality flags start dq_.
 Out-of-sample outcomes (after day 10, never used for scoring) start after_.
 Deleted repos keep their HN values; their GitHub-based signals are blank.
 """
-import json
 import re
 import sys
 from datetime import timedelta
@@ -56,7 +55,6 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
-RAW_GITHUB = ROOT / "data" / "raw" / "github"
 MANUAL_CONTEXT_CSV = ROOT / "data" / "manual_context.csv"
 SIGNALS_CSV = PROCESSED / "signals.csv"
 
@@ -161,11 +159,8 @@ def load_inputs():
     data["insider_checks"] = (pd.read_csv(checks_path, keep_default_na=False)
                               if checks_path.exists() else None)
 
-    data["pulls_missing"] = set()
-    for key in data["repos"]["repo_key"]:
-        path = RAW_GITHUB / key.replace("/", "__") / "pulls_p1.json"
-        if path.exists() and json.loads(path.read_text())["status"] == 404:
-            data["pulls_missing"].add(key)
+    github = data["github"]
+    data["pulls_missing"] = set(github.loc[github["pulls_missing"].eq(True), "repo_key"])
     return data
 
 

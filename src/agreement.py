@@ -1,4 +1,4 @@
-"""Step 7: compare your hand labels with the LLM's labels on the hand-check sample.
+"""Step 9 of 10: compare your hand labels with the LLM's labels on the hand-check sample.
 
 Inputs:  data/processed/handcheck_comments.csv (your human_label filled in)
          and data/processed/handcheck_llm_labels.csv (the LLM's labels,

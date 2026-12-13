@@ -1,4 +1,4 @@
-"""Turn the per-repo signals into percentile scores, quadrants and confidence.
+"""Step 7 of 10: turn the per-repo signals into percentile scores, quadrants and confidence.
 
 Inputs:  data/processed/signals.csv (from signals.py), plus github_repos.csv
          (primary language, owner type, fetch time), stars_daily.csv (charts

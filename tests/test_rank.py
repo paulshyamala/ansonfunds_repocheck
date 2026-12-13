@@ -1,4 +1,5 @@
-"""Tests for src/rank.py: overrides, ordering, the fact check and template rationales.
+"""Tests for src/rank.py: overrides, ordering, the fact check, template rationales,
+automated maintenance in the packet, and --cache-only.
 
 Inputs:  none. All test data is written in this file; no files are read
          except a temporary overrides file.
@@ -14,9 +15,9 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-from rank import (apply_overrides, build_packet, check_caveats, check_numbers, count_sentences,
-                  load_overrides, numbers_in, rank_repos, template_rationale, validate,
-                  write_markdown)
+from rank import (AUTOMATED_NOTE, MODEL, apply_overrides, build_packet, check_caveats,
+                  check_numbers, count_sentences, load_overrides, numbers_in, packet_note,
+                  rank_repos, run_rationales, template_rationale, validate, write_markdown)
 
 
 # Two repos with computed labels.
@@ -324,3 +325,62 @@ def test_markdown_automated_column(tmp_path):
     cells = {key: [c.strip() for c in next(l for l in lines if f"[{key}]" in l).split("|")][column]
              for key in ["a/yes", "b/no", "c/gone"]}
     assert cells == {"a/yes": "yes", "b/no": "", "c/gone": ""}
+
+
+# --- automated maintenance ---
+
+# The two fields and the note are added only for an automated-maintenance
+# repo, so every other packet (and its cached rationale) is unchanged.
+# Inputs: none.
+# Returns: nothing; fails if the packet or note is wrong.
+def test_packet_automated_maintenance_only_when_true():
+    plain = build_packet(repo_row(automated_maintenance=False, bot_commit_days_d2_9=0.0))
+    assert plain == build_packet(repo_row())
+    assert "automated_maintenance" not in plain and packet_note(plain) == ""
+    packet = build_packet(repo_row(automated_maintenance=True, bot_commit_days_d2_9=1.0))
+    assert packet["automated_maintenance"] is True and packet["bot_commit_days_d2_9"] == 1
+    assert packet_note(packet) == AUTOMATED_NOTE
+
+
+# "N bot commit days" is checked against bot_commit_days_d2_9, not commit days.
+# Inputs: none.
+# Returns: nothing; fails if the check is wrong.
+def test_bot_commit_days_fact_check():
+    packet = build_packet(repo_row(automated_maintenance=True, bot_commit_days_d2_9=1.0,
+                                   commit_active_days_d2_9=0.0))
+    assert check_numbers("0 commit days from people and 1 bot commit day.", packet) == []
+    assert check_numbers("Only 8 days of bot commits.", packet)
+
+
+# The template says that only bots committed, for a repo with no other activity.
+# Inputs: none.
+# Returns: nothing; fails if the text is wrong or a number is not in the packet.
+def test_template_automated_maintenance():
+    row = repo_row(final_quadrant="No signal", commit_active_days_d2_9=0.0, releases_d0_9=0.0,
+                   outside_contributors=0.0, outside_issues=0.0, working_forks=0.0,
+                   automated_maintenance=True, bot_commit_days_d2_9=8.0)
+    text = template_rationale(row)
+    assert text.endswith("no commits by people or outside activity after launch, "
+                         "only 8 bot commit days.")
+    assert check_numbers(text, build_packet(row)) == []
+
+
+# --- --cache-only ---
+
+# With cache_only, a cached rationale with the same packet and note comes back
+# without any client; a changed packet or a missing note stops the run.
+# Inputs: none.
+# Returns: nothing; fails if the result is wrong.
+def test_run_rationales_cache_only():
+    prompt = ("system", "retry", "hash1")
+    row = repo_row()
+    record = {"repo_key": "a/one", "packet": build_packet(row)}
+    cache = {f"a/one|hash1|{MODEL}": record}
+    done, new = run_rationales(None, prompt, [row], cache, cache_only=True)
+    assert done == {"a/one": record} and new == []
+    with pytest.raises(SystemExit):
+        run_rationales(None, prompt, [repo_row(hn_points=5)], cache, cache_only=True)
+    automated = repo_row(automated_maintenance=True, bot_commit_days_d2_9=1.0)
+    cache[f"a/one|hash1|{MODEL}"] = {"repo_key": "a/one", "packet": build_packet(automated)}
+    with pytest.raises(SystemExit):   # cached before the note existed
+        run_rationales(None, prompt, [automated], cache, cache_only=True)

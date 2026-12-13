@@ -1,4 +1,4 @@
-"""Turn the Show HN posts into a clean list of unique GitHub repos.
+"""Step 3 of 10: turn the Show HN posts into a clean list of unique GitHub repos.
 
 Inputs:  data/processed/show_hn_posts.csv (made by fetch_hn.py) and
          data/manual_exclusions.csv (repos removed by hand).

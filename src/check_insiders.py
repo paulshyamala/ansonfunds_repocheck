@@ -1,4 +1,4 @@
-"""Step 8b: check whether "outsiders" on commit-capped repos committed before launch.
+"""Step 5 of 10: check whether "outsiders" on commit-capped repos committed before launch.
 
 Only the newest 1,000 commits up to T0 + 10 days were fetched for 31 repos,
 so someone who committed before that cap looks like an outsider. For each

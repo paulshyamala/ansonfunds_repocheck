@@ -1,4 +1,4 @@
-"""Compare the posts saved for each UTC day with Algolia's own count.
+"""Step 2 of 10: compare the posts saved for each UTC day with Algolia's own count.
 
 Inputs:  data/raw/algolia_*.json (made by fetch_hn.py). No network calls.
 Outputs: output/daily_counts.csv and the same table printed, with a link per

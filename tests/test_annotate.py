@@ -1,9 +1,10 @@
 """Tests for src/annotate.py and src/agreement.py: author replies, counts,
 id coverage, the quote check, README cleaning, validation, reply context,
-description-only answers and the hand-check refresh.
+description-only answers, the hand-check refresh, README paths and
+--cache-only.
 
-Inputs:  none. All test data is written in this file; no files are read and
-         no API is called.
+Inputs:  none. All test data is written in this file (or in a temporary
+         folder); no API is called.
 Outputs: pass or fail for each test.
 
 Run: python -m pytest tests
@@ -15,11 +16,13 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+import annotate
 from agreement import agreement, cohen_kappa
 from annotate import (INSUFFICIENT, NO_DESCRIPTION, ancestor_chain, annotation_row,
-                      build_user_message, cap_comments, check_ids, clean_readme, count_labels,
-                      handcheck_sample, label_changes, quote_in_readme, refresh_handcheck,
-                      split_comments, validate, validate_description)
+                      build_user_message, cache_key, cap_comments, check_ids, clean_readme,
+                      count_labels, handcheck_sample, label_changes, load_comments, load_readme,
+                      quote_in_readme, refresh_handcheck, run_batch, split_comments, validate,
+                      validate_description)
 
 
 # Builds one comment row like flatten_hn_tree returns.
@@ -300,10 +303,10 @@ def test_validate_description():
                                 "") == ([], [], None, True)
 
 
-# Screened-out repos: GitHub description, else README-LLM, else a fixed text.
+# Screened-out repos: GitHub description (the github_description column),
+# else README-LLM, else a fixed text.
 # Inputs: none.
-# Returns: nothing; fails if the result is wrong (the repo key has no cached
-#   GitHub page, so GitHub has no description for it).
+# Returns: nothing; fails if the result is wrong.
 def test_annotation_row_description_sources():
     score_row = {"repo_key": "nobody/none", "quadrant": "No signal", "screened": True}
     row = annotation_row(score_row, None, 0)
@@ -312,6 +315,52 @@ def test_annotation_row_description_sources():
                  "word_limits_ok": True, "served_model": "m"}
     row = annotation_row(score_row, None, 0, described)
     assert (row["description_source"], row["description"]) == ("readme-llm", "A tool.")
+    row = annotation_row(score_row, None, 0, described, "From GitHub.")
+    assert (row["description_source"], row["description"]) == ("github", "From GitHub.")
+
+
+# --- README paths and --cache-only ---
+
+# The README is read from readme_path; a blank path means no README, and a
+# path whose file is missing stops the run (nothing is fetched).
+# Inputs: tmp_path and monkeypatch, from pytest.
+# Returns: nothing; fails if the result is wrong.
+def test_load_readme_from_path(tmp_path, monkeypatch):
+    monkeypatch.setattr(annotate, "ROOT", tmp_path)
+    (tmp_path / "data" / "raw" / "readmes").mkdir(parents=True)
+    (tmp_path / "data" / "raw" / "readmes" / "a__b.md").write_text("# Hello")
+    assert load_readme("data/raw/readmes/a__b.md") == ("# Hello", "ok")
+    assert load_readme("") == ("", "missing")
+    with pytest.raises(SystemExit):
+        load_readme("data/raw/readmes/c__d.md")
+
+
+# With cache_only, cached repos come back without any client, and a repo
+# missing from the cache stops the run before any call.
+# Inputs: none.
+# Returns: nothing; fails if the result is wrong.
+def test_run_batch_cache_only():
+    prompt = ("system", "retry", "hash1")
+    record = {"repo_key": "a/b"}
+    cache = {cache_key("a/b", "hash1"): record}
+    assert run_batch(None, prompt, [{"key": "a/b"}], cache, cache_only=True) == {"a/b": record}
+    with pytest.raises(SystemExit):
+        run_batch(None, prompt, [{"key": "a/b"}, {"key": "c/d"}], cache, cache_only=True)
+
+
+# With cache_only, an HN item that is not saved stops the run instead of
+# being fetched.
+# Inputs: tmp_path and monkeypatch, from pytest.
+# Returns: nothing; fails if the result is wrong or a fetch is tried.
+def test_load_comments_cache_only_never_fetches(tmp_path, monkeypatch):
+    monkeypatch.setattr(annotate, "HN_ITEMS", tmp_path)
+
+    def no_fetch(hn_id, refresh):
+        raise AssertionError("fetched an HN item")
+
+    monkeypatch.setattr(annotate, "fetch_hn_item", no_fetch)
+    with pytest.raises(SystemExit):
+        load_comments(["123"], cache_only=True)
 
 
 # --- hand-check refresh and label comparison ---

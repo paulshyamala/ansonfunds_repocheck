@@ -1,4 +1,4 @@
-"""Step 8: ranked assessment of all 349 repos.
+"""Step 10 of 10: ranked assessment of all 349 repos.
 
 Inputs:  data/processed/ scores.csv, signals.csv, annotations.csv,
          llm_annotations.json (comment texts, for the memo packet),
@@ -9,9 +9,12 @@ Outputs: output/ranking.csv (every column), output/RANKING.md (one table),
          data/processed/llm_rationales.json (cache of every LLM result),
          and a printed summary with the review packet.
 
-Run: python src/rank.py            (all 231 reviewed repos, then the outputs)
-     python src/rank.py --limit 5  (only the first 5 reviewed repos, printed;
-                                    no outputs written)
+Run: python src/rank.py               (all 231 reviewed repos, then the outputs)
+     python src/rank.py --limit 5     (only the first 5 reviewed repos, printed;
+                                       no outputs written)
+     python src/rank.py --cache-only  (no API calls: every rationale must be
+                                       in the cache with an unchanged packet,
+                                       else the run stops)
 
 Method
 - Scores and labels come from score.py and are not changed here. The LLM
@@ -34,6 +37,11 @@ Method
 - The LLM also says whether the text evidence (description, comment labels)
   is consistent with the label or contradicts it. This is a review flag
   only; it changes no label.
+- Automated maintenance: when only bots committed on days 2-9, the packet
+  also holds automated_maintenance and bot_commit_days_d2_9, and a note after
+  the packet (AUTOMATED_NOTE) asks the LLM to state the bot refresh. Other
+  packets and the system prompt are unchanged, so their cached rationales
+  stay valid. The template says the same in code.
 - API setup as in annotate.py: structured output, no temperature (Sonnet 5.5
   rejects it, so reproducibility comes from the cache), server-side refusal
   fallback, 8 workers with backoff. Cache key = repo + prompt hash + model;
@@ -43,6 +51,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -110,6 +119,8 @@ FIELD_WORDS = [
     (r"(?:launch|launch-day) stars?\b|stars? (?:at|on) launch", ["launch_stars"]),
     (r"(?:more|later|tail) stars?\b|stars? later", ["tail_stars"]),
     (r"(?:window )?stars?\b", ["launch_stars", "tail_stars", "window_stars"]),
+    (r"(?:automated |bot )(?:commit )?days?\b|days? (?:with|of) (?:automated |bot )",
+     ["bot_commit_days_d2_9"]),
     (r"(?:commit|active) days?\b|days? (?:with|of) (?:a )?commits?",
      ["commit_days_after_launch"]),
     (r"-?days?\b", ["commit_days_after_launch", "window_days"]),
@@ -144,6 +155,16 @@ CAVEATS = [
     ("no follow-through family available", "no follow-through data",
      r"no follow-through data"),
 ]
+
+# Sent after the packet only when automated_maintenance is true. It is kept
+# out of the system prompt so the prompt hash, and every other cached
+# rationale, stays the same.
+AUTOMATED_NOTE = (
+    "Note: automated_maintenance is true for this repo. No person or AI coding agent "
+    "committed later in the window (commit_days_after_launch counts only those), but bots "
+    "committed on bot_commit_days_d2_9 days, for example a scheduled refresh. State in the "
+    "rationale that only an automated bot refresh kept the repo updated, and write the "
+    "number as \"N bot commit days\" (for example \"1 bot commit day\").")
 
 OUTPUT_SCHEMA = {
     "type": "object",
@@ -288,7 +309,24 @@ def build_packet(row):
     }
     if row.get("override_reason"):
         packet["override_reason"] = row["override_reason"]
+    if automated(row):   # only then, so every other packet stays as it was
+        packet["automated_maintenance"] = True
+        packet["bot_commit_days_d2_9"] = row["bot_commit_days_d2_9"]
     return {k: clean(v) for k, v in packet.items()}
+
+
+# Checks whether only bots kept the repo up after launch.
+# Inputs: row (automated_maintenance may be missing or blank).
+# Returns: True or False.
+def automated(row):
+    return row.get("automated_maintenance") in (True, "True")
+
+
+# The note sent after a repo's packet.
+# Inputs: packet.
+# Returns: AUTOMATED_NOTE for an automated-maintenance repo, else "".
+def packet_note(packet):
+    return AUTOMATED_NOTE if packet.get("automated_maintenance") else ""
 
 
 # Returns text, or a default when the value is blank.
@@ -432,9 +470,11 @@ def template_rationale(row):
     if row["status"] != "ok":
         return f"{quadrant}: repo deleted or private, so no GitHub data; {points} at launch."
     stars = plural(window_stars(row), "star")
+    bots = plural(row["bot_commit_days_d2_9"], "bot commit day") if automated(row) else ""
     if no_activity(row):
-        return (f"{quadrant}: {points}, {stars} in {WINDOW_DAYS} days, "
-                "no commits or outside activity after launch.")
+        after = (f"no commits by people or outside activity after launch, only {bots}" if bots
+                 else "no commits or outside activity after launch")
+        return f"{quadrant}: {points}, {stars} in {WINDOW_DAYS} days, {after}."
     activity = [f"commits on {plural(row['commit_active_days_d2_9'], 'day')} after launch"]
     for column, word in [("releases_d0_9", "release"), ("outside_contributors",
                          "outside contributor"), ("outside_issues", "outside issue"),
@@ -442,6 +482,8 @@ def template_rationale(row):
                          ("working_forks", "working fork")]:
         if not pd.isna(row[column]) and row[column] > 0:
             activity.append(plural(row[column], word))
+    if bots:
+        activity.append(bots)
     return (f"{quadrant}: {points} and {plural(row['stars_d0_1'], 'launch star')}, then "
             f"{plural(row['stars_d2_9'], 'more star')} in the rest of the {WINDOW_DAYS} days; "
             f"{', '.join(activity)}.")
@@ -517,8 +559,10 @@ def validate(answer, packet):
 # Inputs: client; system; retry_note; row, as for build_packet; packet.
 # Returns: the cache record.
 def rationale_for(client, system, retry_note, row, packet):
+    note = packet_note(packet)
     messages = [{"role": "user", "content":
-                 f"<packet>\n{json.dumps(packet, indent=1)}\n</packet>"}]
+                 f"<packet>\n{json.dumps(packet, indent=1)}\n</packet>"
+                 + (f"\n\n{note}" if note else "")}]
     attempts, problems_seen, bad_seen = [], [], []
     answer, final_bad, final_problems = None, None, None
     for attempt in range(2):
@@ -544,6 +588,7 @@ def rationale_for(client, system, retry_note, row, packet):
         "served_model": attempts[-1]["model"],
         "made_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "packet": packet,
+        "note": note,
         "answer": answer,
         "rationale": answer["rationale"] if usable else template_rationale(row),
         "rationale_source": "llm" if usable else "template_fallback",
@@ -580,19 +625,26 @@ def save_record(cache, key, record):
 
 
 # Drafts rationales in parallel, reusing cached ones whose packet is unchanged.
-# Inputs: client; prompt (system, retry, hash); rows, dicts for reviewed repos; cache.
+# Inputs: client (None with cache_only); prompt (system, retry, hash); rows,
+#   dicts for reviewed repos; cache; cache_only, True to stop the program,
+#   without any call, if a rationale is not in the cache.
 # Returns: (dict of repo_key -> record, list of records made in this run).
-def run_rationales(client, prompt, rows, cache):
+def run_rationales(client, prompt, rows, cache, cache_only=False):
     system, retry_note, prompt_hash = prompt
     done, todo = {}, []
     for row in rows:
         packet = build_packet(row)
         record = cache.get(f"{row['repo_key']}|{prompt_hash}|{MODEL}")
-        if record and record["packet"] == packet:
+        if (record and record["packet"] == packet
+                and record.get("note", "") == packet_note(packet)):
             done[row["repo_key"]] = record
         else:
             todo.append((row, packet))
     print(f"  {len(done)} rationales from cache, {len(todo)} to call", flush=True)
+    if cache_only and todo:
+        sys.exit(f"ERROR --cache-only: {len(todo)} repos have no cached rationale for "
+                 f"prompt {prompt_hash} with their current packet: "
+                 f"{[row['repo_key'] for row, _ in todo]}")
     new = []
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         futures = {pool.submit(rationale_for, client, system, retry_note, row, packet): row
@@ -888,14 +940,20 @@ def print_summary(ranked, records, new):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help="only the first N reviewed repos; no outputs")
+    parser.add_argument("--cache-only", action="store_true",
+                        help="never call the API; stop if a rationale is not in the cache")
     args = parser.parse_args()
 
     df = apply_overrides(load_table(), load_overrides())
     ranked = rank_repos(df)
 
-    import anthropic
-    load_dotenv(ROOT / ".env")
-    client = anthropic.Anthropic(max_retries=0)   # call_with_backoff does the retrying
+    if args.cache_only:
+        client = None
+        print("Cache only: no API calls")
+    else:
+        import anthropic
+        load_dotenv(ROOT / ".env")
+        client = anthropic.Anthropic(max_retries=0)   # call_with_backoff does the retrying
     prompt = load_prompt()
     print(f"Model {MODEL}, effort {EFFORT}, prompt hash {prompt[2]}")
 
@@ -903,7 +961,7 @@ def main():
     if args.limit:
         reviewed = reviewed[:args.limit]
     cache = load_cache()
-    records, new = run_rationales(client, prompt, reviewed, cache)
+    records, new = run_rationales(client, prompt, reviewed, cache, args.cache_only)
     if args.limit:
         for r in reviewed:
             record = records[r["repo_key"]]

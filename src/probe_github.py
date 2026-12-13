@@ -1,4 +1,5 @@
-"""Probe the GitHub and HN APIs on 3 repos before building the GitHub fetcher.
+"""Utility (not part of the pipeline): probe the GitHub and HN APIs on 3 repos
+before building the GitHub fetcher.
 
 Inputs:  data/processed/repos.csv (made by extract_repos.py) and GITHUB_TOKEN
          from .env. The token is never printed or saved.

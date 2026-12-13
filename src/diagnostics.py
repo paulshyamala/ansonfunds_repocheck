@@ -1,4 +1,5 @@
-"""Step 8b diagnostics: report only. Nothing here changes a score, label or file.
+"""Utility (not part of the pipeline): diagnostics, report only. Nothing here
+changes a score, label or file.
 
 Inputs:  data/processed/ signals.csv, scores.csv, stars_daily.csv,
          hn_comments.csv, repos_dedup.csv, commits.csv, github_repos.csv,

@@ -1,10 +1,14 @@
-"""Tests for src/fetch_github.py: star history, issues, HN comment trees, id merges.
+"""Tests for src/fetch_github.py: star history, issues, HN comment trees, id merges,
+and the github_repos.csv columns later steps use instead of the raw responses.
 
-Inputs:  none. All test data is written in this file; no network calls.
+Inputs:  none. All test data is written in this file (cached pages go to a
+         temporary folder); no network calls.
 Outputs: pass or fail for each test.
 
 Run: python -m pytest tests
 """
+import base64
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -12,7 +16,9 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-from fetch_github import drop_pull_requests, flatten_hn_tree, flatten_star_history, merge_by_repo_id
+import fetch_github
+from fetch_github import (drop_pull_requests, fetch_repo, flatten_hn_tree, flatten_star_history,
+                          merge_by_repo_id, repo_row)
 
 SUN_NOV_22 = 1795305600  # Sunday 2026-11-22 00:00 UTC
 SUN_NOV_29 = 1795910400  # Sunday 2026-11-29 00:00 UTC
@@ -119,3 +125,53 @@ def test_merge_by_repo_id():
     assert row["link_source"] == "url"
     assert log.to_dict("records") == [
         {"repo_id": 7, "kept_repo_key": "old/name", "dropped_repo_key": "new/name"}]
+
+
+# --- columns for the later steps (github_description, readme_path, pulls_missing) ---
+
+# Points fetch_github at a temporary folder and saves cached pages there, so
+# fetch_repo reads them instead of calling GitHub.
+# Inputs: tmp_path; monkeypatch; key, the repo_key; pages, name -> (status, body).
+# Returns: nothing.
+def cache_pages(tmp_path, monkeypatch, key, pages):
+    monkeypatch.setattr(fetch_github, "ROOT", tmp_path)
+    monkeypatch.setattr(fetch_github, "RAW_GITHUB", tmp_path / "data" / "raw" / "github")
+    monkeypatch.setattr(fetch_github, "READMES", tmp_path / "data" / "raw" / "readmes")
+    folder = tmp_path / "data" / "raw" / "github" / key.replace("/", "__")
+    folder.mkdir(parents=True)
+    for name, (status, body) in pages.items():
+        page = {"fetched_at": "2026-12-12T06:00:00Z", "status": status, "has_next": False,
+                "body": body}
+        (folder / f"{name}_p1.json").write_text(json.dumps(page))
+
+
+# A live repo: the description is kept (trimmed), the README is saved to
+# data/raw/readmes/ with its path, and a 404 from the pulls endpoint is
+# recorded as pulls_missing.
+# Inputs: tmp_path and monkeypatch, from pytest.
+# Returns: nothing; fails if a column is wrong.
+def test_fetch_repo_keeps_description_readme_path_and_pulls_missing(tmp_path, monkeypatch):
+    readme = base64.b64encode(b"# Tool\nIt works.").decode()
+    cache_pages(tmp_path, monkeypatch, "a/b", {
+        "repo": (200, {"full_name": "a/b", "description": "  A tool.  ",
+                       "owner": {"login": "a", "type": "User"}}),
+        "stargazers_history": (200, []), "commits": (200, []), "issues": (200, []),
+        "pulls": (404, {"message": "Not Found"}), "forks": (200, []), "releases": (200, []),
+        "readme": (200, {"content": readme, "size": 16})})
+    row = repo_row(fetch_repo(None, {"repo_key": "a/b",
+                                     "launch_time_utc": "2026-11-24T12:00:00Z"}, False))
+    assert row["github_description"] == "A tool."
+    assert row["readme_path"] == "data/raw/readmes/a__b.md"
+    assert (tmp_path / row["readme_path"]).read_text() == "# Tool\nIt works."
+    assert row["pulls_missing"] is True
+
+
+# A deleted repo gets no description, no README path and pulls_missing False.
+# Inputs: tmp_path and monkeypatch, from pytest.
+# Returns: nothing; fails if a column is wrong.
+def test_fetch_repo_deleted_repo_columns(tmp_path, monkeypatch):
+    cache_pages(tmp_path, monkeypatch, "a/gone", {"repo": (404, {"message": "Not Found"})})
+    row = repo_row(fetch_repo(None, {"repo_key": "a/gone",
+                                     "launch_time_utc": "2026-11-24T12:00:00Z"}, False))
+    assert (row["status"], row["github_description"], row["readme_path"],
+            row["pulls_missing"]) == ("not_found", "", None, False)

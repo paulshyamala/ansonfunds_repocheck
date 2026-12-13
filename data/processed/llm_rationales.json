@@ -26210,7 +26210,7 @@
   "repo_key": "ruairidhflint/news-blocklist",
   "model": "claude-sonnet-5-5",
   "served_model": "claude-sonnet-5-5",
-  "made_at": "2026-12-13T19:59:04Z",
+  "made_at": "2026-12-13T21:49:00Z",
   "packet": {
    "repo": "ruairidhflint/news-blocklist",
    "final_quadrant": "Inflated",
@@ -26246,43 +26246,34 @@
    "alternative_mentioned": 1,
    "other_comments": 9,
    "author_replies": 0,
-   "override_reason": "confidence High -> Medium: the README's weekly refresh runs by github-actions (Nov 23, Nov 30, Dec 7), which the bot filter excludes, so persistence is understated; the Inflated call rests on adoption (21 launch stars, 3 later, no outside engagement)"
+   "override_reason": "confidence High -> Medium: the README's weekly refresh runs by github-actions (Nov 23, Nov 30, Dec 7), which the bot filter excludes, so persistence is understated; the Inflated call rests on adoption (21 launch stars, 3 later, no outside engagement)",
+   "automated_maintenance": true,
+   "bot_commit_days_d2_9": 1
   },
+  "note": "Note: automated_maintenance is true for this repo. No person or AI coding agent committed later in the window (commit_days_after_launch counts only those), but bots committed on bot_commit_days_d2_9 days, for example a scheduled refresh. State in the rationale that only an automated bot refresh kept the repo updated, and write the number as \"N bot commit days\" (for example \"1 bot commit day\").",
   "answer": {
-   "rationale": "Inflated: 21 HN points and 21 launch stars gave attention 0.96, but only 3 more stars later in the window, commits on 0 days and 0 outside contributors left follow-through 0.3.",
+   "rationale": "Attention 0.96 from 21 HN points and 21 launch stars, but follow-through 0.3: only 3 more stars later in the window, 0 commit days from people, and 1 bot commit day from an automated refresh.",
    "text_vs_numbers": "consistent",
-   "text_vs_numbers_reason": "One commenter tried it, none were skeptical, and most comments were neutral; this fits a launch bump with little later engagement."
+   "text_vs_numbers_reason": "Comments are mostly neutral with one commenter who tried it; nothing clearly contradicts the Inflated label."
   },
-  "rationale": "Inflated: 21 HN points and 21 launch stars gave attention 0.96, but only 3 more stars later in the window, commits on 0 days and 0 outside contributors left follow-through 0.3.",
+  "rationale": "Attention 0.96 from 21 HN points and 21 launch stars, but follow-through 0.3: only 3 more stars later in the window, 0 commit days from people, and 1 bot commit day from an automated refresh.",
   "rationale_source": "llm",
   "fact_check_failed": false,
   "fact_check_problems": [],
   "text_vs_numbers": "consistent",
-  "text_vs_numbers_reason": "One commenter tried it, none were skeptical, and most comments were neutral; this fits a launch bump with little later engagement.",
-  "remaining_problems": [
-   "text_vs_numbers_reason has 21 words (max 20)"
-  ],
-  "first_attempt_problems": [
-   "text_vs_numbers_reason has 21 words (max 20)"
-  ],
+  "text_vs_numbers_reason": "Comments are mostly neutral with one commenter who tried it; nothing clearly contradicts the Inflated label.",
+  "remaining_problems": [],
+  "first_attempt_problems": [],
   "first_fact_check_problems": [],
-  "retried": true,
+  "retried": false,
   "attempts": [
    {
-    "input": 646,
-    "output": 154,
-    "cache_write": 0,
-    "cache_read": 2102,
+    "input": 806,
+    "output": 147,
+    "cache_write": 2102,
+    "cache_read": 0,
     "model": "claude-sonnet-5-5",
-    "cost_usd": 0.003042
-   },
-   {
-    "input": 965,
-    "output": 144,
-    "cache_write": 0,
-    "cache_read": 2102,
-    "model": "claude-sonnet-5-5",
-    "cost_usd": 0.00358
+    "cost_usd": 0.008337
    }
   ]
  },
@@ -30896,7 +30887,7 @@
   "repo_key": "kwentine/renovate-preview",
   "model": "claude-sonnet-5-5",
   "served_model": "claude-sonnet-5-5",
-  "made_at": "2026-12-13T19:59:18Z",
+  "made_at": "2026-12-13T21:49:02Z",
   "packet": {
    "repo": "kwentine/renovate-preview",
    "final_quadrant": "No signal",
@@ -30931,31 +30922,44 @@
    "question": 0,
    "alternative_mentioned": 0,
    "other_comments": 0,
-   "author_replies": 0
+   "author_replies": 0,
+   "automated_maintenance": true,
+   "bot_commit_days_d2_9": 1
   },
+  "note": "Note: automated_maintenance is true for this repo. No person or AI coding agent committed later in the window (commit_days_after_launch counts only those), but bots committed on bot_commit_days_d2_9 days, for example a scheduled refresh. State in the rationale that only an automated bot refresh kept the repo updated, and write the number as \"N bot commit days\" (for example \"1 bot commit day\").",
   "answer": {
-   "rationale": "No signal: only 1 HN point and 2 launch stars, with commits on 0 days afterward and 1 outside issue. Confidence is low because of little data and follow-through families disagree.",
+   "rationale": "No signal: 1 HN point and 2 launch stars, with commits on 0 days from people; only an automated bot refresh kept the repo updated, with 1 bot commit day. Confidence is low: little data.",
    "text_vs_numbers": "consistent",
-   "text_vs_numbers_reason": "A thin wrapper CLI with no comments and no engagement fits a No signal label."
+   "text_vs_numbers_reason": "No comments and a thin wrapper description match the low-attention, low-follow-through label."
   },
-  "rationale": "No signal: only 1 HN point and 2 launch stars, with commits on 0 days afterward and 1 outside issue. Confidence is low because of little data and follow-through families disagree.",
+  "rationale": "No signal: 1 HN point and 2 launch stars, with commits on 0 days from people; only an automated bot refresh kept the repo updated, with 1 bot commit day. Confidence is low: little data.",
   "rationale_source": "llm",
   "fact_check_failed": false,
   "fact_check_problems": [],
   "text_vs_numbers": "consistent",
-  "text_vs_numbers_reason": "A thin wrapper CLI with no comments and no engagement fits a No signal label.",
+  "text_vs_numbers_reason": "No comments and a thin wrapper description match the low-attention, low-follow-through label.",
   "remaining_problems": [],
-  "first_attempt_problems": [],
+  "first_attempt_problems": [
+   "rationale has more than 2 sentences"
+  ],
   "first_fact_check_problems": [],
-  "retried": false,
+  "retried": true,
   "attempts": [
    {
-    "input": 546,
-    "output": 125,
+    "input": 707,
+    "output": 140,
+    "cache_write": 2102,
+    "cache_read": 0,
+    "model": "claude-sonnet-5-5",
+    "cost_usd": 0.008069
+   },
+   {
+    "input": 1003,
+    "output": 132,
     "cache_write": 0,
     "cache_read": 2102,
     "model": "claude-sonnet-5-5",
-    "cost_usd": 0.002552
+    "cost_usd": 0.003536
    }
   ]
  },

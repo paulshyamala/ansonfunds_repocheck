@@ -1,22 +1,25 @@
-"""Step 6: LLM annotation of the repos that passed the screen.
+"""Step 8 of 10: LLM annotation of the repos that passed the screen.
 
 Inputs:  data/processed/scores.csv (which repos passed the screen),
-         repos_dedup.csv (HN post ids), github_repos.csv (current names), the
-         READMEs and HN comment trees cached by fetch_github.py (anything
-         missing is fetched), the GitHub repo description in
-         data/raw/github/<repo>/repo_p1.json (screened-out repos only),
+         repos_dedup.csv (HN post ids), github_repos.csv (github_description,
+         used for screened-out repos, and readme_path), the READMEs in
+         data/raw/readmes/ and the HN comment trees in data/raw/hn_items/
+         (both saved by fetch_github.py; a missing tree is fetched),
+         data/processed/llm_annotations.json (the cache),
          prompts/annotate_v2.txt, annotate_v1_retry.txt, describe_v1*.txt,
          and ANTHROPIC_API_KEY from .env.
-Outputs: data/raw/readmes/<owner>__<repo>.md (raw READMEs),
-         data/processed/llm_annotations.json (cache of every LLM result),
+Outputs: data/processed/llm_annotations.json (cache of every LLM result),
          data/processed/annotations.csv (one row per repo, all 349),
          data/processed/handcheck_comments.csv and handcheck_llm_labels.csv
-         (Step 7 blind hand-check: the comments are sampled once and kept;
+         (Step 9 blind hand-check: the comments are sampled once and kept;
          parent_text, context_link and the LLM labels are refreshed on every
          run, and human_label is never touched), and a printed summary.
 
-Run: python src/annotate.py            (5-repo trial, then all 231)
-     python src/annotate.py --limit 5  (only the first 5, printed in full)
+Run: python src/annotate.py               (5-repo trial, then all 231)
+     python src/annotate.py --limit 5     (only the first 5, printed in full)
+     python src/annotate.py --cache-only  (no API or network calls: every
+                                           result must be in the cache, else
+                                           the run stops)
 
 Method
 - Only the repos with screened = False get the full LLM call. Screened-out
@@ -48,7 +51,6 @@ import html
 import json
 import random
 import re
-import shutil
 import sys
 import threading
 import time
@@ -59,8 +61,7 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 
-from fetch_github import GITHUB, github_get, github_session
-from fetch_github import fetch_hn_item, flatten_hn_tree
+from fetch_github import HN_ITEMS, fetch_hn_item, flatten_hn_tree
 
 MODEL = "claude-sonnet-5-5"
 EFFORT = "medium"          # thinking depth; Sonnet 5.5 can't take temperature
@@ -83,9 +84,6 @@ PRICES = {
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
-RAW_GITHUB = ROOT / "data" / "raw" / "github"
-OLD_READMES = RAW_GITHUB / "readmes"         # saved by fetch_github.py
-READMES = ROOT / "data" / "raw" / "readmes"
 PROMPT_FILE = ROOT / "prompts" / "annotate_v2.txt"
 RETRY_FILE = ROOT / "prompts" / "annotate_v1_retry.txt"   # unchanged in v2
 V1_PROMPT_FILE = ROOT / "prompts" / "annotate_v1.txt"     # for the v1 -> v2 comparison
@@ -144,7 +142,6 @@ DESCRIBE_SCHEMA = {
 }
 
 cache_lock = threading.Lock()
-raw_session = None   # GitHub session with the raw Accept header, made when first needed
 
 
 class ValidationFailed(Exception):
@@ -184,38 +181,17 @@ def quote_in_readme(quote, readme):
     return bool(quote) and quote in normalise_ws(readme)
 
 
-# Gets a repo's raw README, from data/raw/readmes/, else from fetch_github's
-# cache, else from GitHub with the raw Accept header.
-# Inputs: key, the repo_key; full_name, the repo's current owner/name.
+# Reads a repo's README from the path fetch_github.py saved in
+# github_repos.csv. Stops the program if that file is missing.
+# Inputs: readme_path, relative to the repo root ("" when GitHub has no README).
 # Returns: (text, status) where status is "ok" or "missing"; text is "" if missing.
-def load_readme(key, full_name):
-    global raw_session
-    name = key.replace("/", "__")
-    path = READMES / f"{name}.md"
-    if path.exists():
-        return path.read_text(), "ok"
-
-    old_page = RAW_GITHUB / name / "readme_p1.json"
-    if old_page.exists():
-        status = json.loads(old_page.read_text())["status"]
-        if status == 404:
-            return "", "missing"
-        if status == 200 and (OLD_READMES / f"{name}.md").exists():
-            READMES.mkdir(parents=True, exist_ok=True)
-            shutil.copy(OLD_READMES / f"{name}.md", path)
-            return path.read_text(), "ok"
-
-    if raw_session is None:
-        raw_session = github_session()
-        raw_session.headers["Accept"] = "application/vnd.github.raw+json"
-    response = github_get(raw_session, f"{GITHUB}/repos/{full_name}/readme", {})
-    if response is not None and response.status_code == 404:
+def load_readme(readme_path):
+    if not readme_path:
         return "", "missing"
-    if response is None or response.status_code != 200:
-        sys.exit(f"ERROR README fetch failed for {key}")
-    READMES.mkdir(parents=True, exist_ok=True)
-    path.write_text(response.text)
-    return response.text, "ok"
+    path = ROOT / readme_path
+    if not path.exists():
+        sys.exit(f"ERROR {readme_path} is missing; rerun src/fetch_github.py")
+    return path.read_text(), "ok"
 
 
 # --- HN comments ---
@@ -278,10 +254,15 @@ def ancestor_chain(row, by_id, post_authors):
 
 
 # Gets the comments to send for one repo, each with its reply context.
-# Inputs: hn_ids, the repo's HN post ids (launch first).
+# Inputs: hn_ids, the repo's HN post ids (launch first); cache_only, True to
+#   stop the program instead of fetching an HN item that is not saved.
 # Returns: a dict with title, sent (comment rows with reply_to, post_title
 #   and ancestors), n_other_total, n_author_reply and cap_hit.
-def load_comments(hn_ids):
+def load_comments(hn_ids, cache_only=False):
+    if cache_only:
+        missing = [i for i in hn_ids if not (HN_ITEMS / f"{i}.json").exists()]
+        if missing:
+            sys.exit(f"ERROR --cache-only: HN items {missing} are not saved in data/raw/hn_items/")
     items = [fetch_hn_item(hn_id, refresh=False) for hn_id in hn_ids]
     post_authors = {item["author"] for item in items if item.get("author")}
     titles = {int(item["id"]): item.get("title") or "" for item in items}
@@ -625,27 +606,15 @@ def count_labels(labels, n_author_reply):
     return counts
 
 
-# Gets the GitHub repo description from fetch_github's cache.
-# Inputs: key, the repo_key.
-# Returns: the description, or "" if there is none.
-def github_description(key):
-    path = RAW_GITHUB / key.replace("/", "__") / "repo_p1.json"
-    if not path.exists():
-        return ""
-    page = json.loads(path.read_text())
-    body = page["body"] if page["status"] == 200 else {}
-    return (body.get("description") or "").strip()
-
-
 # Gathers everything one passed repo needs before its LLM call.
-# Inputs: repo, a row of repos_dedup.csv as a dict; full_name, the current
-#   GitHub owner/name.
+# Inputs: repo, a row of repos_dedup.csv as a dict; readme_path, from
+#   github_repos.csv; cache_only, as for load_comments.
 # Returns: a dict with key, title, readme, readme_status, readme_truncated,
 #   comments, n_other_total, n_author_reply, cap_hit.
-def gather_inputs(repo, full_name):
-    raw, status = load_readme(repo["repo_key"], full_name)
+def gather_inputs(repo, readme_path, cache_only=False):
+    raw, status = load_readme(readme_path)
     cleaned = clean_readme(raw)
-    comments = load_comments(repo["all_hn_ids"].split(";"))
+    comments = load_comments(repo["all_hn_ids"].split(";"), cache_only)
     return {"key": repo["repo_key"], "title": comments["title"],
             "readme": cleaned[:README_MAX_CHARS], "readme_status": status,
             "readme_truncated": len(cleaned) > README_MAX_CHARS,
@@ -657,14 +626,14 @@ def gather_inputs(repo, full_name):
 # Inputs: score_row, the repo's row of scores.csv; record, its cache record
 #   (None for screened-out repos); n_author_reply for screened-out repos;
 #   described, the describe_repo record for a screened-out repo with no
-#   GitHub description and a README (else None).
+#   GitHub description and a README (else None); description, the GitHub
+#   description from github_repos.csv ("" if none).
 # Returns: a row dict.
-def annotation_row(score_row, record, n_author_reply=None, described=None):
+def annotation_row(score_row, record, n_author_reply=None, described=None, description=""):
     key = score_row["repo_key"]
     row = {"repo_key": key, "quadrant": score_row["quadrant"],
            "screened": score_row["screened"]}
     if record is None:
-        description = github_description(key)
         if description:
             row.update(description_source="github", description=description)
         elif described is not None:
@@ -760,13 +729,18 @@ def label_changes(old_records, new_records):
 
 # Annotates repos in parallel, skipping cached ones and saving each result.
 # Stops at the first repo that fails validation (finished ones stay cached).
-# Inputs: client; prompt (system, retry, hash); repos, input dicts; cache.
+# Inputs: client (None with cache_only); prompt (system, retry, hash); repos,
+#   input dicts; cache; cache_only, True to stop the program, without any
+#   call, if a repo is not in the cache.
 # Returns: a dict of repo_key -> record.
-def run_batch(client, prompt, repos, cache):
+def run_batch(client, prompt, repos, cache, cache_only=False):
     system, retry_note, prompt_hash = prompt
     done = {r["key"]: cache[cache_key(r["key"], prompt_hash)] for r in repos
             if cache_key(r["key"], prompt_hash) in cache}
     todo = [r for r in repos if r["key"] not in done]
+    if cache_only and todo:
+        sys.exit(f"ERROR --cache-only: {len(todo)} repos have no cached annotation for "
+                 f"prompt {prompt_hash}: {[r['key'] for r in todo]}")
     if done:
         print(f"  {len(done)} repos from cache, {len(todo)} to call", flush=True)
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
@@ -863,32 +837,38 @@ def print_summary(df, records, new_calls, described, old_records):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help="only the first N passed repos")
+    parser.add_argument("--cache-only", action="store_true",
+                        help="never call an API; stop if a result is not in the cache")
     args = parser.parse_args()
 
-    import anthropic
-    load_dotenv(ROOT / ".env")
-    client = anthropic.Anthropic(max_retries=0)   # call_with_backoff does the retrying
+    if args.cache_only:
+        client = None
+        print("Cache only: no API calls")
+    else:
+        import anthropic
+        load_dotenv(ROOT / ".env")
+        client = anthropic.Anthropic(max_retries=0)   # call_with_backoff does the retrying
     prompt = load_prompt()
     print(f"Model {MODEL}, effort {EFFORT}, prompt hash {prompt[2]}")
 
     scores = pd.read_csv(PROCESSED / "scores.csv")
     repos = pd.read_csv(PROCESSED / "repos_dedup.csv", dtype=str, keep_default_na=False)
     repos = repos.set_index("repo_key")
-    names = pd.read_csv(PROCESSED / "github_repos.csv", keep_default_na=False)
-    names = names.set_index("repo_key")["full_name_now"]
+    github = pd.read_csv(PROCESSED / "github_repos.csv", keep_default_na=False)
+    github = github.set_index("repo_key")
     passed = scores.loc[~scores["screened"], "repo_key"].tolist()
     if args.limit:
         passed = passed[:args.limit]
 
     print(f"Gathering inputs for {len(passed)} repos")
-    inputs = [gather_inputs({"repo_key": k, **repos.loc[k].to_dict()}, names.get(k) or k)
-              for k in passed]
+    inputs = [gather_inputs({"repo_key": k, **repos.loc[k].to_dict()},
+                            github.loc[k, "readme_path"], args.cache_only) for k in passed]
 
     cache = load_cache()
     cached_before = set(cache)
     trial = inputs[:TRIAL_SIZE]
     print(f"\nTrial: {len(trial)} repos")
-    records = run_batch(client, prompt, trial, cache)
+    records = run_batch(client, prompt, trial, cache, args.cache_only)
     for r in trial:
         print(f"\n=== {r['key']} ===")
         print_full(records[r["key"]])
@@ -901,7 +881,7 @@ def main():
         return
 
     print(f"\nFull run: {len(inputs)} repos")
-    records.update(run_batch(client, prompt, inputs, cache))
+    records.update(run_batch(client, prompt, inputs, cache, args.cache_only))
     if args.limit:
         return
 
@@ -911,14 +891,17 @@ def main():
     described = {}
     for row in scores.to_dict("records"):
         key = row["repo_key"]
-        if key in records or row["status"] != "ok" or github_description(key):
+        if key in records or row["status"] != "ok" or github.loc[key, "github_description"]:
             continue
-        raw, _ = load_readme(key, names.get(key) or key)
+        raw, _ = load_readme(github.loc[key, "readme_path"])
         readme = clean_readme(raw)[:README_MAX_CHARS]
         if not readme.strip():
             continue
         ckey = cache_key(key, describe_prompt[2])
         if ckey not in cache:
+            if args.cache_only:
+                sys.exit(f"ERROR --cache-only: {key} has no cached description for "
+                         f"prompt {describe_prompt[2]}")
             save_record(cache, ckey, describe_repo(client, describe_prompt[0],
                                                    describe_prompt[1], key, readme))
         described[key] = cache[ckey]
@@ -932,8 +915,9 @@ def main():
             rows.append(annotation_row(row, records[key]))
         else:
             hn_ids = repos.loc[key, "all_hn_ids"].split(";")
-            rows.append(annotation_row(row, None, load_comments(hn_ids)["n_author_reply"],
-                                       described.get(key)))
+            rows.append(annotation_row(row, None,
+                                       load_comments(hn_ids, args.cache_only)["n_author_reply"],
+                                       described.get(key), github.loc[key, "github_description"]))
     df = pd.DataFrame(rows)
     for column in list(COUNT_COLUMNS.values()) + ["n_author_reply", "n_comments_sent",
                                                   "n_comments_other_total", "readme_chars"]:
@@ -941,7 +925,7 @@ def main():
     df.to_csv(PROCESSED / "annotations.csv", index=False)
     print(f"\nSaved {(PROCESSED / 'annotations.csv').relative_to(ROOT)} ({len(df)} rows)")
 
-    # Step 7 hand-check: sample once and keep the same comments; refresh the
+    # Step 9 hand-check: sample once and keep the same comments; refresh the
     # parent text, thread link and LLM labels; never touch human_label.
     if HANDCHECK_FILE.exists():
         sheet = pd.read_csv(HANDCHECK_FILE, dtype={"human_label": str}, keep_default_na=False)
